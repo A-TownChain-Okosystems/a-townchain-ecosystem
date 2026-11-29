@@ -211,6 +211,7 @@ This table is the operational status view for this plan. Statuses are evidence-s
 | L2 data availability | `NORMATIVE REQUIREMENT / IMPLEMENTATION BLOCKED` | ATC-STD-ZKP-008 REQ-ZKP-802/805 requires L1 DA; concrete publication/reconstruction/retention path not evidenced |
 | Deposits, withdrawals, forced inclusion and escape hatch | `BLOCKED` | REQ-ZKP-806/807 mandate escape hatch and L1 forced inclusion within 24 hours; no verified end-to-end implementation evidenced |
 | Productive L2 code integration | `NOT STARTED — INTENTIONALLY GATED` | Must wait for P0/P1 prerequisites and proof/DA contracts |
+| L2 digital asset architecture | `PROPOSED — DOCUMENTATION ONLY / NOT NORMATIVE / NOT IMPLEMENTED` | §16; legacy ATC-11/12 catalog documents require reconciliation with registry/standards.yaml; G0–G5 remain open |
 
 ## 14. Sharpened blocker order and dependency graph
 
@@ -305,3 +306,163 @@ The observed failures are in broad repository validation jobs and are not, by th
 - The ZKP primitive test source is not proof of rollup correctness or L1 acceptance.
 - A successful workflow is not a security verification; failures and pending jobs remain explicit.
 - Refresh every repository SHA, blob SHA and Actions run before changing any gate status.
+
+
+## 16. ATC-L2 Digital Asset Architecture — proposed, non-normative
+
+**Disposition:** PROPOSED / DOCUMENTATION ONLY / NOT IMPLEMENTED. This section extends the existing rollup architecture; it does not create a new standards SSOT, wallet, bridge, VM, asset runtime, or proof implementation. Normative asset rules remain owned by atc-standards; executable state transitions remain in their canonical implementation SSOTs.
+
+### 16.1 Standards and ownership reconciliation
+
+- The modern normative registry SSOT is atc-standards/registry/standards.yaml. The inspected registry contains the approved ATC-STD-ZKP-001…008 family and ATC-STD-600, but does not contain the legacy identifiers ATC-11, ATC-12, ATC-13, or ATC-38.
+- Documents atc/ATC-11-FUNGIBLE_ASSET_STANDARD.md, atc/ATC-12-NON_FUNGIBLE_HOLOGRAPHIC.md, and the legacy registry/STANDARDS_REGISTRY.md describe useful historical asset semantics. They are not, by themselves, proof that these identifiers are entries in the current normative registry. Their status, current owner, implementation mapping, and compatibility with current SSOTs must be reconciled before they are cited as binding normative authority.
+- ATC-STD-600 v1.3.0 and the tracked transaction-contract conflict in atc-standards#53/#50 remain the canonical transaction/signature gate. This asset design does not select a competing signing algorithm, amount width, wallet format, or transaction preimage.
+- ATC-STD-ZKP-001…007 are approved standards, but approval of their documents is not evidence that their required base-verification implementation is complete. REQ-ZKP-803 in approved ATC-STD-ZKP-008 v1.1.0 still blocks rollup construction until the base-verification prerequisites are satisfied.
+- The existing source-side a-townchain/ecosystem/docs/rollups/ATC_L2_PHASE0_EVIDENCE_MATRIX.md (observed blob a1cc3ee13db01d8f2491b7df18443b87bc5a9859) remains owned by a-townchain. This section supplements and cross-references it; it does not replace or fork it.
+
+### 16.2 Unified Asset Ledger
+
+The external API may expose separate fungible-token, NFT, and multi-asset operations. Internally, all ownership and balance changes MUST resolve to one deterministic, proof-compatible asset-state model. Separate FT/NFT/multi-asset state trees or parallel ownership authorities are out of scope.
+
+Proposed identity layers (illustrative until canonical encoding and hashing are ratified):
+
+- asset_class_uid = H_ATC(DOMAIN_ASSET_CLASS || origin_chain_id || origin_domain || asset_namespace || local_asset_id)
+- asset_uid = H_ATC(DOMAIN_ASSET_INSTANCE || asset_class_uid || canonical_instance_id)
+- state_key = H_ATC(DOMAIN_ASSET_BALANCE || canonical_owner_account || asset_uid)
+
+Here, asset_class_uid identifies the asset class and origin; asset_instance_id identifies one instance within that class; asset_uid identifies the canonical instance or fungible balance subject; state_key identifies one owner's balance entry. Each hash domain MUST be distinct, and inputs MUST use canonical, length-delimited encoding. Concatenation without unambiguous field framing is invalid. H_ATC and exact domain bytes MUST be inherited from approved cryptographic/hash standards; this document does not freeze a new hash primitive or serialization.
+
+A zero instance identifier may be reserved for fungible assets only if an explicit asset-kind tag and canonical encoding make the distinction unambiguous. Do not assume NFT token IDs must be greater than zero unless the reconciled normative NFT specification explicitly requires it.
+
+### 16.3 Unified state and asset invariants
+
+The state leaf is conceptually H(owner_account || asset_uid) → balance_and_flags. Exact leaf encoding, tree type, depth, empty-leaf rules, and root algorithm remain subject to the canonical state-commitment contract and ZKP circuit design.
+
+| Asset kind | Balance invariant | Additional invariant |
+|---|---|---|
+| Fungible | Integer balance >= 0 | Supply cap and mint/burn authority are class-scoped and checked atomically |
+| Non-fungible | Per-owner/per-instance balance ∈ {0,1} | Exactly one owner at a time unless the canonical standard explicitly models escrow/burn states |
+| Semi-fungible / multi-asset | Integer balance >= 0 | Class/instance supply and transfer semantics are explicit and deterministic |
+
+Required invariants:
+- Mint, burn, transfer, escrow, and withdrawal update ownership, supply, and replay/nullifier state atomically.
+- All arithmetic is checked; overflow, underflow, invalid ranges, duplicate instance creation, and invalid ownership transitions fail closed.
+- The same asset instance cannot be simultaneously spendable by two owners or in two layers.
+- Origin chain/domain, namespace, class identity, and instance identity are immutable after canonical creation.
+- The ZK state-transition proof MUST bind the parent root, new root, asset identity, affected owner entries, supply deltas, and consumed replay/exit identifiers.
+- A single Merkle-compatible state tree is the initial design target. Merkle versus Verkle and the exact tree implementation remain an evidence-based engineering decision; this document does not mandate Verkle or freeze a tree format.
+
+### 16.4 Origin, namespaces, and wrapper uniqueness
+
+**L1-originated assets**
+- L1-originated asset identity MUST be derived from a canonical L1 asset identifier and origin context; it MUST NOT be freely chosen by a user, contract, sequencer, or relayer.
+- The L2 representation MUST be created only from a system deposit transition backed by a finalized canonical L1 deposit event/message.
+- The deposit proof/message MUST bind at least source chain/domain, canonical L1 asset identifier, asset instance or amount, recipient, unique message identifier, source transaction/event reference, and applicable L1 finality reference.
+- A persistent consumed-message/nullifier set MUST reject duplicate deposits. One canonical L1 origin MUST map to one canonical L2 representation under the selected rollup identity and version.
+- User and contract execution MUST NOT write to the L1-origin namespace or invoke its privileged mint path.
+
+**L2-native assets and reverse bridging**
+- L2-native assets MUST use a distinct origin namespace and MUST NOT be able to claim an L1 origin identifier.
+- An L2-native asset transferred to L1 is not an L1-original asset. L1 may recognize it only as a canonical wrapped/escrowed L2-origin representation after verifying the relevant finalized L2 state commitment and validity proof.
+- L1 MUST NOT trust a sequencer assertion or an L2 registry response alone. Settlement must bind the L2 origin, asset class/instance, ownership, metadata commitment, withdrawal/exit identifier, and finalized state root.
+- L1 capability to hold or represent such assets is not assumed to exist; it is a gated requirement for the canonical L1 implementation and standards owners.
+
+### 16.5 Metadata integrity and availability
+
+A content hash proves integrity of supplied bytes; it does not prove that the bytes remain retrievable. An external URI/CID MUST therefore be treated as an optional retrieval pointer, not as the authoritative ownership record or the sole source of exit-critical data.
+
+- Every asset instance MUST bind a versioned metadata commitment and schema identifier into its canonical asset state.
+- Metadata fields required to establish asset identity, transfer restrictions, legal/issuer claims, expiry/revocation state, or forced-exit semantics MUST be stored in canonical state or in data covered by the L1 DA guarantee.
+- Large media and descriptive payloads may use external content-addressed storage only when their unavailability cannot invalidate ownership, withdrawal, or forced-exit rights. Where availability is essential to the asset's legal or functional meaning, the required payload or recoverable encoding MUST be covered by the DA/recovery contract.
+- The metadata commitment MUST bind canonical bytes, schema/version, and relevant issuer/rights fields; mutable URIs MUST NOT change committed asset meaning.
+- Retention, retrieval, independent reconstruction, pruning, and recovery obligations MUST be explicit. The DA mechanism must satisfy REQ-ZKP-802/805 and the availability acceptance criteria of ATC-STD-ZKP-008.
+- A metadata hash or CID alone is not DA evidence.
+
+### 16.6 Bridge and exit state machines
+
+Deposit: L1_SUBMITTED → L1_FINALIZED → DEPOSIT_MESSAGE_PROVEN → L2_CREDITED. L2 credit is a system transition only and consumes a unique deposit message identifier.
+
+Ordinary withdrawal: L2_REQUESTED → L2_BURNED_OR_LOCKED → EXIT_PROVEN → L1_AUTHORIZED → L1_PAID. The canonical protocol must select burn versus lock semantics per origin type. L1 payment is exactly once and only after proof acceptance and the applicable canonical L1 finality condition.
+
+Forced exit: L1_FORCE_REQUESTED → FORCED_INCLUSION → OWNERSHIP_AND_NON_CONSUMPTION_PROVEN → L1_RELEASE_OR_ESCROW_CLAIM → L1_FINALIZED.
+
+- The L1 forced-inclusion path must satisfy REQ-ZKP-807 (inclusion within 24 hours); the escape hatch must satisfy REQ-ZKP-806.
+- An exit proof MUST reference an accepted/finalized L2 state root and prove relevant ownership/balance, asset origin, and absence of a previously consumed withdrawal/exit.
+- Each exit MUST consume a unique L1-enforced exit nullifier. Competing ordinary and forced withdrawals MUST be mutually exclusive and exactly once.
+- A challenge period is not invented here. For a validity-proof rollup, release follows successful proof verification and canonical L1 finality; any additional delay requires an explicit normative basis.
+- DA/reconstruction must permit an independent user to construct the required exit proof without sequencer cooperation.
+
+### 16.7 Forced exit by asset origin and type
+
+**L1-originated NFT or multi-asset:** the original asset remains locked in canonical L1 escrow while represented on L2. A user may force inclusion of an exit request and prove ownership in a valid finalized L2 state root. L1 releases the original only after proof verification, exit-nullifier consumption, and canonical L1 finality. The proof must also exclude an already-paid ordinary withdrawal or prior forced exit.
+
+**L2-native NFT or multi-asset:** no L1 original exists to unlock. A valid forced exit must create a canonical L1 escrow/claim or wrapped representation bound to proven L2 ownership, asset identity, and metadata commitment. This is a new L1 representation of an L2-origin asset, not retroactive L1-native ownership. Its creation requires explicit L1 asset-state/settlement support and cannot be assumed from the current rollup architecture.
+
+**Fungible assets:** the same lifecycle and exactly-once protections apply to balances and amounts. Forced exit is not an NFT-only special case.
+
+### 16.8 Requirement IDs and evidence mapping
+
+The following IDs are proposed traceability identifiers for this architecture document. They are not new approved standards and do not imply implementation status.
+
+| Requirement ID | Requirement summary | Gate | Current status |
+|---|---|---|---|
+| L2-ASSET-SSOT-01 | Reuse canonical asset, wallet, transaction, VM, and standards ownership; no duplicate SSOT | G0–G2 | BLOCKED — reconciliation |
+| L2-ASSET-ID-01 | Domain-separated, canonically encoded asset-class/instance/state identifiers | G0–G2 | PROPOSED — not ratified |
+| L2-ASSET-ID-02 | Deterministic origin binding and immutable asset provenance | G0–G1 | PROPOSED — not implemented |
+| L2-ASSET-INV-01 | FT non-negative integer balance and supply conservation | G1–G3 | PROPOSED — not implemented |
+| L2-ASSET-INV-02 | NFT per-owner/per-instance balance restricted to 0 or 1 | G1–G3 | PROPOSED — not implemented |
+| L2-ASSET-INV-03 | Multi-asset integer balance and class/instance supply conservation | G1–G3 | PROPOSED — not implemented |
+| L2-ASSET-INV-04 | Atomic mint/burn/transfer/escrow and checked arithmetic | G1–G3 | BLOCKED — L1 state/execution |
+| L2-ASSET-ZK-01 | State-transition proof binds ownership, supply, roots, and asset provenance | G2–G3 | BLOCKED — base ZKP prerequisites |
+| L2-ASSET-ZK-02 | Circuit registration/versioning, public-input bounds, and under-constrained tests | G3 | BLOCKED — circuit evidence |
+| L2-ASSET-META-01 | Metadata commitment binds canonical bytes and schema/version | G1–G3 | PROPOSED — not ratified |
+| L2-ASSET-META-02 | Exit-critical metadata is on-chain or covered by L1 DA | G4 | BLOCKED — DA implementation |
+| L2-ASSET-META-03 | External URI/CID is optional and cannot be sole exit-critical availability | G4–G5 | PROPOSED — not implemented |
+| L2-BRIDGE-01 | L1-origin asset mint is deposit-proof-only and namespace-gated | G1–G5 | BLOCKED — bridge integration |
+| L2-BRIDGE-02 | One canonical L2 representation per L1 origin; duplicate deposits rejected | G1–G5 | BLOCKED — bridge integration |
+| L2-BRIDGE-03 | L2-native origin cannot impersonate L1 origin | G0–G3 | PROPOSED — not implemented |
+| L2-BRIDGE-04 | Reverse bridge requires finalized L2 root and validity proof | G3–G5 | BLOCKED — L1 verifier/settlement |
+| L2-EXIT-01 | Forced inclusion and escape hatch apply to all asset classes | G5 | BLOCKED — REQ-ZKP-806/807 |
+| L2-EXIT-02 | Forced exit proves ownership against an accepted/finalized L2 root | G2–G5 | BLOCKED — state root/finality |
+| L2-EXIT-03 | Unique exit nullifier prevents double release/payment | G3–G5 | BLOCKED — proof/bridge integration |
+| L2-EXIT-04 | L1-origin assets release original escrowed asset exactly once | G5 | BLOCKED — bridge integration |
+| L2-EXIT-05 | L2-native assets exit as an explicitly supported L1 claim/wrapped representation | G2–G5 | BLOCKED — L1 asset support |
+| L2-EXIT-06 | Independent exit proof construction is possible from retained/reconstructable DA | G4–G5 | BLOCKED — DA/recovery |
+
+Each requirement must be cross-referenced to corresponding rows in ATC_L2_PHASE0_EVIDENCE_MATRIX.md and the G0–G5 gate register. Where no existing row exists, add a reference in the owning source-side evidence matrix through its own repository workflow; do not silently duplicate or replace that matrix here.
+
+### 16.9 Gate binding and implementation prohibition
+
+- **G0:** no asset transaction envelope, bridge-message signing, amount encoding, or asset authorization may bypass canonical TX/signature resolution in atc-standards#53/#50.
+- **G1:** no production asset balances or ownership registry before canonical L1 account/balance/nonce state and ingress contract are established under a-townchain#125.
+- **G2:** no asset state-transition implementation before the active Node/ATC-VM execution boundary, typed block commitments, durable state root, and finality are demonstrated.
+- **G3:** no production asset circuits or rollup asset construction before REQ-ZKP-803 prerequisites (ZKP-001…007) are satisfied, circuits are registered/versioned, and proof public inputs bind canonical asset state.
+- **G4:** no exit-critical external metadata or production bridge launch without L1 DA publication, retention, retrieval, reconstruction, and availability evidence.
+- **G5:** no asset bridge or forced-exit release before forced inclusion, escape hatch, exactly-once nullifier handling, and adversarial end-to-end recovery tests are evidenced.
+
+Rust structs, ATCLang traits, RPC schemas, serialization bytes, and circuit constraints remain intentionally unspecified for implementation until their respective gates close and owning normative standards are reconciled.
+
+### 16.10 Normative performance acceptance — not achieved evidence
+
+Approved ATC-STD-ZKP-008 v1.1.0 lists the following mandatory acceptance metrics. They are requirements, not current measurements or claims of achievement:
+
+| Metric | Normative target | Evidence required |
+|---|---:|---|
+| Proof-generator throughput | ≥ 500 TPS | Reproducible benchmark, workload and hardware profile |
+| Final L1 state-commitment latency | < 15 minutes | End-to-end timing bound to finalized L1 commits |
+| DA availability | ≥ 99.9% | Defined observation window, sampling and outage evidence |
+| Emergency withdrawal success | 100% | Adversarial forced-exit and recovery test evidence |
+| Rollup batch-proof verification | < 1 second | Independent verifier benchmark on declared hardware |
+
+These targets must be tracked separately from implementation status. A metric is not satisfied by design prose, a local microbenchmark without a declared workload, or a successful unrelated CI workflow.
+
+### 16.11 Current disposition
+
+- Unified asset ledger: PROPOSED.
+- Canonical asset ID and namespace contract: NOT RATIFIED.
+- ATC-11/ATC-12 legacy asset-spec mapping to the modern registry SSOT: RECONCILIATION REQUIRED.
+- L1-origin deposit/mint and reverse-bridge paths: BLOCKED.
+- Metadata DA/recovery contract: BLOCKED.
+- FT/NFT/multi-asset forced exit: BLOCKED.
+- Runtime implementation: NOT STARTED — G0–G5 GATED.
+- This section changes documentation only; it does not change any L1, VM, ZKP, bridge, wallet, SDK, or consensus implementation.
