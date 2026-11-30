@@ -798,26 +798,26 @@ The failed gates are not repaired by changing the architecture document. The app
 
 ## 19. Latest PR-head refresh (2026-11-30)
 
-The PR head advanced after the previous validation snapshot. The following values supersede the earlier “current PR validation” reference in §18.1; the prior failures remain historical evidence for their exact prior head only.
+The PR head advanced after the previous validation snapshot. The following values describe the immediately preceding head before this two-file evidence refresh; all prior failures remain historical evidence for their exact prior heads only.
 
 | Field | Latest observed value |
 |---|---|
 | PR | #261 — OPEN / DRAFT / NOT MERGED |
 | Base branch / SHA | `main` / `efafee46e03a58b64d4a7c64d9290f3ab206354b` |
-| Latest head SHA | `d56b5d52f3162a6bd248383747fe6eb59f17c1fa` |
+| Pre-refresh head SHA | `ec91930d1329921c559283834bf37fafa0c61510` |
 | Changed files | 2 |
 | Additions / deletions | 887 / 0 |
-| Latest check-run count | 27 |
-| Queued | 25 |
-| In progress | 2 |
-| Completed conclusions | 0 at the latest poll |
+| Pre-refresh check-run count | 28 |
+| Queued | 28 |
+| In progress | 0 |
+| Completed conclusions | 0 at the pre-refresh poll |
 
-The latest check-run poll did not yet contain a completed result. Therefore:
+The pre-refresh check-run poll did not yet contain a completed result. This evidence refresh itself creates a new PR head and triggers a new check-run set. Therefore:
 - do not mark the latest head CI_VERIFIED;
 - do not treat prior-head failures as failures of the latest head until its own checks complete;
 - do not treat the absence of completed failures as PASS;
 - keep the PR Draft and unmerged.
 
-The traceability matrix has been refreshed to 28 requirement rows and its latest blob is `fa9c867188a60f63189550086f4fc7ceee4340cd`.
+The traceability matrix is refreshed to 28 requirement rows in the same atomic documentation update as this section. Its new blob SHA is captured in the post-commit verification record.
 
 **Current state:** WP-00 PARTIALLY COMPLETE; WP-01 PARTIALLY COMPLETE; normative transformation BLOCKED pending owner/governance decisions and exact-SHA evidence closure.
