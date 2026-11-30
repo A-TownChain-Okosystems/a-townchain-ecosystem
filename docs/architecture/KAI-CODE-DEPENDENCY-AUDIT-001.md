@@ -337,3 +337,29 @@ GitHub's archived flag at audit time:
 The .github meta repository and demo-repository are registry-exempt entries; they must remain in the inventory count but must not be counted as product runtime components.
 
 **Disposition:** repository count reconciliation is MAPPED and source-checked; updating the stale header and verifying the typed lifecycle/ownership schema remain open. No repository status was changed.
+
+
+## 20. Latest PR #261 validation evidence
+
+At transformation PR head `02272f40b37c91fa34d69dc8752c2224daf38176`, the latest observed workflow runs are:
+
+| Workflow | Run ID | Result at observation | Job-level evidence |
+|---|---:|---|---|
+| Repository Governance (ATC-STD-201/202/203) | 46467399877 | SUCCESS | Governance checks completed |
+| Security Assurance Pipeline | 46467399920 | SUCCESS | Security checks completed |
+| Determinism Gate | 46467399717 | FAIL | 5 Rust and 43 Python non-allowlisted findings (REQ-ENG-002) |
+| Blockchain Core Integration | 46467399938 | FAIL | Six Rust format jobs fail; SDK E2E skipped |
+| ATC Test Suite | 46467399873 | FAIL | Ruff F401 unused pytest import; Aurora Vitest reports seven worker-start errors |
+| Ecosystem Integration | 46467400010 | FAIL | Workspace tests pass; contract test job 142020568920 cannot resolve package ID `atc-ecosystem-integration` |
+| Ecosystem Release Readiness | 46467399662 | IN_PROGRESS | No final conclusion at observation |
+| CodeQL | 46467400018 | IN_PROGRESS | No final conclusion at observation |
+
+Detailed failed job IDs:
+- Determinism Rust: 142019719495; Python: 142019719990.
+- Blockchain Core Integration: 142019719764, 142019720385, 142019720392, 142019720404, 142019720716, 142019720843.
+- ATC Test Suite Ruff: 142019720316; Aurora Vitest: 142019720404.
+- Ecosystem contract test: 142020568920.
+
+The Rust static scan identifies the same five paths: ShivaCore rate limiter, atc-maintenance repair/engineering, atc-atclang and Genesis Engine tools. The Python scan identifies 43 wall-clock/random sources, concentrated in Genesis Chronicles contracts/marketplace/battle engine plus engineering scripts. The Aurora worker error is a test-runtime startup failure in `undici/lib/interceptor/decompress.js` (`TypeError: Cannot read properties of undefined (reading 'bind')`); the job reports no tests executed after the worker failures.
+
+**Interpretation:** the two successful governance/security workflows do not offset the failing determinism, core integration, test and ecosystem contract gates. The PR remains DRAFT; no merge or verification claim is made.

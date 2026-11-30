@@ -939,3 +939,10 @@ The umbrella CI format matrix runs `components/atc-node` (the frozen standalone 
 The live GitHub census confirms 33 registry entries exist with default branch `main`: 26 are not GitHub-archived and seven are GitHub-archived. The registry `count: 33` is correct; its header comment "31 repositories" is stale. The seven archived flags match the seven ARCHIVE entries in the a-townchain migration manifest. Six FROZEN repositories remain unarchived on GitHub, so hosting archive state and governance lifecycle must remain separate fields.
 
 The inventory count issue is therefore narrowed from an unknown repository-set mismatch to a stale header comment. Typed lifecycle/ownership and workspace membership reconciliation remain open.
+
+
+## 27. PR #261 current CI disposition
+
+At head `02272f40b37c91fa34d69dc8752c2224daf38176`, Repository Governance and Security Assurance are successful. Determinism Gate, Blockchain Core Integration, ATC Test Suite and Ecosystem Integration are failed; Ecosystem Release Readiness and CodeQL were still running at last observation. Exact run/job IDs and failure causes are in `KAI-CODE-DEPENDENCY-AUDIT-001.md` §20.
+
+This PR is documentation-only; these failures are existing ecosystem snapshot/runtime gates and do not result from a code modification in this PR. They remain blockers for any readiness or verification claim.
