@@ -286,3 +286,8 @@ This is strong evidence that the SCR identifier cannot be treated as finally all
 PR #119, which introduced SCR-0141, was merged on 2026-10-31 (merge timestamp recorded by GitHub), but its merge did not decide the SCR. Its current main file remains `decision: PENDING` and explicitly provisional. File merge and identifier allocation/Owner decision are separate lifecycle events.
 
 **Required next action:** do not allocate a new SCR identifier for KAI-NORM-01..08 and do not silently reuse SCR-0141. Prepare the normative clause package against the existing SCR-0141 context, label its identifier status PROVISIONAL/CONFLICT until the registry proposal and Owner validation establish otherwise, and keep the standards PR Draft. If the Owner validates SCR-0141, record that decision as an explicit evidence artifact; otherwise use the canonical allocation process once SCR-0142 is effective.
+
+
+## 14. Code-level source-to-implementation crosswalk
+
+The first exact-manifest and source audit is recorded in `KAI-CODE-DEPENDENCY-AUDIT-001.md`. It confirms that source ownership cannot be resolved from repository labels alone: Node lacks an ATC-VM dependency, node-local consensus selection overlaps with atc-algorithm, the integration package is excluded from the workspace it is tested through, and ATCLang/Genesis Chronicles subtree copies have diverged. These are implementation/manifest findings and must be reconciled before the proposed normative ownership fields are finalized.

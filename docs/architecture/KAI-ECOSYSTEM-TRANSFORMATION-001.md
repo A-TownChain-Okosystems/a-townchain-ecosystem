@@ -891,3 +891,19 @@ The crosswalk identifies ten open blockers KAI-XW-001..010. In particular:
 The follow-up inspection of atc-standards PR #120 (SCR-0142 registry implementation) found that its proposed, not-yet-merged registry marks SCR-0141 as `CONFLICT / PROVISIONAL / PENDING`, SCR-0140 as reserved by open Draft PR #116, and SCR-0142 as reserved by open Draft PR #120. PR #119's merge introduced the SCR-0141 file but did not decide the request or validate its identifier.
 
 Therefore no new SCR number is allocated by this transformation. KAI-NORM-01..08 remain change-package workstream identifiers, not SCR IDs. Any normative package using SCR-0141 must preserve its PROVISIONAL/CONFLICT state until explicit Owner validation is recorded and the canonical SCR registry is effective.
+
+
+## 23. WP-02 code and workspace audit
+
+The first read-only code/manifest pass is recorded in `docs/architecture/KAI-CODE-DEPENDENCY-AUDIT-001.md` (DRAFT / NOT VERIFIED).
+
+Critical new findings:
+- `components/node/Cargo.toml` has no ATC-VM dependency; its main loop runs a local `ConsensusEngine::devnet(3)` and `TxLedger`.
+- Node-local validator/proposer/quorum code overlaps and diverges from `components/algorithm/src/selection.rs`.
+- `ecosystem/integration` and `modules/atc-blockchain/kernel` are explicitly excluded from the root workspace; the integration test job invokes the excluded package by workspace package ID, explaining the current package-resolution failure.
+- ATCLang subtree comparison: 141 shared files, 127 identical blobs, 14 changed blobs, plus 10 monorepo-only files.
+- Genesis Chronicles subtree comparison: 92 shared files, 86 identical blobs, six changed blobs.
+- apps/atc-node versus components/node: 44 shared paths, 32 identical blobs, 12 changed blobs; apps copy is excluded from the root workspace.
+- ShivaCore's active kernel path is confirmed in GlobusOS; a-townchain-os StateStore/Snapshot remains distinct from canonical L1 state authority.
+
+Disposition: WP-02 PARTIALLY COMPLETE. No code or manifest was changed. Ownership, dependency and FV-002 remediation require normative decisions and exact-SHA conformance work.

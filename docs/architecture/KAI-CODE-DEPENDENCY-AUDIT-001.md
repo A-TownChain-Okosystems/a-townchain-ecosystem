@@ -1,0 +1,216 @@
+---
+document:
+  id: KAI-CODE-DEPENDENCY-AUDIT-001
+  title: "KAI Ecosystem — Manifest, Workspace and Code Dependency Audit"
+  version: "0.1.0"
+  status: "DRAFT"
+  normative: false
+  authority: "Architecture transformation evidence; implementation SSOTs remain in owning repositories"
+  date: "2026-11-30"
+  sources:
+    a-townchain: "bd79758a6045bef09472e2dc1fce98551f15fb04"
+    globus-os: "9ef59263216dc0fc54f0383fb6cc09b719e0e57c"
+    atclang: "516482abbfa93196ed44ed4c718d63ca43654d5f"
+    aurora-ai: "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6"
+    genesis-engine: "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef"
+    genesis-chronicles: "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9"
+    a-townchain-os: "8dbbb5ddfad1c170b30f3307fd9a646426d05b97"
+    atc-shivacore: "d817de2deccb348f7f3bc82eb13ec015992aa7b8"
+---
+
+# KAI Ecosystem — Manifest, Workspace and Code Dependency Audit
+
+> **DRAFT / EVIDENCE SNAPSHOT / NOT VERIFIED.** This is a read-only audit of current default-branch manifests, source files and repository subtree overlap. It does not change code, manifests, workspaces, registries or normative ownership. A manifest edge is evidence of declared dependency; absence of an edge is evidence only for the inspected manifest, not proof that no dynamic or protocol relationship exists.
+
+## 1. Audited repository HEADs
+
+| Repository | Main commit SHA | Recursive manifest-like files | Cargo workspace membership |
+|---|---|---:|---|
+| a-townchain | `bd79758a6045bef09472e2dc1fce98551f15fb04` | 161 | Root workspace: 24 members, 12 excluded paths |
+| globus-os | `9ef59263216dc0fc54f0383fb6cc09b719e0e57c` | 38 | Root workspace: 32 members, 1 excluded path |
+| atclang | `516482abbfa93196ed44ed4c718d63ca43654d5f` | 1 | One Rust package |
+| aurora-ai | `e05b172b9fe65a5fd7b5e27f8c77558422e67cf6` | 12 | Mixed Rust/Python/TypeScript manifests |
+| genesis-engine | `3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef` | 23 | Root workspace: 19 members |
+| genesis-chronicles | `361dbc0a9e4340713c63894d5f4fb8e5bf031fb9` |  — | Separate game repository; subtree compared below |
+| a-townchain-os | `8dbbb5ddfad1c170b30f3307fd9a646426d05b97` | 12 | `kai-os` workspace: 11 members |
+| atc-shivacore | `d817de2deccb348f7f3bc82eb13ec015992aa7b8` | 2 | Supporting material; no canonical kernel workspace |
+
+Manifest-like counts include Cargo.toml, package.json, pyproject.toml and requirements files. They are inventory counts, not active package counts. In particular, a-townchain's 161 paths include archives, excluded packages and independent sub-workspaces; the canonical root Cargo workspace contains only 24 members.
+
+## 2. P0 — Node runtime does not declare ATC-VM
+
+Evidence:
+- `a-townchain/Cargo.toml`, blob `9ed874093c2f661a514a883ba469049d7cabab9e`: root workspace includes `components/node` and `components/vm`.
+- `components/node/Cargo.toml`, blob `15d61e44dd5e2bea4d9a94aea16252b0616e6336`: dependencies include `atc-algorithm` via `../algorithm`, `atc_wallet` via `../wallet`, secp256k1, serde, serde_json and sha2. No `atc-vm` dependency is declared.
+- `components/vm/Cargo.toml`, blob `3bc54580a25d6295922d453d6426cdace0742fe8`: package `atc-vm` and `atc-vm-runner` are defined.
+- `components/node/src/main.rs`, blob `089583ab416bbb62d5827fc87dd793d70f0ce154`: starts a local `ConsensusEngine::devnet(3)`, a `TxLedger::new()`, then runs a two-second round loop.
+- `components/node/src/consensus.rs`, blob `3d426e76e0faab791e7b7099d4ea789ef2c186cb`: round execution computes and commits chain payloads without importing the ATC-VM crate.
+
+**Finding:** the audited Node package has no manifest-level dependency on the canonical ATC-VM runtime. The current node round path does not show ATC-VM execution as a required stage. This is a P0 architecture/runtime integration gap, not a reason to create a second VM inside Node.
+
+**Required action:** define the canonical Node→VM contract, declare the actual dependency only after the interface and execution semantics are approved, then add deterministic execution and state-transition tests. Preserve ATC-VM implementation SSOT at `a-townchain/components/vm`.
+
+## 3. P0 — Proposer and consensus logic are duplicated/divergent
+
+Evidence:
+- `components/node/src/validator.rs`, blob `72c4b30300ef9f469d354cb49539b24b300d5a49`: defines a local `Validator`, `ValidatorSet` and `select_proposer(height)`; comments/tests describe weighted round-robin selection.
+- `components/node/src/consensus.rs`, blob `3d426e76e0faab791e7b7099d4ea789ef2c186cb`: defines local `Vote`, `QuorumCertificate`, `ConsensusEngine`, signature verification, vote aggregation, proposer checks and finalization.
+- `components/algorithm/src/selection.rs`, blob `eab1723f3a3652df84a6c676bd252c9880469d9c`: separately defines `Validator` and `select_proposer` using stake-weighted selection and `atc_hash`.
+- `components/algorithm/Cargo.toml`, blob `d5c4a423a461a86bf01026621bb8a462eefc18e2`: package identity is `atc-algorithm`.
+- `components/node/src/chain.rs`, blob `e5bc956ac0a7f45dacc20af65e496b7546b67782`: imports `atc_algorithm::hash::atc_hash`; this does not establish that the node delegates proposer selection or consensus policy to the canonical algorithm crate.
+
+**Finding:** the node contains its own proposer-selection and consensus/finality engine while the designated algorithm component contains a separate proposer-selection function. The two selection models are not textually or semantically identical: the Node implementation documents weighted round-robin over validator voting power; the algorithm crate uses stake-weighted selection over an `atc_hash`-derived slot value.
+
+This is a demonstrated overlap in proposer-selection responsibility and consensus policy, but this audit does not yet decide which implementation is normative or whether any difference is intentionally scoped. Do not silently select one by path preference.
+
+**Required action:** perform a normative function-by-function crosswalk for proposer selection, validator set, vote encoding, signature domain, quorum, finality and state commit. Establish one canonical algorithm contract, migrate consumers and tests, then remove or demote duplicate code through a governed change. No second consensus implementation is authorized.
+
+## 4. P0 — Integration package is excluded from the workspace it is tested through
+
+Evidence:
+- Root `a-townchain/Cargo.toml`, blob `9ed874093c2f661a514a883ba469049d7cabab9e`, explicitly excludes `ecosystem/integration` and `modules/atc-blockchain/kernel`; the comments attribute both exclusions to FV-002 and identify the blockchain kernel crate as incomplete.
+- `ecosystem/integration/Cargo.toml`, blob `84253bee7a8daaa46bd8ff48505d935c51bb2b8f`, defines package `atc-ecosystem-integration` and path dependencies on `components/node`, SDK and `modules/atc-blockchain/kernel`.
+- `ecosystem/integration/src/lib.rs`, blob `5b6446273e4b3ef7c98c7ac35a53a600b7c4e648`, exercises state, consensus/finality and integration code.
+- Current failing CI job 141964597993 reports: `package ID specification atc-ecosystem-integration did not match any packages`.
+
+**Finding:** the CI command is invoking a package by workspace package ID although the root workspace explicitly excludes that package. This explains the package-resolution failure. Simply adding it to the workspace would bypass the documented FV-002 exclusion and may expose the incomplete `atc-blockchain` package dependency.
+
+**Required action:** resolve FV-002 first. Decide whether the integration crate becomes an independent workspace tested with `--manifest-path`, a root workspace member after its dependencies are complete, or a separately gated conformance project. Do not remove the exclusion or weaken the test gate without proving the dependency package compiles and its tests are meaningful.
+
+## 5. P1 — Excluded legacy blockchain crate contains another proposal pipeline
+
+Evidence:
+- `modules/atc-blockchain/kernel/Cargo.toml`, blob `d18b8ae9918bda4a29c8fb9adee017b7e5b86409`, defines package `atc-blockchain` with `src/blockchain.rs` as its library path.
+- `modules/atc-blockchain/kernel/src/blockchain.rs`, blob `5747452b10c46a862c251b4a0e68dc19757a0fbb`, defines a `ProposalPipeline` using a local `ConsensusEngine`, `MemoryPool`, `TxValidator`, `BlockChain` and `StateDb`.
+- The root workspace excludes this package and its own comment says the crate is incomplete.
+
+**Finding:** an excluded, incomplete package still contains a separate blockchain proposal pipeline and consensus references. It is not proven to build or be active. It must be treated as a blocked/legacy candidate, not as the active L1 implementation and not as a valid integration dependency.
+
+**Required action:** identify its historical authority and intended disposition. Either migrate unique required behavior into the canonical L1 components through a reviewed change, or formally deprecate/archive it. Do not activate it in CI or runtime until code completeness, ownership and protocol conformance are established.
+
+## 6. P0 — ATCLang subtree mirror has drifted from its canonical repository
+
+Tree comparison at the recorded HEADs:
+- `a-townchain/ai/atclang`: 151 files.
+- `atclang`: 141 files.
+- Shared paths: 141.
+- Identical blob SHAs: 127.
+- Shared paths with different blob SHAs: 14.
+- Additional files only in the monorepo subtree: 10.
+
+Examples of diverged files include:
+- `crates/atc-core/src/ast.rs`
+- `crates/atc-core/src/lexer.rs`
+- `crates/atc-core/src/lib.rs`
+- `crates/atc-core/src/lower.rs`
+- `crates/atc-core/src/parser.rs`
+- `crates/atc-core/tests/cli.rs`
+- `crates/atc-core/tests/contract_e1_failclosed.rs`
+
+Both copies have the same README blob `4b9aeb777494c807498c4420b930166976d7df32` and same Cargo manifest blob `d3a0af6c464f82b1a64d0c320d1651d7ffaae6b9`, but implementation files have diverged.
+
+**Finding:** the monorepo subtree is not an exact read-only mirror of the canonical `atclang` repository at the audited commits. Because `ai/atclang/crates/atc-core` is a root workspace member, it is included in the a-townchain build graph. This creates a dual-source drift risk for the language/compiler core.
+
+**Required action:** establish whether `atclang` or the monorepo subtree is the implementation SSOT. The registry currently names `atclang` as the canonical product repository. If that remains binding, make the subtree a generated/read-only mirror or remove it from active workspace membership after migration; never independently patch both copies. Preserve the 10 monorepo-only files only after classifying whether they are integration tooling or product code.
+
+## 7. P0 — Genesis Chronicles subtree has drifted from its canonical repository
+
+Tree comparison:
+- `a-townchain/ai/genesis-chronicles`: 92 files.
+- `genesis-chronicles`: 92 files.
+- Shared paths: 92.
+- Identical blob SHAs: 86.
+- Shared paths with different blob SHAs: 6.
+
+Diverged paths include README, marketplace routes and ATC contract files. The `atc-game` Cargo manifest is identical in both repositories (blob `46cac45bfab60c323ebb931493958efb85531c55`).
+
+**Finding:** the monorepo and the separately registered Genesis Chronicles repository are two content copies with six diverged paths. The monorepo workspace builds `ai/genesis-chronicles/modules/atc-game`; the separate repository is listed as the canonical game repository. The intended source-of-truth and synchronization policy are not explicit enough to prevent independent changes.
+
+**Required action:** choose one writable SSOT and declare the other as read-only subtree/mirror or remove it from the workspace. Do not merge divergent game contracts or routes without a file-level provenance and compatibility review.
+
+## 8. P1 — apps/atc-node is a diverged, excluded copy of components/node
+
+Tree comparison:
+- `a-townchain/apps/atc-node`: 45 files.
+- `a-townchain/components/node`: 55 files.
+- Shared paths: 44.
+- Identical blob SHAs: 32.
+- Shared paths with different blob SHAs: 12.
+- Components-only files: 11; apps-only files: 1.
+
+The two manifests both define package name `atc-node`, but the apps copy depends on the external `atc-algorithm` Git repository at a pinned revision, while the components copy depends on the local canonical `../algorithm` path. The root workspace excludes `apps/atc-node`.
+
+**Finding:** an excluded, diverged duplicate package identity remains in the repository. It is not an active root-workspace member, but manifest scanners and CI jobs can still discover it. The two copies have distinct dependency contracts.
+
+**Required action:** confirm the apps copy's historical role and remove/relocate/deprecate it under the migration policy after exact provenance and consumer checks. CI must distinguish active manifests from archived, excluded and historical mirrors rather than scanning all manifests as equivalent packages.
+
+## 9. ShivaCore and GlobusOS ownership evidence
+
+- `globus-os/Cargo.toml`, blob `216c99800953b9620ad38646ec143010296f0c4e`, contains 32 workspace members including `modules/atc-shivacore/kernel`.
+- `globus-os/modules/atc-shivacore/kernel/Cargo.toml`, blob `9043f13a948d55e9e039524b6cdb97b7801d69c7`, defines crate `shivacore` and uses GlobusOS system libraries.
+- `atc-shivacore/README.md`, blob `61bef10493254d9c851f6d2afee33ab701b217fa`, explicitly states that the active canonical kernel source is `globus-os/modules/atc-shivacore/kernel/` and that the atc-shivacore repository is supporting specification/tooling material, not a second kernel SSOT.
+- The identical `atc-security` manifest blob `9119a36969cbd22ecdc3adcb3154e49b2d5e06cc` appears in the support repository and under the a-townchain kernel support path; this is a supporting module manifest, not evidence of a second full kernel.
+
+**Finding:** the active physical ShivaCore kernel ownership is consistent with the documented GlobusOS path. The registry should represent logical component/specification identity separately from physical runtime source location.
+
+## 10. a-townchain-os boundary and state authority
+
+The `a-townchain-os/kai-os` workspace contains 11 packages. The inspected `kai-os/node`, `runtime`, `state` and `integration` manifests do not declare direct Cargo dependencies on the canonical a-townchain Node/VM, the GlobusOS kernel or Aurora AI crates.
+
+The `kai-os/state` crate documentation states that state semantics remain with ATCLang/ATC-VM. The integration implementation composes KAI-OS lifecycle, keyring, resource manager, sandbox, state store, snapshots, proposal registry and health services. Its proposal handoff is not evidence that the actual ATC-VM runtime is invoked.
+
+**Finding:** KAI-OS Sync/DR and integration state must not be treated as the canonical L1 chain-state SSOT without a separate approved protocol contract. The a-townchain-os repository remains the integration/build/deployment domain, but its local orchestration packages require explicit interfaces to canonical runtime systems where applicable.
+
+## 11. Manifest and CI interpretation
+
+The current "validate every manifest" approach must distinguish:
+- active root workspace members;
+- independent nested workspaces;
+- intentionally excluded packages;
+- archived documentation and examples;
+- subtree mirrors;
+- historical/legacy source copies;
+- blocked packages awaiting FV closure.
+
+A manifest file's existence does not make it an active package. A package excluded from a workspace must not be invoked through that workspace's package selector. A mirror must not become an independently writable SSOT.
+
+## 12. Required remediation order
+
+1. **R0 — Ownership declaration:** select writable SSOT and mirror policy for ATCLang, Genesis Chronicles and Node copies.
+2. **R1 — L1 execution path:** define and implement the canonical Node→ATC-VM interface; do not activate any duplicate VM.
+3. **R2 — Consensus boundary:** reconcile Node-local proposer/validator/quorum logic with `atc-algorithm`; decide the canonical function set and migrate callers.
+4. **R3 — FV-002 closure:** decide the status of `ecosystem/integration` and `modules/atc-blockchain/kernel`; make CI match the actual supported workspace model.
+5. **R4 — Manifest inventory:** classify every manifest path and update validators to test active package sets while retaining negative checks for stale copies.
+6. **R5 — a-townchain-os contracts:** verify that orchestration state remains distinct from L1 canonical state and establish explicit runtime interfaces.
+7. **R6 — Exact-SHA conformance:** run owning-repository tests, integration tests and cross-repository conformance on the final commits.
+
+## 13. Findings and statuses
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| CODE-001 | P0 | Node manifest has no ATC-VM dependency; current round loop does not show VM execution | BLOCKED |
+| CODE-002 | P0 | Node-local proposer/consensus logic overlaps and diverges from atc-algorithm selection | RESIDUAL / OWNER DECISION REQUIRED |
+| CODE-003 | P0 | CI invokes excluded integration package through root workspace selector | BLOCKED |
+| CODE-004 | P1 | Excluded atc-blockchain kernel package contains separate incomplete proposal pipeline | BLOCKED / LEGACY CANDIDATE |
+| CODE-005 | P0 | ATCLang subtree mirror has 14 changed shared files and 10 monorepo-only files | RESIDUAL |
+| CODE-006 | P0 | Genesis Chronicles subtree has six changed shared files | RESIDUAL |
+| CODE-007 | P1 | apps/atc-node diverges from components/node and shares package identity | RESIDUAL / EXCLUDED |
+| CODE-008 | P1 | KAI-OS state/snapshot is not evidence of canonical L1 state authority | MAPPED / CONTRACT EVIDENCE REQUIRED |
+| CODE-009 | P1 | Manifest scanning conflates active, excluded, nested and archived manifests | RESIDUAL |
+
+## 14. Limitations
+
+This pass inspected manifest declarations, selected source files and tree/blob overlap. It did not:
+- run local Cargo builds or test suites;
+- resolve every transitive dependency edge;
+- inspect every Rust/Python/TypeScript import;
+- validate every runtime call or wire protocol;
+- prove all duplicated files are executable or active;
+- calculate source-file SHA-256 artifacts;
+- establish approval or ownership changes.
+
+All findings remain subject to source-owner review and exact-head verification. The evidence supports architecture and CI remediation planning; it does not promote implementation maturity.
+
+## 15. Current disposition
+
+**WP-02 PARTIALLY COMPLETE.** The highest-risk manifest and code-level gaps are identified with exact repository commits and file blob SHAs. Full dependency closure and remediation remain open. No code, workspace, registry or standard was changed by this audit.
