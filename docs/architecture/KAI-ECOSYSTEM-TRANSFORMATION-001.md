@@ -921,3 +921,14 @@ Critical additions:
 - CI runs on umbrella snapshot paths. Until freshness is verified, umbrella CI does not establish conformance of the current canonical implementation.
 
 Disposition: CI evidence must be split into canonical-source tests and snapshot integration tests, with source HEAD and snapshot commit/blob relationship attached to every component result.
+
+
+## 25. Node ownership conflict and CI coverage
+
+The code audit now includes a direct conflict between:
+- standalone atc-node README claiming canonical Node runtime ownership;
+- a-townchain migration manifest marking atc-node FROZEN and migrated to `components/node`;
+- a-townchain README saying imported standalone components remain SSOT;
+- monorepo `components/node` README describing Node as a monorepo component.
+
+The umbrella CI format matrix runs `components/atc-node` (the frozen standalone snapshot), not the migrated `components/a-townchain/components/node` package. Neither inspected Node Cargo manifest declares ATC-VM despite the Node README integration contract. Resolve one Node runtime SSOT and align CI before implementation migration.

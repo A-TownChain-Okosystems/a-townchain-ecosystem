@@ -300,3 +300,21 @@ The sync workflow is manually dispatched, has write permission to contents and p
 | CODE-012 | P1 | Root migration manifest declares five imported subtrees but root workspace members include three legacy component snapshots not declared as imports | RESIDUAL |
 | CODE-013 | P0 | Umbrella CI tests snapshot paths without a mandatory canonical source SHA freshness assertion | BLOCKED |
 | CODE-014 | P1 | Subtree sync is manual-dispatch and pushes directly to main; no current last-sync evidence is declared | RESIDUAL / GOVERNANCE REVIEW REQUIRED |
+
+
+## 18. Node ownership and CI coverage conflict
+
+Additional exact source evidence:
+- Umbrella `components/atc-node/README.md`, blob `2aaeb356fbae4493c3a005e03990acdd3763ea6d`, states that `atc-node` is the canonical source for Node runtime code and that a monorepo may only integrate it in a controlled way.
+- Current standalone `atc-node/main` is `821d049efc5b592e4728b36b64038d4ce5e7d2c6`; its README blob is identical to the umbrella snapshot.
+- Current `a-townchain/components/node/README.md`, blob `57edfee2c730e6b156911eb3467d88b9e7800499`, describes the Node package as a component inside the monorepo and points to `a-townchain/components/algorithm` and `a-townchain/components/vm` as canonical upstreams.
+- Current `a-townchain/README.md`, blob `de9b1a4dbc12105469134c973345b838c9165e2a`, describes a-townchain as canonical chain/orchestration integration while saying imported component implementations retain standalone repositories as SSOT.
+- `a-townchain/MIGRATION_MANIFEST.yaml`, imported into the umbrella as blob `d11f1fe23c8182726392669cc8909c4a7b69e4e6`, marks standalone atc-node FROZEN and records its migrated target at `components/node`.
+- The standalone atc-node Cargo manifest blob `62e98bf724a4cec62ad7f3effef5a9e6a0a5fd66` depends on the external Git repository `atc-algorithm` pinned at `a9f818872a8c2ddfa4a00638e1ab7d7f42919106`. The monorepo node manifest blob `15d61e44dd5e2bea4d9a94aea16252b0616e6336` depends on local `../algorithm` and wallet. Neither manifest declares ATC-VM, although both Node READMEs describe a Node→VM relationship.
+
+**Finding:** four distinct statements conflict: standalone atc-node README says standalone repository is the canonical Node source; the monorepo migration manifest marks it frozen and migrated; the monorepo README says imported components remain standalone SSOTs; the monorepo component README describes Node as a monorepo component. The two Cargo manifests also use different algorithm dependency authorities. No unambiguous single Node runtime SSOT can be inferred without an Owner decision and migration evidence.
+
+**CI consequence:** the current umbrella Blockchain Core Integration workflow formats `components/atc-node` (the frozen standalone snapshot), not `components/a-townchain/components/node` (the migrated monorepo Node path). The canonical migrated Node package is therefore not demonstrated as covered by this particular CI matrix. The same job tests the VM subtree, whose snapshot has 49/52 identical files, three changed files and three source-only files; it does not list the canonical algorithm package.
+
+**Required action:** resolve Node ownership explicitly (standalone repository vs a-townchain/components/node), align the repository registry, migration manifest, both READMEs and Cargo dependency graph, then make CI run against the chosen canonical Node source and report snapshot tests separately. The ATC-VM dependency must be declared and exercised only after its contract is specified.
+

@@ -296,3 +296,8 @@ The first exact-manifest and source audit is recorded in `KAI-CODE-DEPENDENCY-AU
 ## 15. Umbrella snapshot governance and CI authority
 
 The umbrella repository's root `MIGRATION_MANIFEST.yaml`, `Cargo.toml`, `README.md` and subtree-sync workflow show that imported trees are snapshots, not implementation SSOTs. Exact snapshot/source blob comparisons and the conflict between archived/frozen workspace members and migrated monorepo components are recorded in `KAI-CODE-DEPENDENCY-AUDIT-001.md` §16. Normative ownership and CI evidence must bind to canonical source HEADs, not assume the umbrella snapshot is current.
+
+
+## 16. Node ownership resolution required
+
+The standalone `atc-node` README claims canonical runtime ownership while the a-townchain migration manifest marks the standalone repository frozen and migrated to `components/node`. The monorepo component README, monorepo root README and Cargo manifests use different ownership/dependency semantics. The umbrella CI matrix tests the frozen `components/atc-node` snapshot rather than the migrated `components/a-townchain/components/node` path. This conflict must be resolved by explicit Owner decision before repository ownership or Node→VM implementation changes are made; see `KAI-CODE-DEPENDENCY-AUDIT-001` §18.
