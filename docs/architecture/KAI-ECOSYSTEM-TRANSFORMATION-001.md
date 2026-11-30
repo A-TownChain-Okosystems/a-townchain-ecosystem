@@ -365,3 +365,49 @@ This plan does not authorize:
 ## 15. Change log
 
 - 2026-11-30 — Initial non-normative transformation plan prepared against ecosystem main baseline `efafee46e03a58b64d4a7c64d9290f3ab206354b` and standards main baseline `5ef28537b8d076dd9548b86ca53819d869a34d1a`. Existing architecture artifacts and open PRs identified; no approved standard, implementation SSOT, registry, validator or CI policy modified.
+
+
+## 16. Initial layer crosswalk (mapping only; no renumbering)
+
+The following crosswalk makes the current model differences explicit. It is an analytical mapping, not a normative replacement and not proof that the mapped capabilities are implemented.
+
+| Proposed target | Current Ecosystem ARCHITECTURE.md L0–L7 + X | Draft ATC-ECOSYSTEM-LAYER-ARCHITECTURE-001 L0–L10 / X1–X8 | Mapping disposition |
+|---|---|---|---|
+| Target L0 Hardware & platform | L0 System & Network (partial overlap; current L0 also includes OS/kernel/network runtime) | L0 Hardware & Compute + L1 Boot/Firmware/HAL | Split and narrow responsibility; boot/HAL boundary must be explicit |
+| Target L1 ShivaCore | L0 System & Network (kernel included) | L2 ShivaCore Kernel & TCB | Extract kernel authority from the broader current L0 |
+| Target L2 GlobusOS | L0 System & Network (OS included) | L3 GlobusOS + parts of L4 Desktop/UI | Separate OS services from kernel and desktop presentation |
+| Target L3 KAI System Services | X cross-layer control plane; parts of L5 Protocol/Economic domains and L0 platform services | X2 Identity/Access, X5 Governance, X7 Observability, X8 Build/Release and selected L3/L10 service functions | Cross-cutting and service responsibilities must be separated; do not create a duplicate central service implementation |
+| Target L4 Native execution & language runtimes | L3 Deterministic Execution / ATC-VM; parts of L7 developer-facing tooling | L6 ATC-VM/Smart Contracts + L7 Developer Platform/ATCLang | Split compiler/toolchain from VM execution and contract interfaces; preserve separate product identities |
+| Target L5 A-TownChain | L2 Blockchain Core & Consensus | L5 A-TownChain Blockchain | Strong responsibility correspondence; state/finality/storage boundary remains explicit |
+| Target L6 Aurora AI | L6 AI & Intelligence | L8 Aurora AI Platform | Strong responsibility correspondence; no consensus or canonical chain-state authority |
+| Target L7 Genesis Engine | L7 Applications & User Experience (partial; current layer also includes other applications) | L9 Applications & Ecosystem (Genesis among several products) | Extract Genesis Engine as its own product domain; keep other applications separate |
+| Target L8 Applications, products & digital economy | L5 Protocol/Economic domains + L7 Applications/UX | L5 Blockchain-adjacent services + L9 Applications & Ecosystem | Many-to-many mapping; assets, protocol services, marketplaces and user apps need distinct authority classification |
+| Target L9 Developer, integration & operations | L7 integration is represented separately in ATC-STD-202/AD-026; X includes build/evidence controls | L7 Developer Platform + L10 Integration/Deployment/Ops + X6/X8 | Split developer toolchain from integration/deployment and governance evidence; no new implementation authority |
+
+### 16.1 Required reconciliation rules
+
+1. Preserve existing IDs and source revisions while the crosswalk is under review.
+2. Do not automatically translate an old layer number into a new one; use explicit source-to-target mapping records.
+3. A source component may map to multiple responsibility domains only where its distinct responsibilities are documented; the canonical implementation owner remains singular.
+4. Distinguish product identity, repository classification, implementation path, runtime dependency and control-plane responsibility.
+5. Where a current registry uses a normative layer field, do not change that field until the relevant standard and registry migration are approved.
+6. Treat ambiguous mappings as UNRESOLVED; do not infer a mapping from repository name or diagram placement.
+7. Recompute the crosswalk against live repository/registry sources before each approval gate; this table is anchored to the source revisions listed in this plan and can become stale.
+
+### 16.2 Initial target-to-SSOT mapping disposition
+
+| Target domain | Primary canonical source candidate | Current mapping confidence | Required next evidence |
+|---|---|---|---|
+| L0 Hardware/platform | `globus-os` platform/HAL and boot source; component-specific hardware drivers where separately owned | PARTIAL | Live source census of boot, firmware, HAL, drivers, Secure Boot, TPM, IOMMU and device support |
+| L1 ShivaCore | `globus-os/modules/atc-shivacore/kernel/` | HIGH for ownership; implementation maturity not asserted | Exact source HEAD/tree/blob, syscall/IPC/capability contract and test evidence |
+| L2 GlobusOS | `globus-os` | HIGH for ownership; implementation maturity not asserted | Exact source HEAD, userspace/service/driver inventory, boot and device matrix |
+| L3 KAI system services | Distributed across existing canonical domains; no single new repository presumed | UNRESOLVED | Service catalog, owner per service, interface registry and deployment boundary |
+| L4 ATC-VM | `a-townchain/components/vm` | HIGH for ownership | Exact VM source and ATCLang artifact/verifier contract; conformance vectors |
+| L4 ATCLang | `atclang` | HIGH for ownership | Compiler/artifact formats, compatibility and source-to-bytecode conformance |
+| L5 A-TownChain | `a-townchain` | HIGH for ownership | Exact chain/node/algorithm/VM composition and deterministic state/finality evidence |
+| L6 Aurora AI | `aurora-ai` | HIGH for ownership | Runtime/tool/memory authority and safety contracts; exact model/runtime evidence |
+| L7 Genesis Engine | `genesis-engine` | HIGH for ownership | Engine/editor/runtime source census, asset pipeline and Aurora integration contract |
+| L8 Applications/economy | Existing application and product repositories, each retaining its own SSOT | PARTIAL | Per-product ownership, state authority, API contracts and release maturity |
+| L9 Developer/integration/ops | `a-townchain-os` for ecosystem build/deploy integration; native developer tools remain with their canonical owners | PARTIAL | Toolchain/package/CI/deployment/update/recovery ownership and interface inventory |
+
+“HIGH for ownership” means only that the canonical source assignment is established in the current project architecture baseline; it does not mean implemented, tested, CI_VERIFIED, E2E_VERIFIED or VERIFIED.
