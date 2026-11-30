@@ -821,3 +821,43 @@ The pre-refresh check-run poll did not yet contain a completed result. This evid
 The traceability matrix is refreshed to 28 requirement rows in the same atomic documentation update as this section. Its new blob SHA is captured in the post-commit verification record.
 
 **Current state:** WP-00 PARTIALLY COMPLETE; WP-01 PARTIALLY COMPLETE; normative transformation BLOCKED pending owner/governance decisions and exact-SHA evidence closure.
+
+
+## 20. Additional cross-standard taxonomy and product-identity conflicts
+
+Two further conflicts are confirmed directly from the current approved standards and decision register. They are semantic conflicts, not permission to change product naming or layer identifiers unilaterally.
+
+### 20.1 ATC-STD-100 language layers versus AD-026 ecosystem layers
+
+- ATC-STD-100 v2.0.0 (APPROVED), blob `b3cb0b5d9c26a96f11446c44d13a6e517a6e32ff`, defines language/technology layers L0–L8.
+- Its §6 migration note explicitly says the ecosystem layer model in AD-026 is L0–L12 and that the two layer systems are distinct.
+- The current AD-026 decision register, blob `b36a41125c1940203236d7d7e4bbaffeaf5798f5`, records a binding ecosystem sequence L0–L7.
+
+**Finding:** the statement “AD-026, L0–L12” in ATC-STD-100 does not match the live AD-026 decision register's L0–L7 sequence. It must not be assumed to be a harmless typo or used to extend AD-026. The language-layer L0–L8 model remains distinct from ecosystem build gates and proposed responsibility domains.
+
+Disposition: `KAI-WP00-008` — P0 governance/terminology residual; Owner and Standards Governance must decide whether ATC-STD-100 contains a stale reference and whether a governed correction is required.
+
+### 20.2 Aurora OS versus Aurora-AI product identity
+
+ATC-ARCH-001 v1.0.0, blob `62f2fd44fc0db115ba30f5bc9f216b7c0a36d276`, names the AI platform “Aurora OS” in its component table and diagrams, while the current product repository and KAI target use the product identity “Aurora AI” / `aurora-ai`.
+
+This is a naming/scope reconciliation issue. It does not create a second operating system and does not change Aurora's independence from ShivaCore, GlobusOS or A-TownChain.
+
+Disposition: `KAI-WP00-009` — P1 normative terminology residual; record the intended canonical display name and scope through the existing standards/Owner change process. Until approved, quote the normative source name when describing ATC-ARCH-001 and use Aurora AI only as the current product identity label.
+
+### 20.3 SCR-0141 affected-source completeness
+
+The live SCR-0141 source list does not include the separately approved ATC-ARCH-002 v1.0.0, despite its normative desktop architecture requirements affecting the proposed GlobusOS/application responsibility boundaries. SCR-0141 also records ATC-STD-000 v1.3.0, while current standards main is v1.3.1.
+
+The ATC-ARCH-002 Owner approval record (`approval/APPROVAL-DECISION-2026-11-17-001-ATC-ARCH-002.md`, blob `ec5335ce05c1cc4dc678af4da0a50ecca6fc1c52`) confirms APPROVED / normative and explicitly says ACTIVE is not declared; it records 7/32 covered, 13 partial and 12 not covered.
+
+Disposition: `KAI-WP00-010` — P0 change-impact completeness residual; add ATC-ARCH-002 and refresh ATC-STD-000 version references through the existing SCR review process. Do not edit the approved desktop standard directly.
+
+### 20.4 Pull-request identity correction
+
+The traceability record's PR #138 reference belongs to `A-TownChain-Okosystems/atc-standards`, not `a-townchain-ecosystem`. It is open, Draft, titled “docs(SCR-0145): KAI-OS unified build proposal”, with head `1da5e88162e196a021ef10aa59f70ac0e32d75d1` and base `5ef28537b8d076dd9548b86ca53819d869a34d1a`. All PR references in the matrix must include repository identity, not only a PR number.
+
+### 20.5 Latest pre-refresh check observation
+
+Immediately before this two-file update, PR #261 head `9ab79051b19db239c51ac980485f25ccd2ffddb7` had three queued check runs and no completed conclusions. The update below advances the head and will trigger another check set; only the post-commit exact-head results can determine current CI status.
+
