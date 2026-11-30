@@ -262,3 +262,27 @@ Acceptance requires exact commit SHA, file blob SHA, affected requirement IDs, t
 **WP-01A–WP-01E: SOURCE CROSSWALK DRAFTED; NOT CLOSED.** This document establishes the source-level model and the required normative work packages. It does not assert that every repository, manifest, interface or implementation has been audited.
 
 No normative source or runtime implementation has been changed in this work package. The next controlled step is a standards-repository change branch containing the proposed clause edits and their SCR/approval package. Existing approved rules remain binding until their replacements are approved and effective.
+
+
+## 13. SCR identity registry proposal — additional evidence (not yet authoritative)
+
+A separate open Draft PR exists in `atc-standards`:
+
+- PR #120, title `[Draft][SCR-0142] SCR registry implementation`
+- Head: `019e0fa71ed804932ce224913d4eef0b6ed94d60`
+- Base: `af98f5e3766db99f33497c1044b0521dea8c7593`
+- Proposed registry file blob: `68ea41bfea388580df6c8b1fe813cdb7570892e6`
+- Proposed SCR-0142 file blob: `bc86eb6c1c2035a7c0ada90748bbdfab6c309591`
+- PR status at inspection: OPEN / DRAFT / NOT MERGED.
+
+The proposed (not yet canonical) `registry/scr-registry.yaml` records:
+- SCR-0140 as RESERVED by open Draft PR #116;
+- SCR-0141 as CONFLICT / PROVISIONAL / decision PENDING, because its own file says the identity awaits Owner validation;
+- SCR-0142 as RESERVED by the open Draft PR #120;
+- no unresolved numeric ranges in that proposal snapshot.
+
+This is strong evidence that the SCR identifier cannot be treated as finally allocated. It is **not** a canonical registry decision until PR #120 is approved and merged. The SCR-0142 proposal itself states that automatic assignment is disabled, reuse is forbidden and unknown identity is blocked.
+
+PR #119, which introduced SCR-0141, was merged on 2026-10-31 (merge timestamp recorded by GitHub), but its merge did not decide the SCR. Its current main file remains `decision: PENDING` and explicitly provisional. File merge and identifier allocation/Owner decision are separate lifecycle events.
+
+**Required next action:** do not allocate a new SCR identifier for KAI-NORM-01..08 and do not silently reuse SCR-0141. Prepare the normative clause package against the existing SCR-0141 context, label its identifier status PROVISIONAL/CONFLICT until the registry proposal and Owner validation establish otherwise, and keep the standards PR Draft. If the Owner validates SCR-0141, record that decision as an explicit evidence artifact; otherwise use the canonical allocation process once SCR-0142 is effective.

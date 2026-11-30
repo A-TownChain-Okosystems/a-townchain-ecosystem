@@ -884,3 +884,10 @@ The crosswalk identifies ten open blockers KAI-XW-001..010. In particular:
 - SCR-0141 is PENDING and its own content marks its identifier provisional; its ATC-STD-000 version reference is v1.3.0 while current standards main is v1.3.1.
 
 **Disposition:** WP-01A–WP-01E are drafted at source-crosswalk level but remain open until the product map, live repository census, exact code dependency graph, owner decisions and standards change package are independently evidenced. No claim of normative or implementation verification is made.
+
+
+## 22. SCR identity allocation constraint
+
+The follow-up inspection of atc-standards PR #120 (SCR-0142 registry implementation) found that its proposed, not-yet-merged registry marks SCR-0141 as `CONFLICT / PROVISIONAL / PENDING`, SCR-0140 as reserved by open Draft PR #116, and SCR-0142 as reserved by open Draft PR #120. PR #119's merge introduced the SCR-0141 file but did not decide the request or validate its identifier.
+
+Therefore no new SCR number is allocated by this transformation. KAI-NORM-01..08 remain change-package workstream identifiers, not SCR IDs. Any normative package using SCR-0141 must preserve its PROVISIONAL/CONFLICT state until explicit Owner validation is recorded and the canonical SCR registry is effective.
