@@ -9,7 +9,7 @@ document:
   baseline:
     ecosystem_main: "efafee46e03a58b64d4a7c64d9290f3ab206354b"
     ecosystem_transformation_head: "b031fbb23fb89eee4121b9e064621aa07eff4c42"
-    standards_main: "5ef28537b8d076dd9548b86ca53819d869a34d1"
+    standards_main: "5ef28537b8d076dd9548b86ca53819d869a34d1a"
     decision_register_blob: "b36a41125c1940203236d7d7e4bbaffeaf5798f5"
   date: "2026-11-30"
   related:
@@ -64,7 +64,7 @@ All source refs below are the audited main-branch baseline at the recorded commi
 | Standards registry | main baseline | atc-standards/registry/standards.yaml | `c6aa01e96b5c9779cdc49b325cd28bd41f166901` | Standard identity, version and lifecycle status |
 | Ecosystem master architecture | ACTIVE label; authority still requires reconciliation | a-townchain-ecosystem/ARCHITECTURE.md | `ea3a93cdb6f66eb33caf8fd7715e184fd524b27e` | System-of-systems responsibility model L0–L7 and X control plane |
 
-**Snapshot discipline:** the standards main commit used for this source set is `5ef28537b8d076dd9548b86ca53819d869a34d1`; the ecosystem main baseline is `efafee46e03a58b64d4a7c64d9290f3ab206354b`. The AD-026 decision-register blob is recorded above. The containing commit and any separate signature/approval artifact must be attached to the formal decision package if required by the approval process. Do not treat blob provenance as signature evidence.
+**Snapshot discipline:** the standards main commit used for this source set is `5ef28537b8d076dd9548b86ca53819d869a34d1a`; the ecosystem main baseline is `efafee46e03a58b64d4a7c64d9290f3ab206354b`. The AD-026 decision-register blob is recorded above. The containing commit and any separate signature/approval artifact must be attached to the formal decision package if required by the approval process. Do not treat blob provenance as signature evidence.
 
 ## 3. Taxonomy crosswalk
 

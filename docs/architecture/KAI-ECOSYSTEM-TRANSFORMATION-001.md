@@ -364,7 +364,7 @@ This plan does not authorize:
 
 ## 15. Change log
 
-- 2026-11-30 — Initial non-normative transformation plan prepared against ecosystem main baseline `efafee46e03a58b64d4a7c64d9290f3ab206354b` and standards main baseline `5ef28537b8d076dd9548b86ca53819d869a34d1a`. Existing architecture artifacts and open PRs identified; no approved standard, implementation SSOT, registry, validator or CI policy modified.
+- 2026-11-30 — Initial non-normative transformation plan prepared against ecosystem main baseline `efafee46e03a58b64d4a7c64d9290f3ab206354b` and standards main baseline `5ef28537b8d076dd9548b86ca53819d869a34d1aa`. Existing architecture artifacts and open PRs identified; no approved standard, implementation SSOT, registry, validator or CI policy modified.
 
 
 ## 16. Initial layer crosswalk (mapping only; no renumbering)
@@ -421,7 +421,7 @@ This section supersedes any earlier source-version assumptions in this draft. Al
 
 | Repository | Default branch | Inspected main HEAD | Branch protection |
 |---|---|---|---|
-| `atc-standards` | main | `5ef28537b8d076dd9548b86ca53819d869a34d1a` | enabled |
+| `atc-standards` | main | `5ef28537b8d076dd9548b86ca53819d869a34d1aa` | enabled |
 | `a-townchain-ecosystem` | main | `efafee46e03a58b64d4a7c64d9290f3ab206354b` | enabled |
 | `globus-os` | main | `9ef59263216dc0fc54f0383fb6cc09b719e0e57c` | enabled |
 | `a-townchain` | main | `bd79758a6045bef09472e2dc1fce98551f15fb04` | enabled |
@@ -461,7 +461,7 @@ The initial crosswalk in §16 was incomplete because it did not explicitly inclu
 | `ATC-ECOSYSTEM-TARGET-STATE-001.md` | `251e2d0cb1063f9f4f84694dca1a47f42323162a` | DRAFT / NOT VERIFIED; target L0–L9 + X0–X36 | Existing planning target. It explicitly says registry remains L0–L10 + X1–X8 and migration/approval are pending |
 | `ATC-ECOSYSTEM-REPOSITORY-STRUCTURE-001.md` | `0fe2de33098e089aa28ca20c266d89fc24b2ca3a` | PROPOSED / NOT VERIFIED; preserves L0–L7 + X master model | Repository organization proposal, not authority to change SSOTs |
 | `ATC-CATALOG-TAXONOMY-001.json` | `62eb918896b09bac414c8d9bda0b7bc53c7131f5` | PROPOSED_NOT_SOURCE_VERIFIED | Taxonomy metadata only; explicitly separate from layer and implementation ownership |
-| `ATC-DEPENDENCY-GRAPH-001.json` | `6b7e988bec8b0be26fd6bde581db05f6e437f764` | DRAFT, generated 2026-10-12 | Historical derived graph; its provenance pins standards main `dc0ff69d8f1abb4bc4ba7a409d5bad20cf5e8f41`, not current main `5ef28537b8d076dd9548b86ca53819d869a34d1a`. It must be regenerated from current registries before use. |
+| `ATC-DEPENDENCY-GRAPH-001.json` | `6b7e988bec8b0be26fd6bde581db05f6e437f764` | DRAFT, generated 2026-10-12 | Historical derived graph; its provenance pins standards main `dc0ff69d8f1abb4bc4ba7a409d5bad20cf5e8f41`, not current main `5ef28537b8d076dd9548b86ca53819d869a34d1aa`. It must be regenerated from current registries before use. |
 | `ATC-7-SYSTEM-ARCHITECTURE-REVIEW-001.md` | `4cb72aab8543d1214bb320852d2e71d8ee806783` | DRAFT / RESIDUAL; two connected authority paths | Platform/OS and blockchain/deterministic execution are modeled separately; this is a useful candidate reconciliation, not an approval |
 
 **Correction to §16:** L0–L9 + X0–X36 is not a newly invented target of this transformation. It already exists in ATC-ECOSYSTEM-TARGET-STATE-001 and is itself explicitly DRAFT / NOT VERIFIED. The target model in this document must be reconciled against it, including treatment of L10 and all existing X1–X8/X0–X36 identifiers. No layer registry is changed by this correction.
@@ -499,7 +499,7 @@ ATC-STD-100 also maintains a separate language/protocol-layer taxonomy and expli
 |---|---|---|---|---|---|
 | #119 | atc-standards | MERGED | `84fe586d63fca02d4842513a26825d7632d2d4ef` | historical main | Merged SCR-0141 proposal text; does not decide the SCR |
 | #120 | atc-standards | OPEN / DRAFT | `019e0fa71ed804932ce224913d4eef0b6ed94d60` | `af98f5e3766db99f33497c1044b0521dea8c7593` | SCR registry implementation proposal; no approval assumed |
-| #138 | atc-standards | OPEN / DRAFT | `1da5e88162e196a021ef10aa59f70ac0e32d75d1` | `5ef28537b8d076dd9548b86ca53819d869a34d1a` | SCR-0145 unified build proposal; must be reconciled with AD-026 and this transformation |
+| #138 | atc-standards | OPEN / DRAFT | `1da5e88162e196a021ef10aa59f70ac0e32d75d1` | `5ef28537b8d076dd9548b86ca53819d869a34d1aa` | SCR-0145 unified build proposal; must be reconciled with AD-026 and this transformation |
 | #184 | a-townchain-ecosystem | OPEN / DRAFT | `538c8d9567897f821d3f541aad0b94d133e5f597` | `c83bf4e581f121f374f5d6619ceab20f97f9d1a1` | Layer/catalog work; base is behind current main and must be reconciled before reuse |
 | #236 | a-townchain-ecosystem | OPEN / DRAFT | `3f700eaf860f5bd9e7d718eb9454b4d2874862c9` | `08df784788932df3f4392440b33b711a100c7a1f` | Seven building-block boundaries; base is behind current main |
 | #240 | a-townchain-ecosystem | OPEN / DRAFT | `cdad6edbb1071ae6ec1c075e564ab9f604ad340e` | `40cf00e9620cc5c19b80e25a728c06a9afc5e42b` | Strategy baseline; base is behind current main |
@@ -583,7 +583,7 @@ This section supersedes any earlier coarse ownership inference where the live re
 
 | Repository | Default branch | Inspected HEAD |
 |---|---|---|
-| atc-standards | main | `5ef28537b8d076dd9548b86ca53819d869a34d1a` |
+| atc-standards | main | `5ef28537b8d076dd9548b86ca53819d869a34d1aa` |
 | a-townchain-ecosystem | main | `efafee46e03a58b64d4a7c64d9290f3ab206354b` |
 | globus-os | main | `9ef59263216dc0fc54f0383fb6cc09b719e0e57c` |
 | a-townchain | main | `bd79758a6045bef09472e2dc1fce98551f15fb04` |
@@ -855,7 +855,7 @@ Disposition: `KAI-WP00-010` — P0 change-impact completeness residual; add ATC-
 
 ### 20.4 Pull-request identity correction
 
-The traceability record's PR #138 reference belongs to `A-TownChain-Okosystems/atc-standards`, not `a-townchain-ecosystem`. It is open, Draft, titled “docs(SCR-0145): KAI-OS unified build proposal”, with head `1da5e88162e196a021ef10aa59f70ac0e32d75d1` and base `5ef28537b8d076dd9548b86ca53819d869a34d1a`. All PR references in the matrix must include repository identity, not only a PR number.
+The traceability record's PR #138 reference belongs to `A-TownChain-Okosystems/atc-standards`, not `a-townchain-ecosystem`. It is open, Draft, titled “docs(SCR-0145): KAI-OS unified build proposal”, with head `1da5e88162e196a021ef10aa59f70ac0e32d75d1` and base `5ef28537b8d076dd9548b86ca53819d869a34d1aa`. All PR references in the matrix must include repository identity, not only a PR number.
 
 ### 20.5 Latest pre-refresh check observation
 
