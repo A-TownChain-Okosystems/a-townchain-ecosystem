@@ -573,3 +573,149 @@ The transformation PR now contains two controlled architecture artifacts:
 2. The separate 24-record Soll-Ist traceability matrix.
 
 Both remain DRAFT and non-normative. Their exact final commit and blob SHAs must be re-read after the last update; CI status must be checked against that exact branch head. The PR remains Draft until CI failures have been inspected and the crosswalk/Owner review package is complete.
+
+
+## 17. WP-00 live source audit — exact evidence snapshot (2026-11-30)
+
+This section supersedes any earlier coarse ownership inference where the live registry, migration record or source tree provides more specific evidence. Blob SHAs below identify file content; repository HEADs identify the inspected tree revision. Neither is an approval signature.
+
+### 17.1 Inspected default-branch HEADs
+
+| Repository | Default branch | Inspected HEAD |
+|---|---|---|
+| atc-standards | main | `5ef28537b8d076dd9548b86ca53819d869a34d1a` |
+| a-townchain-ecosystem | main | `efafee46e03a58b64d4a7c64d9290f3ab206354b` |
+| globus-os | main | `9ef59263216dc0fc54f0383fb6cc09b719e0e57c` |
+| a-townchain | main | `bd79758a6045bef09472e2dc1fce98551f15fb04` |
+| atclang | main | `516482abbfa93196ed44ed4c718d63ca43654d5f` |
+| aurora-ai | main | `e05b172b9fe65a5fd7b5e27f8c77558422e67cf6` |
+| genesis-engine | main | `3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef` |
+| a-townchain-os | main | `8dbbb5ddfad1c170b30f3307fd9a646426d05b97` |
+| atc-shivacore | main | `d817de2deccb348f7f3bc82eb13ec015992aa7b8` |
+
+All eight originally scoped repositories and the additionally inspected `atc-shivacore` repository reported protected main branches in the live branch checks. This is a revision snapshot only; it is not an implementation maturity statement.
+
+### 17.2 Normative and registry source fingerprints
+
+| Source | Main blob SHA | Current observed meaning |
+|---|---|---|
+| ATC-ARCH-001 v1.0.0 | `62f2fd44fc0db115ba30f5bc9f216b7c0a36d276` | Normative KAI-OS architecture; six core technologies; ShivaCore, ATC-VM, ATCLang and other role definitions |
+| ATC-ARCH-002 v1.0.0 | `e3e7f94846c92b47442464f38e0615d763496813` | Normative GlobusOS desktop profile and single-authority rules |
+| ATC-STD-202 v1.2.0 | `3e3cdd80109d9508cf7a8791f813965454c74972` | Normative repository classification and AD-026 dependency direction |
+| ATC-STD-204 v1.0.0 | `912d80e3957213f9f6b930b188cd558e62f3a658` | Normative dependency/interface registry, declared edges, registered interfaces and DAG requirement |
+| registry/repositories.yaml | `81cb6898001804d9a1c774e302cf39248d7860fc` | Repository identity, classification, canonical mapping and migration annotations |
+| registry/dependencies.yaml | `428e239ccba3e62a2f869c3eb8761ece61603cfa` | Declared repository-level `uses:` edges |
+| registry/interfaces.yaml | `fa9c4dcd91389c7a7bffeb161d5704d232ed70c0` | Interface IDs and provider/consumer records; observed entries are still `seed` |
+| SCR-0141.md | `4bf7367375d2f4d2cf27674af4200e9e3b34a6df` | PENDING reconciliation proposal; SCR identifier explicitly provisional pending Owner validation |
+| a-townchain-os-docs/docs/DECISIONS_REGISTER.md | `b36a41125c1940203236d7d7e4bbaffeaf5798f5` | AD-026 recorded RESOLVED/VERBINDLICH with explicit sequential order |
+
+### 17.3 ShivaCore identity, specification repository and physical implementation path
+
+The source evidence requires three separate concepts to be recorded; the previous one-line ownership mapping was insufficient.
+
+1. **Normative role identity:** ATC-ARCH-001 §3 names ShivaCore as the kernel and lists `atc-shivacore` as its repository. ATC-STD-202 classifies `atc-shivacore` as CORE/OS, R4, L1.
+2. **Repository content observed at inspected HEAD:** `atc-shivacore` (`d817de2deccb348f7f3bc82eb13ec015992aa7b8`) contains architecture/specification documents, a security module, tools and an SDK. Its recursive tree did not show a kernel crate or kernel source tree. Its `ARCHITECTURE.md` blob is `1bfa4d066af43a036ac726a3b24f2939cc739cd8` and describes a reusable, OS-neutral microkernel contract.
+3. **Physical active kernel implementation observed:** `globus-os` at `9ef59263216dc0fc54f0383fb6cc09b719e0e57c` contains `modules/atc-shivacore/kernel/Cargo.toml` (blob `9043f13a948d55e9e039524b6cdb97b7801d69c7`) and `modules/atc-shivacore/kernel/src/lib.rs` (blob `4752af44d3552e49ba60b3cf7870642257124687`). The GlobusOS migration inventory explicitly labels `modules/atc-shivacore/kernel/` as Kernel-Source-of-Truth; its own blob is `f2ba4276e5d965bd2c885caf92345e139a4f197d`.
+
+**Disposition:** the architecture identity/specification owner and the physical implementation path must not be collapsed into a single repository-name field. The current registry/standard classification and the observed source placement are not fully aligned. Until an authoritative ownership/migration record resolves this, record:
+- component identity/specification owner: `atc-shivacore` (subject to registry/ownership validation);
+- observed active kernel implementation path: `globus-os/modules/atc-shivacore/kernel/`;
+- implementation SSOT status: source-backed in GlobusOS; cross-repository ownership alignment remains RESIDUAL;
+- no kernel implementation in `atc-shivacore` is inferred from its name or architecture specification;
+- archived copies in `a-townchain/docs/archive/` are historical evidence, not active implementation SSOTs.
+
+This distinction preserves the existing source-of-truth implementation path without silently rewriting the normative repository classification.
+
+### 17.4 Blockchain monorepo migration — specification versus runtime implementation
+
+The live `registry/repositories.yaml` distinguishes a named VM specification domain from the VM runtime implementation:
+- `vm_specification` references `atc-vm`;
+- `vm_runtime` maps to `a-townchain`, with canonical path `a-townchain/components/vm` and the old `atc-vm` source repository frozen/reference-only after SCR-0127;
+- `consensus_algorithm` references the `atc-algorithm` domain;
+- `consensus` runtime maps to `a-townchain/components/algorithm`;
+- wallet maps to `a-townchain/components/wallet`, with `atc-wallet` recorded archived.
+
+The current `a-townchain/main` recursive tree confirms active paths `components/vm`, `components/algorithm` and `components/wallet`, including Cargo manifests and Rust source files. For example:
+- VM architecture blob: `6d0d4bd41a0034cf3dfcbb5a63239861ab76e876`;
+- algorithm architecture blob: `938e34c7f79c5e9d5e518ecb081ea1d23a029980`;
+- wallet architecture blob: `2c6f605b9066168307db8d3c2c46106bf7361db8`.
+
+The monorepo migration PR #22 is MERGED at merge commit `1056601ed8bf068077934d46d8da1229cbac8e04`, and reports a 13-component subtree import. However, the PR title/body references SCR-0126 while the current repository registry annotations reference SCR-0127. That identifier discrepancy must be reconciled against the actual approved SCR and migration manifest; do not silently normalize it.
+
+**Disposition:** retain the user's existing monorepo SSOT paths for VM runtime, consensus runtime and wallet. Treat old source repositories, specification identities and runtime implementation paths as distinct records. Verify exact source/consumer dependencies before promoting any edge.
+
+### 17.5 AD-026 and the repository registry are different authority dimensions
+
+The live AD-026 entry in `a-townchain-os-docs/docs/DECISIONS_REGISTER.md` records this binding sequence:
+
+`L0 atclang → L1 atc-shivacore → L2 aurora-ai → L3 a-townchain → L4 globus-os → L5 services → L6 genesis-engine/genesis-chronicles → L7 a-townchain-os`.
+
+Each layer starts only after the previous layer reaches its gate. This is an explicit Owner decision dated 2026-09-07, not merely an inferred graph.
+
+The current `registry/repositories.yaml` also labels `layer_taxonomy_draft` as DRAFT pending ATC-STD-LAYER-001, while ATC-STD-202 §6 and AD-026 still state binding L0–L7 directionality. This creates a semantic governance distinction:
+- AD-026 sequence is a binding build-readiness / gate sequence unless the Owner changes its scope.
+- `registry/repositories.yaml` is the canonical repository mapping and includes migration/status details.
+- the `layer_taxonomy_draft` field is explicitly not a finalized replacement layer taxonomy.
+- a responsibility-layer or product-pillar map cannot replace the AD-026 sequence or create dependency edges.
+
+The reconciliation must explicitly determine whether the layer number in each registry row means build gate, repository classification, responsibility domain or runtime dependency. Until then, layer-number-based automated transformations are BLOCKED.
+
+### 17.6 Dependency/interface registry readiness findings
+
+The current dependency registry declares, among other edges:
+- `atclang` → `atc-shivacore`;
+- `atc-shivacore` → `a-townchain`, `aurora-ai`, `globus-os` and other consumers;
+- `a-townchain` → contract/SDK/node consumers;
+- `genesis-engine` → SDK;
+- `a-townchain-os` → ATCLang, ShivaCore, A-TownChain and Aurora.
+
+The current interface registry marks IFC-0001 through IFC-0010 as `seed`; its header says the required interface test suites are still to be supplied before promotion to active. ATC-STD-204 requires registered interfaces and integration tests for provider→consumer edges.
+
+**Finding:** the existence of registry entries does not establish operational interface conformance. The graph also still lists legacy repository identities such as `atc-vm` and `atc-algorithm` as frozen references while runtime implementation has migrated into `a-townchain/components/*`. The next audit must validate the registry-to-manifest-to-code path and establish whether the current graph edges are semantically correct for the migrated monorepo.
+
+No dependency edge or interface entry is changed by this plan.
+
+### 17.7 Corrected source-of-truth mapping status
+
+| Capability | Normative / registry identity | Observed physical implementation path | Current disposition |
+|---|---|---|---|
+| ShivaCore kernel | `atc-shivacore` component identity in ATC-ARCH-001 / ATC-STD-202 / registry | `globus-os/modules/atc-shivacore/kernel/` | RESIDUAL: identity/specification owner vs implementation location must be reconciled |
+| GlobusOS | `globus-os` | `globus-os/` | Ownership mapping established; runtime maturity assessed separately |
+| ATC-VM specification | `atc-vm` domain | specification repository and references | Separate from runtime SSOT |
+| ATC-VM runtime | registry maps canonical runtime to `a-townchain` | `a-townchain/components/vm/` | Ownership/path confirmed by registry and live tree |
+| Consensus specification/domain | `atc-algorithm` identity | specification/domain repository | Separate from migrated runtime implementation |
+| Consensus runtime | registry maps canonical runtime to `a-townchain` | `a-townchain/components/algorithm/` | Ownership/path confirmed by registry and live tree |
+| Wallet | `a-townchain` canonical monorepo | `a-townchain/components/wallet/` | Ownership/path confirmed; old `atc-wallet` recorded archived |
+| ATCLang | `atclang` | `atclang/` | Normative identity and repository align |
+| Aurora AI | `aurora-ai` | `aurora-ai/` | Normative identity and repository align |
+| Genesis Engine | `genesis-engine` | `genesis-engine/` | Normative/registry identity and repository align |
+| Ecosystem integration | `a-townchain-os` | `a-townchain-os/` | Build/integration role; not a component implementation authority |
+| Ecosystem control plane | `a-townchain-ecosystem` | `a-townchain-ecosystem/` | Audit/catalog/evidence aggregation; not normative or component SSOT |
+
+### 17.8 WP-00 closure state
+
+WP-00 is **PARTIALLY COMPLETE**, not closed:
+- [x] Current default-branch HEADs captured for the nine repositories listed above.
+- [x] Primary normative architecture and repository standards re-read.
+- [x] Repository, dependency and interface registries re-read.
+- [x] AD-026 source text and merge evidence for the blockchain monorepo migration inspected.
+- [x] Physical kernel and blockchain component paths confirmed from recursive source trees.
+- [ ] SCR-0141 identifier allocation and Owner validation resolved.
+- [ ] AD-026 containing commit provenance and separate Owner approval/signature artifact captured if required by the approval package.
+- [ ] All repository `.atc/ownership.yaml`, `.atc/repository.yaml`, manifests and Cargo/workspace dependencies reconciled against registry records.
+- [ ] All registry edges traced to actual provider/consumer imports and registered interface test suites.
+- [ ] SCR-0126 vs SCR-0127 migration reference discrepancy resolved.
+- [ ] Full 26-active-repository inventory and archive/freeze state independently verified against current organization data.
+
+### 17.9 New residual/blocker records
+
+| ID | Finding | Severity | State | Closure evidence |
+|---|---|---|---|---|
+| KAI-WP00-001 | ATC-ARCH-001/ATC-STD-202 classify ShivaCore under `atc-shivacore`, but active kernel source is physically in GlobusOS | P0 architecture/ownership | RESIDUAL / migration blocked | Owner-approved identity-vs-implementation mapping, ownership files and exact-SHA evidence |
+| KAI-WP00-002 | `atc-shivacore` repository tree has specs/SDK/tools/security modules but no kernel crate; repository name alone cannot establish implementation SSOT | P0 source-of-truth | RESIDUAL | Component/path census and approved source ownership record |
+| KAI-WP00-003 | AD-026 sequence, ATC-STD-202 directionality and draft registry layer taxonomy have distinct semantics | P0 governance | BLOCKED for layer renumbering | Owner decision and governed semantic crosswalk |
+| KAI-WP00-004 | Interface registry IFC-0001..IFC-0010 remains `seed`; required integration test suites not evidenced as active | P0 integration | BLOCKED for interface conformance claim | Test suites, provider/consumer CI evidence and approved status transition |
+| KAI-WP00-005 | Dependency registry still contains migrated/frozen legacy repository identities and may not model actual monorepo consumer edges completely | P0 dependency governance | RESIDUAL | Exact registry-to-manifest-to-code edge audit and approved SCR |
+| KAI-WP00-006 | Monorepo migration is merged, but PR #22 title references SCR-0126 while registry references SCR-0127 | P1 governance traceability | RESIDUAL | Approved migration SCR and manifest/decision record cross-reference |
+| KAI-WP00-007 | SCR-0141 is PENDING and explicitly provisional pending Owner validation of identifier allocation | P0 governance | BLOCKED for normative progression | Owner validation and authoritative SCR allocation evidence |
+
