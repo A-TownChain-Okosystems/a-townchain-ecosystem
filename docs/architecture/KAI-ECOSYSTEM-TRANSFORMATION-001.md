@@ -719,3 +719,78 @@ WP-00 is **PARTIALLY COMPLETE**, not closed:
 | KAI-WP00-006 | Monorepo migration is merged, but PR #22 title references SCR-0126 while registry references SCR-0127 | P1 governance traceability | RESIDUAL | Approved migration SCR and manifest/decision record cross-reference |
 | KAI-WP00-007 | SCR-0141 is PENDING and explicitly provisional pending Owner validation of identifier allocation | P0 governance | BLOCKED for normative progression | Owner validation and authoritative SCR allocation evidence |
 
+
+
+## 18. WP-01 traceability artifact and current PR validation
+
+The companion requirement-level matrix is maintained separately so the transformation plan remains the governance/execution framework and the matrix remains the row-level evidence register.
+
+**Companion artifact:** `docs/architecture/KAI-ARCH-SOLL-IST-TRACEABILITY-001.md`  
+**Status:** DRAFT / NON-NORMATIVE / NOT VERIFIED.  
+**Current matrix blob:** `332fa8ada8ff0c1a5fb4a27784546851ac856ce7`.
+
+The matrix currently records 28 requirement rows. Its scope is an initial baseline, not a complete organization-wide census. It distinguishes mapping, implementation, verification and authority lifecycle so that a normative approval is never misreported as implementation maturity.
+
+### 18.1 PR #261 current exact-HEAD validation snapshot
+
+At the latest check-run inspection for PR #261 head `6c5f0a9c5ec74ddb87c37bf126131881599db1a8`, GitHub returned 37 check runs:
+
+| Result | Count |
+|---|---:|
+| Failure | 12 |
+| Success | 13 |
+| Neutral | 1 |
+| Skipped | 1 |
+| In progress | 3 |
+| Queued / not yet completed | 7 |
+| Total | 37 |
+
+The PR remains OPEN / DRAFT / NOT MERGED. The PR contains two documentation files: this transformation plan and the companion traceability matrix. No component implementation, normative standard, registry, workflow or branch-protection policy was modified by these documentation commits.
+
+### 18.2 Failure evidence inspected
+
+The following failure causes are directly visible in job logs. They are reported as observed failures on the PR merge commit, not automatically attributed as regressions introduced by the documentation-only diff.
+
+| Gate / job | Observed failure | Classification |
+|---|---|---|
+| `repository-integrity` | Fixed component loop fails on `MISSING components/globus-os` | Workflow expectation / component inventory mismatch; intended layout contract unresolved |
+| `python-projects` | Ruff reports multiple project findings, including 183 errors in one scanned project and 22 in another | Existing Python quality findings; exact ownership/remediation must be assigned |
+| `a-townchain-rust` | Determinism gate reports five non-allowlisted clock/non-determinism findings across kernel security, engineering tools and Genesis tooling | Determinism policy/scope finding; classify each path before any allowlist or code change |
+| `a-townchain-python` | Determinism gate reports 43 wall-clock/random findings in Genesis Chronicles contracts and engine | Determinism policy/scope finding; consensus/contract path classification required |
+| `rust-components (atc-indexer)` | `cargo metadata` cannot find `components/atc-indexer/Cargo.toml` | Stale or mismatched component path in workflow matrix after migration |
+| `rust-components (a-townchain-vm)` | Rustfmt reports formatting diffs in VM E2E tests | Component-owned formatting residual |
+| `rust-components (atc-mining)` | Rustfmt reports formatting diffs in mining reward code | Component-owned formatting residual |
+| `rust-components (atc-node)` | Rustfmt reports formatting diffs in node integration tests | Component-owned formatting residual |
+| `rust-components (atc-governance)` | Rustfmt reports formatting diffs across governance source files | Component-owned formatting residual |
+| `aurora-tests` | Vitest cannot start multiple fork workers in atc-aistudio tests | Test-runner/worker execution failure; root cause not yet isolated |
+| `Ecosystem contract tests` | Job exits with code 101; captured excerpt does not yet isolate the failing assertion/panic | Unresolved; full failure context and exact failing test required |
+
+The failed gates are not repaired by changing the architecture document. The appropriate owning repositories and CI workflow definitions must be audited separately. No automatic formatting, allowlist, workflow-matrix or test-runner edits are authorized by WP-01.
+
+### 18.3 Immediate CI and evidence actions
+
+1. Preserve the current failing logs as evidence tied to the exact PR merge/head SHA.
+2. Obtain the full failing test output for `Ecosystem contract tests` and the remaining failed `a-townchain-python` job before assigning a root cause.
+3. Compare the component-path inventory consumed by `repository-integrity` and Rust workflow matrices with the canonical repository and monorepo registries.
+4. Route code formatting and Python lint findings to their canonical component owners; do not make cross-repository cleanup commits in this architecture PR.
+5. Review determinism findings against the actual deterministic TCB/consensus/contract scope; do not blanket-allow wall-clock or randomness.
+6. Re-run all affected checks only after the relevant owners resolve their findings. Every result must bind to the new exact head.
+7. Keep PR #261 in Draft until Technical, Security and Architecture reviews, WP-00 closure and the source-to-source crosswalk are complete.
+
+### 18.4 Updated WP-01 disposition
+
+- [x] Initial 28-row requirement-level matrix created and linked as a companion artifact.
+- [x] Normative source and exact blob references added for the primary architecture and repository standards.
+- [x] AD-026 binding sequence represented separately from product and responsibility taxonomies.
+- [x] Kernel specification identity and physical implementation path separated.
+- [x] VM/consensus specification and runtime implementation roles separated.
+- [x] Current PR #261 check-run state refreshed on the latest observed head.
+- [x] Representative failed job logs inspected and root-cause categories recorded.
+- [ ] Complete requirement decomposition across all ten target responsibility domains.
+- [ ] Verify every matrix source commit SHA in addition to its blob SHA.
+- [ ] Close all 12 failed check runs or formally disposition non-blocking checks with owner-approved evidence.
+- [ ] Complete registry-to-manifest-to-code trace for every declared repository dependency.
+- [ ] Resolve SCR-0141 identifier and normative decision state.
+- [ ] Obtain Technical, Security, Architecture and Owner decisions before normative migration.
+
+**Current WP-01 state: PARTIALLY COMPLETE / RESIDUAL.** The traceability baseline exists, but complete coverage, exact-SHA implementation evidence, owner decisions and passing applicable gates are not yet established.
