@@ -932,3 +932,10 @@ The code audit now includes a direct conflict between:
 - monorepo `components/node` README describing Node as a monorepo component.
 
 The umbrella CI format matrix runs `components/atc-node` (the frozen standalone snapshot), not the migrated `components/a-townchain/components/node` package. Neither inspected Node Cargo manifest declares ATC-VM despite the Node README integration contract. Resolve one Node runtime SSOT and align CI before implementation migration.
+
+
+## 26. Repository census reconciliation
+
+The live GitHub census confirms 33 registry entries exist with default branch `main`: 26 are not GitHub-archived and seven are GitHub-archived. The registry `count: 33` is correct; its header comment "31 repositories" is stale. The seven archived flags match the seven ARCHIVE entries in the a-townchain migration manifest. Six FROZEN repositories remain unarchived on GitHub, so hosting archive state and governance lifecycle must remain separate fields.
+
+The inventory count issue is therefore narrowed from an unknown repository-set mismatch to a stale header comment. Typed lifecycle/ownership and workspace membership reconciliation remain open.

@@ -301,3 +301,10 @@ The umbrella repository's root `MIGRATION_MANIFEST.yaml`, `Cargo.toml`, `README.
 ## 16. Node ownership resolution required
 
 The standalone `atc-node` README claims canonical runtime ownership while the a-townchain migration manifest marks the standalone repository frozen and migrated to `components/node`. The monorepo component README, monorepo root README and Cargo manifests use different ownership/dependency semantics. The umbrella CI matrix tests the frozen `components/atc-node` snapshot rather than the migrated `components/a-townchain/components/node` path. This conflict must be resolved by explicit Owner decision before repository ownership or Node→VM implementation changes are made; see `KAI-CODE-DEPENDENCY-AUDIT-001` §18.
+
+
+## 17. Repository census result
+
+The live GitHub metadata census confirms all 33 rows in `registry/repositories.yaml` exist and use `main` as default branch. The `count: 33` value is correct; the header comment stating 31 repositories is stale. GitHub reports 26 repositories not archived and seven archived: atc-wallet, atc-indexer, atc-explorer, atc-interop, atc-oracle, atc-mining and atc-storage. The six frozen records remain unarchived on GitHub. See `KAI-CODE-DEPENDENCY-AUDIT-001.md` §19.
+
+The count discrepancy is therefore resolved as a stale header, not a missing or extra registry row. The lifecycle distinction remains important: GitHub archived flag, governance frozen status and runtime migration status are separate properties.

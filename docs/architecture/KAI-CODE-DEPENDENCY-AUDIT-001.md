@@ -318,3 +318,22 @@ Additional exact source evidence:
 
 **Required action:** resolve Node ownership explicitly (standalone repository vs a-townchain/components/node), align the repository registry, migration manifest, both READMEs and Cargo dependency graph, then make CI run against the chosen canonical Node source and report snapshot tests separately. The ATC-VM dependency must be declared and exercised only after its contract is specified.
 
+
+
+## 19. Live GitHub repository census
+
+The `atc-standards/registry/repositories.yaml` snapshot at main `5ef28537b8d076dd9548b86ca53819d869a34d1a` (blob `81cb6898001804d9a1c774e302cf39248d7860fc`) contains 33 repository records. Every listed repository was checked through GitHub repository metadata and exists with default branch `main`.
+
+GitHub's archived flag at audit time:
+
+**26 repositories not archived** (this is a hosting flag, not proof of implementation maturity):
+`atc-engineering`, `atc-standards`, `a-townchain-os-docs`, `atc-shivacore`, `atclang`, `aurora-ai`, `a-townchain`, `a-townchain-os`, `atc-vm`, `atc-node`, `atc-contracts`, `atc-algorithm`, `atc-zkp`, `atc-sdk`, `atc-compute`, `atc-marketplace`, `atc-launchpad`, `globus-os`, `genesis-engine`, `genesis-chronicles`, `.github`, `atc-ide`, `atc-toolchain`, `genesis-franchise-factory`, `a-townchain-ecosystem`, `demo-repository`.
+
+**7 repositories archived on GitHub**:
+`atc-wallet`, `atc-indexer`, `atc-explorer`, `atc-interop`, `atc-oracle`, `atc-mining`, `atc-storage`.
+
+**Reconciliation:** the registry's `count: 33` matches the 33 listed/verified repositories. The header comment claiming "31 repositories" is stale and must be corrected. The seven GitHub-archived repositories match the seven ARCHIVE entries in the a-townchain migration manifest. The six frozen repositories (atc-node, atc-algorithm, atc-vm, atc-contracts, atc-sdk, atc-zkp) are not GitHub-archived; do not conflate `frozen` lifecycle status with GitHub's `archived=true` flag.
+
+The .github meta repository and demo-repository are registry-exempt entries; they must remain in the inventory count but must not be counted as product runtime components.
+
+**Disposition:** repository count reconciliation is MAPPED and source-checked; updating the stale header and verifying the typed lifecycle/ownership schema remain open. No repository status was changed.
