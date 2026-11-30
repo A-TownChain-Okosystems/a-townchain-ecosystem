@@ -861,3 +861,26 @@ The traceability record's PR #138 reference belongs to `A-TownChain-Okosystems/a
 
 Immediately before this two-file update, PR #261 head `9ab79051b19db239c51ac980485f25ccd2ffddb7` had three queued check runs and no completed conclusions. The update below advances the head and will trigger another check set; only the post-commit exact-head results can determine current CI status.
 
+
+
+## 21. Expanded source crosswalk and normative migration authorization
+
+The Owner has explicitly authorized the transformation scope to include changes to standards, governance, decision records, repository ownership and interface contracts where evidence demonstrates necessity. This authorizes preparation and execution of governed change packages; it does not convert an unapproved proposal into a normative standard or bypass the approval process defined by current ATC-STD-000 v1.3.1.
+
+The detailed source authority, exact blob references, taxonomy crosswalk, ownership findings, registry discrepancies, proposed normative change packages and acceptance gates are recorded in:
+
+- `docs/architecture/KAI-ARCH-SOURCE-CROSSWALK-001.md`
+- Document ID: `KAI-ARCH-SOURCE-CROSSWALK-001`
+- Status: DRAFT / NON-NORMATIVE / NOT VERIFIED
+
+**Architecture decision for the transformation design:** do not introduce a fourth numbered L0–L9 taxonomy. Use independent product, responsibility, language/technology, repository-ownership and runtime-dependency models with typed mappings. A mapping must never imply a runtime dependency.
+
+The crosswalk identifies ten open blockers KAI-XW-001..010. In particular:
+- AD-026 is a binding L0–L7 sequential build/dependency decision; it cannot be silently reinterpreted as a responsibility-only taxonomy.
+- ATC-STD-100 v2.0.0 defines language/technology L0–L8 but refers to AD-026 as L0–L12, inconsistent with the live decision register.
+- The repository registry has a 31-versus-33 inventory inconsistency and conflates specification/component identity with runtime implementation locations.
+- The interface registry has ten `seed` records and legacy/frozen/archived consumer names requiring code-level reconciliation.
+- ATC-ARCH-002 is APPROVED but its own source says ACTIVE is not declared pending COM-ARCH-201..210 evidence.
+- SCR-0141 is PENDING and its own content marks its identifier provisional; its ATC-STD-000 version reference is v1.3.0 while current standards main is v1.3.1.
+
+**Disposition:** WP-01A–WP-01E are drafted at source-crosswalk level but remain open until the product map, live repository census, exact code dependency graph, owner decisions and standards change package are independently evidenced. No claim of normative or implementation verification is made.
