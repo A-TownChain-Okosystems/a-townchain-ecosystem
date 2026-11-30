@@ -546,7 +546,7 @@ The requirement-level WP-01 baseline is maintained separately at:
 - Document ID: `KAI-ARCH-SOLL-IST-TRACEABILITY-001`
 - Version: `0.1.0`, DRAFT / NON-NORMATIVE / NOT VERIFIED
 - Current blob after the 2026-11-30 update: `6b90cfe3fdc48dab941d855758a8af9ff236440c`
-- Coverage: 24 initial requirement records
+- Coverage: 48 current requirement records, expanded through WP-01 and WP-02
 
 This matrix does not replace the canonical component/function catalog. It records architecture-level requirements, exact source authorities, current mapping/implementation/verification dimensions and required next actions.
 
