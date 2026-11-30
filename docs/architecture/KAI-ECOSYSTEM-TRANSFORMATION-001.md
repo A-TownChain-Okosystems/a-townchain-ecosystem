@@ -536,3 +536,40 @@ For PR #261 head `54e45e5fe57101bd6fbf1030dbb2894bdf7090c1`, GitHub reports 37 t
 - WP-01E: inspect the failed PR #261 checks and update this PR only after the root causes and exact-HEAD rerun evidence are available.
 
 No normative, registry, implementation, CI-policy or branch-protection change is authorized by these audit findings.
+
+
+## 19. Traceability artifact and additional normative discrepancy
+
+The requirement-level WP-01 baseline is maintained separately at:
+
+- `docs/architecture/KAI-ARCH-SOLL-IST-TRACEABILITY-001.md`
+- Document ID: `KAI-ARCH-SOLL-IST-TRACEABILITY-001`
+- Version: `0.1.0`, DRAFT / NON-NORMATIVE / NOT VERIFIED
+- Current blob after the 2026-11-30 update: `6b90cfe3fdc48dab941d855758a8af9ff236440c`
+- Coverage: 24 initial requirement records
+
+This matrix does not replace the canonical component/function catalog. It records architecture-level requirements, exact source authorities, current mapping/implementation/verification dimensions and required next actions.
+
+### 19.1 ATC-STD-100 cross-taxonomy discrepancy
+
+The live `ATC-STD-100 v2.0.0` source (blob `b3cb0b5d9c26a96f11446c44d13a6e517a6e32ff`) defines a mandatory Language Architecture L0–L8. It explicitly states that language layers are distinct from ecosystem layers, which is the correct separation of taxonomy axes. However, its migration note refers to the ecosystem model under AD-026 as L0–L12, while the current AD-026 decision-register entry defines L0–L7.
+
+This is a further source-level inconsistency. It must be reconciled by clause-level review; this plan does not assume whether the L0–L12 reference is historical, superseded or erroneous. The language-layer model must not be used to renumber the ecosystem build or responsibility model.
+
+### 19.2 Canonical monorepo source anchors
+
+At the inspected A-TownChain main HEAD `bd79758a6045bef09472e2dc1fce98551f15fb04`:
+
+- `components/vm/Cargo.toml` blob `3bc54580a25d6295922d453d6426cdace0742fe8` declares package `atc-vm`.
+- `components/algorithm/Cargo.toml` blob `d5c4a423a461a86bf01026621bb8a462eefc18e2` declares package `atc-algorithm`.
+
+These source anchors corroborate the monorepo implementation paths recorded in the repository registry. They do not prove full protocol conformance or VERIFIED maturity. The separate `atc-vm` and `atc-algorithm` repositories must be reconciled as specification/support authorities, not presumed to be competing runtime implementations.
+
+### 19.3 Current PR branch after WP-00/WP-01 additions
+
+The transformation PR now contains two controlled architecture artifacts:
+
+1. This transformation plan.
+2. The separate 24-record Soll-Ist traceability matrix.
+
+Both remain DRAFT and non-normative. Their exact final commit and blob SHAs must be re-read after the last update; CI status must be checked against that exact branch head. The PR remains Draft until CI failures have been inspected and the crosswalk/Owner review package is complete.
