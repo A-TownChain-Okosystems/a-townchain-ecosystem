@@ -214,3 +214,89 @@ All findings remain subject to source-owner review and exact-head verification. 
 ## 15. Current disposition
 
 **WP-02 PARTIALLY COMPLETE.** The highest-risk manifest and code-level gaps are identified with exact repository commits and file blob SHAs. Full dependency closure and remediation remain open. No code, workspace, registry or standard was changed by this audit.
+
+
+## 16. Umbrella control-plane snapshot and CI-source audit
+
+The `a-townchain-ecosystem` repository explicitly describes its `components/` trees as imported Git subtree snapshots and states that canonical source repositories remain SSOT. This distinction is correct in principle, but the live workspace and CI matrix do not consistently enforce it.
+
+### 16.1 Umbrella import manifest and sync workflow
+
+Evidence:
+- Root `MIGRATION_MANIFEST.yaml`, blob `2f10a3b6db9acf2d1587e35b12d1dc7a9356a980`, lists five imported sources: atclang, a-townchain, atc-shivacore, aurora-ai and genesis-engine, with initial source commits from 2026-09-17.
+- Root `Cargo.toml`, blob `a88c7c9c0bf7a5697c155b609d8f52fa9b2aa474`, has only three root workspace members: `components/atc-mining`, `components/atc-node`, `components/atc-wallet`. It excludes the nested algorithm/VM workspaces and several other component paths.
+- `.github/workflows/ecosystem-subtree-sync.yml`, blob `051dc8c395231fa4b395d76fff85722c197066a8`, is `workflow_dispatch` only. It synchronizes exactly the five listed subtree prefixes and pushes the resulting state directly to `main`.
+- Root `README.md`, blob `85eff5532d5baec29b0b08c24eab24045fc21636`, explicitly says imported component trees are integration snapshots and do not transfer SSOT ownership.
+
+The migration manifest records the initial import source commits but no current last-synced commit per component. A manual-only workflow does not guarantee that CI snapshots match canonical source HEADs.
+
+### 16.2 Exact snapshot drift against current canonical source
+
+All comparisons below are path/blob SHA comparisons between the current umbrella `main` subtree and the current source repository `main`. "Changed" means same relative path but different blob SHA; it does not by itself establish which version is correct.
+
+| Umbrella subtree | Canonical source repo | Snapshot files | Source files | Shared identical | Shared changed | Source-only |
+|---|---|---:|---:|---:|---:|---:|
+| components/a-townchain | a-townchain | 4,101 | 11,444 | 4,034 | 67 | 7,343 |
+| components/atclang | atclang | 139 | 141 | 133 | 6 | 2 |
+| components/atc-shivacore | atc-shivacore | 106 | 106 | 106 | 0 | 0 |
+| components/aurora-ai | aurora-ai | 535 | 556 | 529 | 6 | 21 |
+| components/genesis-engine | genesis-engine | 210 | 210 | 202 | 8 | 0 |
+
+Additional nested copies:
+- `components/a-townchain/ai/atclang` versus `atclang`: 141 shared paths, 127 identical blobs, 14 changed shared blobs, 10 additional monorepo paths.
+- `components/a-townchain/ai/genesis-chronicles` versus `genesis-chronicles`: 92 shared paths, 86 identical blobs, six changed blobs.
+- `components/a-townchain/components/node` versus current `a-townchain/components/node`: 53 snapshot files, 55 source files, 48 identical shared blobs, five changed shared blobs and two source-only files.
+
+**Finding:** CI in the umbrella can test a stale or divergent snapshot rather than the current canonical implementation. A passing umbrella CI run is not proof of the current canonical source unless the snapshot/source commit relationship is explicitly verified.
+
+### 16.3 Legacy root workspace members conflict with monorepo migration
+
+The root umbrella workspace still includes `components/atc-node`, `components/atc-mining` and `components/atc-wallet` as members. The a-townchain migration manifest, blob `d11f1fe23c8182726392669cc8909c4a7b69e4e6`, records:
+- atc-node as FROZEN;
+- atc-mining and atc-wallet as ARCHIVED;
+- canonical migrated components under `a-townchain/components/node`, `components/mining` and `components/wallet`.
+
+The root umbrella migration manifest lists only five subtree imports and does not declare these three root Cargo workspace members as current canonical imports.
+
+Comparison against their separate source repositories:
+- umbrella `components/atc-node` versus `atc-node`: 45/45 paths shared, 44 identical blobs, Cargo.toml differs;
+- umbrella `components/atc-mining` versus `atc-mining`: 48/48 paths shared, 47 identical blobs, Cargo.toml differs;
+- umbrella `components/atc-wallet` versus `atc-wallet`: 99/99 paths shared, 96 identical blobs, Cargo.toml and two source files differ.
+
+The current separate source main SHAs at audit time are:
+- atc-node: `821d049efc5b592e4728b36b64038d4ce5e7d2c6`;
+- atc-mining: `227f2d700307191f59596c5a78ccfd3a4b657aa9`;
+- atc-wallet: `812a31d292364304c72cae8be6f448c130d7428e`.
+
+**Finding:** archived/frozen component snapshots remain active members of the umbrella Cargo workspace while the monorepo is designated as the migrated L1 component home. The umbrella build may therefore validate historical standalone copies instead of canonical migrated components.
+
+**Required action:** remove archived/frozen snapshots from active workspace membership after their integration/evidence role is separately represented, or explicitly declare them as compatibility fixtures with a limited non-production test scope. Do not retain them as competing runtime SSOTs.
+
+### 16.4 Current CI jobs execute umbrella snapshot paths
+
+The failing Blockchain Core Integration matrix names `components/atc-node`, `components/atc-mining`, `components/atc-indexer`, `components/a-townchain/components/vm`, `components/atc-sdk` and `components/a-townchain/modules/atc-governance`. These paths are within the umbrella snapshot, not direct checkouts of the owning source repositories.
+
+The current PR #261 run (commit `540c11bf90ff69e74fcda7d5e743fdef9152e962`) records:
+- Blockchain Core Integration: six Rust format jobs failed; SDK E2E skipped.
+- Determinism Gate: 43 Python and five Rust static non-determinism findings; ATCLang, ShivaCore and Genesis Engine sub-jobs succeeded.
+- ATC Test Suite: Ruff F401 unused `pytest` import; Aurora Vitest had seven unhandled worker-start errors, with `undici/lib/interceptor/decompress.js` throwing `TypeError: Cannot read properties of undefined (reading 'bind')`.
+- Repository Governance and Security Assurance: success at the time of this audit.
+- Other jobs were still in progress or queued; no complete PR CI conclusion is claimed.
+
+**Required CI contract:** every component job must report (a) the snapshot commit/blob it tested, (b) canonical source HEAD, (c) snapshot lag/drift result, and (d) whether the tested code is an active runtime SSOT, a mirror or a compatibility fixture. Snapshot tests and canonical-source tests must be reported separately.
+
+### 16.5 Sync workflow governance risk
+
+The sync workflow is manually dispatched, has write permission to contents and pushes `HEAD:main` directly. This is inconsistent with a strict PR-first protected-main process unless a separately approved automation exception exists. It also has no declared last-successful-sync evidence in the migration manifest.
+
+**Required action:** use a dedicated sync branch and PR, attach per-subtree source commit SHAs and diff summaries, validate no unintended SSOT transfer, and merge through the normal protected-branch gate. Do not sync stale component trees blindly.
+
+## 17. Additional findings and statuses
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| CODE-010 | P0 | Umbrella subtree snapshots differ from current canonical source HEADs; e.g. a-townchain 67 changed shared blobs and 7,343 source-only files | RESIDUAL |
+| CODE-011 | P0 | Umbrella root Cargo workspace builds atc-node/atc-mining/atc-wallet snapshots marked frozen/archived by the monorepo migration record | BLOCKED / OWNER DECISION REQUIRED |
+| CODE-012 | P1 | Root migration manifest declares five imported subtrees but root workspace members include three legacy component snapshots not declared as imports | RESIDUAL |
+| CODE-013 | P0 | Umbrella CI tests snapshot paths without a mandatory canonical source SHA freshness assertion | BLOCKED |
+| CODE-014 | P1 | Subtree sync is manual-dispatch and pushes directly to main; no current last-sync evidence is declared | RESIDUAL / GOVERNANCE REVIEW REQUIRED |

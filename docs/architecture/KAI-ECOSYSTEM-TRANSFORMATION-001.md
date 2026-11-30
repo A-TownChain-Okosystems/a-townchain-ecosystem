@@ -907,3 +907,17 @@ Critical new findings:
 - ShivaCore's active kernel path is confirmed in GlobusOS; a-townchain-os StateStore/Snapshot remains distinct from canonical L1 state authority.
 
 Disposition: WP-02 PARTIALLY COMPLETE. No code or manifest was changed. Ownership, dependency and FV-002 remediation require normative decisions and exact-SHA conformance work.
+
+
+## 24. Umbrella snapshot freshness and CI authority
+
+The read-only comparison of `a-townchain-ecosystem/components/*` against canonical source `main` shows measurable subtree drift. The full results are in `KAI-CODE-DEPENDENCY-AUDIT-001.md` §16.
+
+Critical additions:
+- a-townchain umbrella subtree: 4,101 files versus 11,444 in source; 4,034 identical, 67 changed shared blobs, 7,343 source-only.
+- ATCLang, Aurora AI and Genesis Engine subtrees also contain changed/missing files; ShivaCore subtree is byte-identical in the compared tree.
+- The umbrella root workspace still builds `components/atc-node`, `components/atc-mining` and `components/atc-wallet`, while the monorepo migration manifest marks atc-node frozen and atc-mining/atc-wallet archived.
+- The subtree sync workflow is manual-dispatch and pushes directly to main; no per-component current sync SHA is recorded.
+- CI runs on umbrella snapshot paths. Until freshness is verified, umbrella CI does not establish conformance of the current canonical implementation.
+
+Disposition: CI evidence must be split into canonical-source tests and snapshot integration tests, with source HEAD and snapshot commit/blob relationship attached to every component result.

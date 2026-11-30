@@ -91,11 +91,18 @@ A source document being APPROVED does not make its implementation ACTIVE or VERI
 | KAI-REQ-048 | Excluded incomplete blockchain kernel package must not be activated as a second L1 implementation without ownership and conformance resolution. | a-townchain root Cargo blob `9ed874093c2f661a514a883ba469049d7cabab9e`; `modules/atc-blockchain/kernel/Cargo.toml` blob `d18b8ae9918bda4a29c8fb9adee017b7e5b86409`; source blob `5747452b10c46a862c251b4a0e68dc19757a0fbb` | Root excludes package due FV-002; source contains separate ProposalPipeline/ConsensusEngine references but is not proven buildable or active. | MAPPED | BLOCKED | NOT_VERIFIED | Determine historical authority and either migrate unique required behavior into canonical components or formally deprecate the incomplete package. |
 
 
+
+| KAI-REQ-049 | Umbrella integration CI must prove that each imported subtree matches or is explicitly lagged against its canonical source HEAD. | a-townchain-ecosystem main `efafee46e03a58b64d4a7c64d9290f3ab206354b`; root MIGRATION_MANIFEST blob `2f10a3b6db9acf2d1587e35b12d1dc7a9356a980`; subtree comparison evidence in KAI-CODE-DEPENDENCY-AUDIT-001 §16 | a-townchain subtree: 4,101 snapshot files vs 11,444 source; 4,034 identical, 67 changed, 7,343 source-only. Other imported systems also have drift. | MAPPED | RESIDUAL | NOT_VERIFIED | Add per-component source SHA, snapshot SHA, lag/drift report and separate canonical-source CI from umbrella snapshot CI. |
+| KAI-REQ-050 | Archived/frozen component snapshots must not remain active runtime workspace members when canonical runtime has migrated to a-townchain. | Umbrella Cargo blob `a88c7c9c0bf7a5697c155b609d8f52fa9b2aa474`; a-townchain migration manifest blob `d11f1fe23c8182726392669cc8909c4a7b69e4e6` | Umbrella root workspace members include atc-node, atc-mining and atc-wallet; monorepo migration records atc-node frozen and atc-mining/atc-wallet archived. | UNRESOLVED | BLOCKED | NOT_VERIFIED | Remove from active runtime workspace or explicitly classify as compatibility fixtures after consumer and workflow audit. |
+| KAI-REQ-051 | Umbrella migration manifest, workspace membership and sync workflow must declare the same component set and current sync state. | Root MIGRATION_MANIFEST blob `2f10a3b6db9acf2d1587e35b12d1dc7a9356a980`; root Cargo blob `a88c7c9c0bf7a5697c155b609d8f52fa9b2aa474`; sync workflow blob `051dc8c395231fa4b395d76fff85722c197066a8` | Migration manifest lists five imported subtrees; root Cargo workspace includes three other component packages; sync workflow only updates the five imported subtrees and is workflow_dispatch-only. | MAPPED | RESIDUAL | NOT_VERIFIED | Reconcile declared imports, workspace members, excluded paths and current source SHAs in one generated sync/ownership manifest. |
+| KAI-REQ-052 | Umbrella subtree synchronization must preserve protected-main governance and record source-to-snapshot provenance. | `.github/workflows/ecosystem-subtree-sync.yml` blob `051dc8c395231fa4b395d76fff85722c197066a8`; root README blob `85eff5532d5baec29b0b08c24eab24045fc21636` | Workflow is manual dispatch with contents write and pushes HEAD directly to main; no current per-subtree sync commit evidence in migration manifest. | MAPPED | RESIDUAL | NOT_VERIFIED | Move sync to branch/PR workflow with source SHA manifest, drift report and required protected-branch reviews. |
+
+
 ## 3. Coverage summary
 
 | Category | Current result |
 |---|---|
-| Requirements recorded | 48 |
+| Requirements recorded | 52 |
 | Fully source-mapped | Partial; source mappings exist for most records |
 | Unresolved authority semantics | AD-026 scope, seven-pillar relationship, ATC-ARCH-001 component scope, kernel capability semantics, consensus spec semantics |
 | Registry consistency residuals | IFC-0008 consumer/edge mismatch; IFC-0009 no consumers; seed interface status |

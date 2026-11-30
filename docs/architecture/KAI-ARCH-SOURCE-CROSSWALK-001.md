@@ -291,3 +291,8 @@ PR #119, which introduced SCR-0141, was merged on 2026-10-31 (merge timestamp re
 ## 14. Code-level source-to-implementation crosswalk
 
 The first exact-manifest and source audit is recorded in `KAI-CODE-DEPENDENCY-AUDIT-001.md`. It confirms that source ownership cannot be resolved from repository labels alone: Node lacks an ATC-VM dependency, node-local consensus selection overlaps with atc-algorithm, the integration package is excluded from the workspace it is tested through, and ATCLang/Genesis Chronicles subtree copies have diverged. These are implementation/manifest findings and must be reconciled before the proposed normative ownership fields are finalized.
+
+
+## 15. Umbrella snapshot governance and CI authority
+
+The umbrella repository's root `MIGRATION_MANIFEST.yaml`, `Cargo.toml`, `README.md` and subtree-sync workflow show that imported trees are snapshots, not implementation SSOTs. Exact snapshot/source blob comparisons and the conflict between archived/frozen workspace members and migrated monorepo components are recorded in `KAI-CODE-DEPENDENCY-AUDIT-001.md` §16. Normative ownership and CI evidence must bind to canonical source HEADs, not assume the umbrella snapshot is current.
