@@ -67,7 +67,7 @@ A source document being APPROVED does not make its implementation ACTIVE or VERI
 
 | Category | Current result |
 |---|---|
-| Requirements recorded | 24 |
+| Requirements recorded | 28 |
 | Fully source-mapped | Partial; source mappings exist for most records |
 | Unresolved authority semantics | AD-026 scope, seven-pillar relationship, ATC-ARCH-001 component scope, kernel capability semantics, consensus spec semantics |
 | Registry consistency residuals | IFC-0008 consumer/edge mismatch; IFC-0009 no consumers; seed interface status |
