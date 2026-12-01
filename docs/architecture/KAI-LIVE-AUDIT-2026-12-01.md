@@ -118,8 +118,8 @@ Stand nach dieser Fassung: **136 Funktionen**, davon **121 mit Quelltextbeleg** 
 | KAI-FN-KRN-13 | **Fehlerbehandlung** | Exceptions und Faults kontrolliert behandeln | globus-os<br>`modules/atc-shivacore/kernel/src/fault.rs` | braucht: KAI-FN-KRN-05 | L0 | IDT, Page-Fault-Handler, Panic | ✅ IMPLEMENTED |
 | KAI-FN-KRN-14 | **Kernel Logging** | Fehler nachvollziehbar machen | globus-os<br>`modules/atc-shivacore/kernel/src/serial.rs` | braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-PLT-08 | L0 | Serielle Konsole, Ringpuffer | ✅ IMPLEMENTED |
 
-- **KAI-FN-KRN-07** (`): t
-- **KAI-FN-KRN-12** (K): e
+- **KAI-FN-KRN-07**: Quelltext liegt in `legacy/kernel-src-uncompiled/threads.rs`; nicht im aktiven Build.
+- **KAI-FN-KRN-12**: Kein Quelltextbeleg für SMP im geprüften Repository-Stand.
 
 ### 4.2 GlobusOS
 
@@ -150,8 +150,8 @@ Stand nach dieser Fassung: **136 Funktionen**, davon **121 mit Quelltextbeleg** 
 | KAI-FN-OS-23 | **Identity-Transaktionsjournal** | Identitätsänderungen crash-sicher und nachvollziehbar machen | globus-os<br>`system/identity/src/transaction_journal.rs` | braucht: KAI-FN-OS-05 | L1 | TransactionState, JournalRecord, JournalBackend | 🔲 ABSTRAKTION |
 | KAI-FN-OS-24 | **VFS-Journal (Crash-Konsistenz)** | Dateisystemoperationen nach Absturz konsistent wiederherstellen | globus-os<br>`system/vfs/src/journal.rs` | braucht: KAI-FN-OS-04 | L1 | JournalOp, JournalRecord, Checksumme | ⚠️ SPLIT / OFFEN |
 
-- **KAI-FN-OS-17** (`): p
-- **KAI-FN-OS-21** (4): 9
+- **KAI-FN-OS-17**: Quelltext liegt in `legacy/kernel-src-uncompiled/power.rs`; nicht im aktiven Build. Der Symbolfund ist kein Implementierungsnachweis.
+- **KAI-FN-OS-21**: ATCLang-Datei ist ein Stub; `mount`, `read` und `write` enthalten TODOs und Default-Rückgaben. Modulstatus: GEPLANT, Parse 0 %, Tests 0.
 
 ### 4.3 A-TownChain
 
