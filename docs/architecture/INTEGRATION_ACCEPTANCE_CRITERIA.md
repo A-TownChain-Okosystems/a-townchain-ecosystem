@@ -1,24 +1,31 @@
 ---
 document_id: ATC-KAI-OS-INTEGRATION-001
 title: Integration Acceptance Criteria
-version: 0.1.0
+version: 0.2.0
 status: DRAFT
 type: Anlage zu ATC-KAI-OS-ROADMAP-001
+updated: 2026-12-01
 ---
 
 # Integration Acceptance Criteria
 
-| Integration | Abnahmekriterium | Status 17.11.2026 |
+| Integration | Abnahmekriterium | Status |
 |---|---|---|
-| ATCLang + ATC-VM | Programm kompiliert, unabhaengig validiert, auf der VM ausgefuehrt, identischer Zustandsuebergang bei Wiederholung | nicht nachgewiesen |
-| ATC-VM + A-TownChain | Vertragsausfuehrung deterministisch, Gas begrenzt, Abbruch eindeutig | nicht nachgewiesen |
-| ShivaCore + GlobusOS | Sicheres Betriebssystem mit getesteter Authority und vollstaendiger Ressourcenfreigabe | Kernel-Suiten gruen, Integration nicht nachgewiesen |
-| ShivaCore + Aurora | KI-Ressourcen nur ueber Capabilities, Isolationsverletzung fail-closed | nicht nachgewiesen |
-| GlobusOS + Aurora | lokale Inferenz als Systemdienst | nicht nachgewiesen |
-| Wallet + A-TownChain | Signierte Transaktion, Self-Custody, Replay-Schutz | nicht nachgewiesen |
-| ATCLang + SDK | Entwicklerzugriff auf Compiler und VM ueber stabile Schnittstelle | nicht nachgewiesen |
-| Alle sechs Domaenen | KAI-OS-Zustand, ein Ledger, ein Kernel, eine VM | nicht nachgewiesen |
+| ShivaCore + GlobusOS | sicherer Boot, Syscall-/IPC-/Capability-Authority, Ressourcenfreigabe und Recovery | nicht erhoben; G0-Audit erforderlich |
+| ShivaCore + Aurora-AI | Ressourcen nur über Capabilities; Isolation fail-closed; keine AI-Authority über Kernel-/Security-Entscheidungen | nicht erhoben; G0-Audit erforderlich |
+| GlobusOS + Aurora-AI | lokale Inferenz als kontrollierter Systemdienst mit Authentisierung, Berechtigungen und Audit | nicht erhoben; G0-Audit erforderlich |
+| ATCLang + ATC-VM | Programm kompiliert, Bytecode unabhängig validiert, ausgeführt; identischer Zustandsübergang bei Wiederholung | nicht erhoben; G0-Audit erforderlich |
+| ATC-VM + A-TownChain | deterministische Contract-Ausführung, begrenzte Ressourcen, definierte Fehler-/Rollback-Semantik und persistenter State | nicht erhoben; G0-Audit erforderlich |
+| Wallet/SDK + A-TownChain | signierte Transaktion, Replay-Schutz, RPC-Roundtrip und Self-Custody | nicht erhoben; G0-Audit erforderlich |
+| ATCLang + Genesis Engine | definierte Sprach-/Runtime-Schnittstelle; reproduzierbare Ausführung in einem Genesis-Projekt | Vertrag und Status zu erheben |
+| Aurora-AI + Genesis Engine | autorisierte Tool-Aktion, überprüfbarer Diff, Validierung, Audit Record und Rollback | Vertrag und Status zu erheben |
+| A-TownChain + Genesis Engine | optionale Asset-/Transaktionsintegration über dokumentierte APIs; keine direkte SSOT-Vermischung | Vertrag und Status zu erheben |
+| Alle sieben Systeme | zusammenhängende E2E-Demonstration mit einem Kernel, einer L1-SSOT und einer kanonischen VM; keine parallelen Autoritäten | nicht erhoben; G0-Audit erforderlich |
 
-Ein Integrationstest gilt nur mit Run, Job, Step, vollstaendigem Log und
-archiviertem Artefakt als bestanden. Ein gruener Einzeljob ist kein
-Integrationsnachweis.
+Ein Integrationstest gilt nur mit exakter Komponenten-HEAD-SHA, Run-ID, Job,
+Step, vollständigem Log, Testdaten und archiviertem Artefakt samt SHA-256 als
+bestanden. Ein grüner Einzeljob ist kein Integrationsnachweis.
+
+„Nicht erhoben“ bedeutet, dass in dieser Anlage kein aktueller Nachweis
+bewertet wurde. Es bedeutet weder, dass die Funktion fehlt, noch dass sie
+bereits vorhanden ist.
