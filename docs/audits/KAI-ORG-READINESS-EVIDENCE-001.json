@@ -1,6 +1,6 @@
 {
  "audit": "KAI-ORG-REPOSITORY-READINESS-AUDIT-001",
- "measured_at": "2026-12-01T14:15:00Z",
+ "measured_at": "2026-12-01T13:15:00Z",
  "source": "GitHub REST API, live",
  "repos": [
   {
@@ -2885,5 +2885,6 @@
    "branch_protection": true,
    "bp_required_checks": null
   }
- ]
+ ],
+ "measured_at_local": "2026-12-01T14:15:00+01:00"
 }
