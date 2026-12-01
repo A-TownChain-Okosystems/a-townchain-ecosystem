@@ -1,14 +1,22 @@
 {
- "schema_version": "1.0.0",
- "document": "KAI-SYSTEM-FUNCTION-MASTER-001",
+ "schema_version": "1.1.0",
+ "document": "KAI-LIVE-AUDIT-2026-12-01",
+ "fassung": 2,
  "generated_at": "2026-12-01",
  "organization": "A-TownChain-Okosystems",
  "method": "kanonischer Pfad je Funktion, Datei auf exaktem HEAD gelesen, Blob-SHA gebunden, Symbol im Quelltext nachgewiesen",
+ "six_required_questions": [
+  "funktion",
+  "zweck",
+  "komponente",
+  "verbindungen",
+  "layer",
+  "technik"
+ ],
  "status_scale": [
   "IMPLEMENTED",
-  "TESTED",
   "ABSTRAKTION",
-  "SPLIT/OFFEN",
+  "SPLIT/OFFEN/NICHT IM BUILD/STUB",
   "KEIN BELEG"
  ],
  "not_claimed": [
@@ -216,6 +224,66 @@
    "files": 574
   }
  },
+ "changes": {
+  "added": [
+   "KAI-FN-OS-21",
+   "KAI-FN-OS-22",
+   "KAI-FN-OS-23",
+   "KAI-FN-OS-24"
+  ],
+  "removed": [
+   {
+    "id": "KAI-FN-AI-14",
+    "funktion": "Audit Logging",
+    "gruppe": "Aurora-AI",
+    "ersetzt_durch": "KAI-FN-PLT-09",
+    "grund": "identische Datei `atc-aurora-core/src/audit.rs`; Audit ist Plattformfähigkeit, nicht Aurora-Fähigkeit"
+   },
+   {
+    "id": "KAI-FN-PLT-03",
+    "funktion": "KAI Security",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-07",
+    "grund": "gleicher Dienst `system/security`; OS-07 bindet die konkrete Capability-Registry, PLT-03 nur den Crate-Root"
+   },
+   {
+    "id": "KAI-FN-PLT-04",
+    "funktion": "KAI IPC",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-11",
+    "grund": "gleicher Dienst `system/ipc`; OS-11 bindet den Channel, PLT-04 nur den Crate-Root"
+   },
+   {
+    "id": "KAI-FN-PLT-06",
+    "funktion": "KAI Networking",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-08",
+    "grund": "gleicher Dienst `system/net`; OS-08 bindet den Socket, PLT-06 nur den Crate-Root"
+   },
+   {
+    "id": "KAI-FN-PLT-11",
+    "funktion": "KAI Package Manager",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-13",
+    "grund": "gleiche Fähigkeit Paketverwaltung, zwei Einträge; OS-13 bleibt als der Dienst"
+   },
+   {
+    "id": "KAI-FN-PLT-12",
+    "funktion": "KAI Service Manager",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-12",
+    "grund": "identische Datei `system/services/src/lib.rs`"
+   },
+   {
+    "id": "KAI-FN-PLT-14",
+    "funktion": "KAI Monitoring",
+    "gruppe": "KAI Services",
+    "ersetzt_durch": "KAI-FN-OS-18",
+    "grund": "identische Datei `system/diagnostics/src/lib.rs`"
+   }
+  ],
+  "criterion": "eine Faehigkeit, ein Eintrag; entfernt nur bei zweitem Eintrag derselben Faehigkeit desselben Dienstes"
+ },
  "records": [
   {
    "id": "KAI-FN-KRN-01",
@@ -228,8 +296,12 @@
    "blob": "da06a205d8a5390ca25b5cbd8b8ba1e2cef1fdd7",
    "symbol": "pub enum BootPhase {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: nichts | genutzt von: KAI-FN-KRN-02, KAI-FN-KRN-03, KAI-FN-KRN-14, KAI-FN-HW-02, KAI-FN-HW-04, KAI-FN-HW-11",
    "technik": "UEFI-Bootloader, ELF, eigenes Boot-Protokoll",
-   "dep": "-"
+   "dep": "-",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-02",
@@ -242,8 +314,12 @@
    "blob": "081d922ea0fd2d99f11f77646f959e5ef489d8cc",
    "symbol": "pub struct CpuFeatures {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-KRN-05, KAI-FN-HW-15",
    "technik": "CPUID, MSR, XCR0",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-03",
@@ -256,8 +332,12 @@
    "blob": "1035052332e5175a485388df1f9d9584fc3b4895",
    "symbol": "pub struct AllocatedRegion {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-KRN-04",
    "technik": "Memory Map aus Boot-Info, Bitmap-Allokator",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-04",
@@ -270,8 +350,12 @@
    "blob": "a6f98b8dcaa988a140d58c65f17f699f6627cebf",
    "symbol": "pub fn map_page(",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-03 | genutzt von: KAI-FN-KRN-06",
    "technik": "MMU, 4-Level-Paging, PML4",
-   "dep": "KAI-FN-KRN-03"
+   "dep": "KAI-FN-KRN-03",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-05",
@@ -284,8 +368,12 @@
    "blob": "8e7bf27b753203f43476ad1c6085da54b74abf1c",
    "symbol": "/// Traegt eine Line mit vorgegebenem Vektor ein (Timer, dessen Vektor im IDT steht).",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-02 | genutzt von: KAI-FN-KRN-08, KAI-FN-KRN-11, KAI-FN-KRN-13, KAI-FN-HW-17",
    "technik": "IDT, Local APIC, IOAPIC, MSI",
-   "dep": "KAI-FN-KRN-02"
+   "dep": "KAI-FN-KRN-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-06",
@@ -298,8 +386,12 @@
    "blob": "85a2f3e6f59a8b3c23a0100b1a658bb86b494b71",
    "symbol": "pub enum ProcessState {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-04 | genutzt von: KAI-FN-KRN-07, KAI-FN-OS-03",
    "technik": "Scheduler, Adressraum, ELF-Loader",
-   "dep": "KAI-FN-KRN-04"
+   "dep": "KAI-FN-KRN-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-07",
@@ -312,8 +404,12 @@
    "blob": "3d45c49cfafb923ed18ffecf67e052bf05ff0a07",
    "symbol": "pub fn new(n: u64) -> Self { Tid(n) }",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-06",
    "technik": "Scheduler-Kontext, Stack",
-   "dep": "KAI-FN-KRN-06"
+   "dep": "KAI-FN-KRN-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-08",
@@ -326,8 +422,12 @@
    "blob": "6c06df6d9eb7b2c3bb6fbad290d8fc3249ef0cb2",
    "symbol": "//! Stable ShivaCore syscall boundary.",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-05 | genutzt von: KAI-FN-KRN-09, KAI-FN-OS-01",
    "technik": "SYSCALL/SYSRET, stabile Kernel-ABI",
-   "dep": "KAI-FN-KRN-05"
+   "dep": "KAI-FN-KRN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-09",
@@ -340,8 +440,12 @@
    "blob": "98038518250a5ef22b34f773c7dc85cd22ec664d",
    "symbol": "pub struct ChannelId(pub u64);",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-08 | genutzt von: KAI-FN-KRN-10, KAI-FN-OS-11",
    "technik": "Kernel-IPC, Channels, Rechte",
-   "dep": "KAI-FN-KRN-08"
+   "dep": "KAI-FN-KRN-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-10",
@@ -354,8 +458,12 @@
    "blob": "719cb0b10c7830898ba72459000f8756e88be2f7",
    "symbol": "pub enum ResourceType {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-09 | genutzt von: KAI-FN-OS-07",
    "technik": "Capability-Tabelle, Cap-Authority",
-   "dep": "KAI-FN-KRN-09"
+   "dep": "KAI-FN-KRN-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-11",
@@ -368,8 +476,12 @@
    "blob": "ef693a645ac385bad2f9f3b3f3ff89e40d978c96",
    "symbol": "pub struct SimulatedTimerSource {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-05 | genutzt von: KAI-FN-KRN-12, KAI-FN-HW-12",
    "technik": "HPET, TSC, APIC-Timer",
-   "dep": "KAI-FN-KRN-05"
+   "dep": "KAI-FN-KRN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-12",
@@ -382,8 +494,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-11",
    "technik": "APIC, AP-Trampolin, Per-CPU-State",
-   "dep": "KAI-FN-KRN-11"
+   "dep": "KAI-FN-KRN-11",
+   "spez": {
+    "eingaben": "ACPI-MADT, Local-APIC-IDs, Trampoline-Code",
+    "ausgaben": "gestartete APs, Per-CPU-Zustand, Scheduler-Anbindung",
+    "akzeptanz": "Zwei oder mehr Kerne führen Tasks aus; Parallelitätstest ohne Race; kein Task läuft doppelt",
+    "schnittstelle": "ACPI/MADT, Local APIC, IPI"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-KRN-13",
@@ -396,8 +517,12 @@
    "blob": "616ee37d6f0d2d9c94b464363190b28c4b648ed4",
    "symbol": "pub fn from_cs(cs: u64) -> Self {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-05",
    "technik": "IDT, Page-Fault-Handler, Panic",
-   "dep": "KAI-FN-KRN-05"
+   "dep": "KAI-FN-KRN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-KRN-14",
@@ -410,8 +535,12 @@
    "blob": "613d6e434b9d08e23994ef2722bc6474f090ad6e",
    "symbol": "pub fn _print(args: ::core::fmt::Arguments) {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-PLT-08",
    "technik": "Serielle Konsole, Ringpuffer",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-01",
@@ -424,8 +553,12 @@
    "blob": "6a847843e4f7837a82a3a9c68a030e040bfebf06",
    "symbol": "pub mod acpi;",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-08 | genutzt von: KAI-FN-OS-02, KAI-FN-OS-15, KAI-FN-OS-17, KAI-FN-GEN-07, KAI-FN-HW-01",
    "technik": "Trait-basierte Geräteabstraktion",
-   "dep": "KAI-FN-KRN-08"
+   "dep": "KAI-FN-KRN-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-02",
@@ -438,8 +571,12 @@
    "blob": "08f6bdf0a01791cdf70518127dbb3c070d372c47",
    "symbol": "pub enum DriverState {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-OS-04, KAI-FN-OS-08",
    "technik": "Driver-Framework, Registry",
-   "dep": "KAI-FN-OS-01"
+   "dep": "KAI-FN-OS-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-03",
@@ -452,8 +589,12 @@
    "blob": "46f9eb1de96e19b1e3c6e2edd014c7baca1f0313",
    "symbol": "pub struct Scheduler {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-06 | genutzt von: KAI-FN-AI-15",
    "technik": "Kernel-Scheduler-API",
-   "dep": "KAI-FN-KRN-06"
+   "dep": "KAI-FN-KRN-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-04",
@@ -466,8 +607,12 @@
    "blob": "0af3b0be71dc4d205bec08c6efe9610bdf7acb73",
    "symbol": "pub mod allocator;",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-02 | genutzt von: KAI-FN-OS-05, KAI-FN-OS-13, KAI-FN-OS-19, KAI-FN-CHN-13, KAI-FN-PLT-05, KAI-FN-OS-21, KAI-FN-OS-24",
    "technik": "VFS, Journal, GPT, Extents",
-   "dep": "KAI-FN-OS-02"
+   "dep": "KAI-FN-OS-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-05",
@@ -480,8 +625,12 @@
    "blob": "1fa467dbbca37a5e308201f32761f3fefb3bdd1e",
    "symbol": "pub struct AccountDirectoryEntry {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-06, KAI-FN-OS-23",
    "technik": "Account-Registry, Persistenz",
-   "dep": "KAI-FN-OS-04"
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-06",
@@ -494,8 +643,12 @@
    "blob": "a119ad83b5bad1aa2c9e8fe1c55af0f60ac3cd6d",
    "symbol": "pub fn login(",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-05 | genutzt von: KAI-FN-OS-20",
    "technik": "Login-Service, Lockout, Session",
-   "dep": "KAI-FN-OS-05"
+   "dep": "KAI-FN-OS-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-07",
@@ -508,8 +661,12 @@
    "blob": "81820af268aad2af5f712c55822e750e0d8ce32b",
    "symbol": "pub struct CapabilityObject {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-10",
    "technik": "Capability-Registry, Policy",
-   "dep": "KAI-FN-KRN-10"
+   "dep": "KAI-FN-KRN-10",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-08",
@@ -522,8 +679,12 @@
    "blob": "c12245356de0530580241d7cdae17cc5c52a6f5f",
    "symbol": "pub struct Socket {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-02 | genutzt von: KAI-FN-OS-09",
    "technik": "Socket-API, Adressen",
-   "dep": "KAI-FN-OS-02"
+   "dep": "KAI-FN-OS-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-09",
@@ -536,8 +697,12 @@
    "blob": "5e47d7a870ea5ef9e268a86722d63acf8db2ade1",
    "symbol": "pub struct Ipv4Packet {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-08 | genutzt von: KAI-FN-OS-10, KAI-FN-CHN-02, KAI-FN-GEN-12",
    "technik": "IPv4/IPv6, TCP, UDP",
-   "dep": "KAI-FN-OS-08"
+   "dep": "KAI-FN-OS-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-10",
@@ -550,8 +715,12 @@
    "blob": "c8b72045d0643a5b2902ef0b11561159e57052ef",
    "symbol": "pub struct Ipv4Address(pub [u8; 4]);",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-09",
    "technik": "Resolver",
-   "dep": "KAI-FN-OS-09"
+   "dep": "KAI-FN-OS-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-11",
@@ -564,8 +733,12 @@
    "blob": "f004083440cf664e2c540fc80808643bbf4be00e",
    "symbol": "pub struct ChannelRegistry {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-09 | genutzt von: KAI-FN-OS-12",
    "technik": "Channel, Identity-Login-Nachricht",
-   "dep": "KAI-FN-KRN-09"
+   "dep": "KAI-FN-KRN-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-12",
@@ -578,8 +751,12 @@
    "blob": "bfdae1d78e60f1ff13f8011722365af3d61c53ec",
    "symbol": "pub fn boot_order() -> [&'static str; 8] {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-11 | genutzt von: KAI-FN-OS-16, KAI-FN-OS-18, KAI-FN-CHN-01",
    "technik": "ServiceSpec, Boot-Order",
-   "dep": "KAI-FN-OS-11"
+   "dep": "KAI-FN-OS-11",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-13",
@@ -592,8 +769,12 @@
    "blob": "210f1df1f4ef69268d4e0228eb5aced598de2f7d",
    "symbol": "pub struct Dependency {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-14, KAI-FN-LANG-10",
    "technik": "Manifest, Abhängigkeitsauflösung",
-   "dep": "KAI-FN-OS-04"
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-14",
@@ -606,8 +787,12 @@
    "blob": "90205eb8a11cd39b87c77de495f14d13f35d3cc9",
    "symbol": "pub enum BootStateError {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-13",
    "technik": "A/B-Boot-State, Health-Check, Transition",
-   "dep": "KAI-FN-OS-13"
+   "dep": "KAI-FN-OS-13",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-15",
@@ -620,8 +805,12 @@
    "blob": "a504346d018ad2565d9d8987cce9e4c4583540a7",
    "symbol": "pub struct Rect {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-GEN-06, KAI-FN-GEN-13",
    "technik": "Framebuffer, Compositor, Window-Manager",
-   "dep": "KAI-FN-OS-01"
+   "dep": "KAI-FN-OS-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-16",
@@ -634,8 +823,12 @@
    "blob": "234a5524971ab755e0e1220521050f12ea16db14",
    "symbol": "pub struct Shell {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-12",
    "technik": "Shell-Runtime, Pipes, History",
-   "dep": "KAI-FN-OS-12"
+   "dep": "KAI-FN-OS-12",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-17",
@@ -648,8 +841,12 @@
    "blob": "717daef9bf8ad527902c7603f19eb084fbd16224",
    "symbol": "pub fn new(signature: [u8; 4], length: u32, revision: u8) -> Self {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-01",
    "technik": "ACPI",
-   "dep": "KAI-FN-OS-01"
+   "dep": "KAI-FN-OS-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-18",
@@ -662,8 +859,12 @@
    "blob": "516ea4d514f48df6f3a757e0c73b347322e10635",
    "symbol": "pub struct CrashEvent {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-12 | genutzt von: KAI-FN-HW-13",
    "technik": "Diagnostics, Error-Reporting",
-   "dep": "KAI-FN-OS-12"
+   "dep": "KAI-FN-OS-12",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-19",
@@ -676,8 +877,12 @@
    "blob": "8ae616f1dcbe5ae0f47e30b38f0e6c7d2313a852",
    "symbol": "pub struct ReplayWrite {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-04",
    "technik": "Journal-Replay, Recovery-Pfad",
-   "dep": "KAI-FN-OS-04"
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-OS-20",
@@ -690,8 +895,12 @@
    "blob": "4b59ffe565da30e24943a96b2333a2b0ab8aa2a7",
    "symbol": "struct Login {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-06",
    "technik": "Ring-3-Binary, Console, Login-Service",
-   "dep": "KAI-FN-OS-06"
+   "dep": "KAI-FN-OS-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-01",
@@ -704,8 +913,12 @@
    "blob": "7d8164744784c2095c2387c8394a81fbdd56a940",
    "symbol": "pub mod bootstrap;",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-OS-12 | genutzt von: KAI-FN-CHN-15",
    "technik": "Rust, Tokio, RPC, Storage",
-   "dep": "KAI-FN-OS-12"
+   "dep": "KAI-FN-OS-12",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-02",
@@ -718,8 +931,12 @@
    "blob": "7e4160ff3a48f558675f0e88cdcceba7566172ce",
    "symbol": "pub struct Peer {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-OS-09 | genutzt von: KAI-FN-CHN-03",
    "technik": "TCP/IP, Handshake, PeerId",
-   "dep": "KAI-FN-OS-09"
+   "dep": "KAI-FN-OS-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-03",
@@ -732,8 +949,12 @@
    "blob": "eaf5acfed95520a1d5ca79869c9c0ba8fae1fdbb",
    "symbol": "pub fn serialize(&self) -> String {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-02",
    "technik": "Bootstrap-Seeds, Discovery-Protokoll",
-   "dep": "KAI-FN-CHN-02"
+   "dep": "KAI-FN-CHN-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-04",
@@ -746,8 +967,12 @@
    "blob": "4a3c91193322c08c7d83bf8289035b8deb5c3209",
    "symbol": "pub struct PayloadRejection {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-06 | genutzt von: KAI-FN-CHN-05",
    "technik": "Signatur, Nonce, Admission",
-   "dep": "KAI-FN-CHN-06"
+   "dep": "KAI-FN-CHN-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-05",
@@ -760,8 +985,12 @@
    "blob": "3d98116916814249a284c0c400283ed5402158e1",
    "symbol": "pub struct TxEnvelope {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-04 | genutzt von: KAI-FN-CHN-07",
    "technik": "Priorisierung, Limits",
-   "dep": "KAI-FN-CHN-04"
+   "dep": "KAI-FN-CHN-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-06",
@@ -774,8 +1003,12 @@
    "blob": "42c72587997dcbd467d59f43877a3c28013b6b70",
    "symbol": "pub fn address_from_pubkey(public_key: &[u8; 33]) -> String {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-PLT-02 | genutzt von: KAI-FN-CHN-04, KAI-FN-CHN-16",
    "technik": "secp256k1/ed25519 (Standardbindung offen)",
-   "dep": "KAI-FN-PLT-02"
+   "dep": "KAI-FN-PLT-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-07",
@@ -788,8 +1021,12 @@
    "blob": "3d426e76e0faab791e7b7099d4ea789ef2c186cb",
    "symbol": "pub struct Vote {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-05 | genutzt von: KAI-FN-CHN-08, KAI-FN-CHN-09, KAI-FN-CHN-14",
    "technik": "PoH/PoW/PoS-Hybrid, LMD-GHOST",
-   "dep": "KAI-FN-CHN-05"
+   "dep": "KAI-FN-CHN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-08",
@@ -802,8 +1039,12 @@
    "blob": "72c4b30300ef9f469d354cb49539b24b300d5a49",
    "symbol": "pub struct Validator {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-07 | genutzt von: KAI-FN-CHN-17",
    "technik": "Registry, Stake-Bindung",
-   "dep": "KAI-FN-CHN-07"
+   "dep": "KAI-FN-CHN-07",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-09",
@@ -816,8 +1057,12 @@
    "blob": "908108c2260131aad5e04cd2e8f626f53fbd902c",
    "symbol": "pub struct SealKey {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-07 | genutzt von: KAI-FN-CHN-10",
    "technik": "Seal, Block-Payload",
-   "dep": "KAI-FN-CHN-07"
+   "dep": "KAI-FN-CHN-07",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-10",
@@ -830,8 +1075,12 @@
    "blob": "e5bc956ac0a7f45dacc20af65e496b7546b67782",
    "symbol": "pub struct Block {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-09 | genutzt von: KAI-FN-CHN-11, KAI-FN-CHN-19",
    "technik": "Header, State-Root, Signaturen",
-   "dep": "KAI-FN-CHN-09"
+   "dep": "KAI-FN-CHN-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-11",
@@ -844,8 +1093,12 @@
    "blob": "0eb6a9ea9c2404e3cb6a517543d2e6ca128304d4",
    "symbol": "pub struct ContractState {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-CHN-10 | genutzt von: KAI-FN-CHN-12, KAI-FN-VM-06",
    "technik": "State-DB, deterministische Ausführung",
-   "dep": "KAI-FN-CHN-10"
+   "dep": "KAI-FN-CHN-10",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-12",
@@ -858,8 +1111,12 @@
    "blob": "ea71d1fda17947f79bd3961572dc71182115bd78",
    "symbol": "pub fn code(self) -> &'static str {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-CHN-11",
    "technik": "Merkle-Root, deterministische Serialisierung",
-   "dep": "KAI-FN-CHN-11"
+   "dep": "KAI-FN-CHN-11",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-13",
@@ -872,8 +1129,12 @@
    "blob": "3755e0ce0f41e645ad40d00838403a624244a730",
    "symbol": "pub struct InMemoryStore {",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-04",
    "technik": "Persistenter Store, CAS, Chunking",
-   "dep": "KAI-FN-OS-04"
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-14",
@@ -886,8 +1147,12 @@
    "blob": "3d426e76e0faab791e7b7099d4ea789ef2c186cb",
    "symbol": "pub struct QuorumCertificate {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-07",
    "technik": "Quorum, Finality-Regel",
-   "dep": "KAI-FN-CHN-07"
+   "dep": "KAI-FN-CHN-07",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-15",
@@ -900,8 +1165,12 @@
    "blob": "8575ed187bb04f1df99d31ef6ff40088938c7469",
    "symbol": "pub struct ConsensusStatus {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-01 | genutzt von: KAI-FN-PLT-13",
    "technik": "JSON-RPC",
-   "dep": "KAI-FN-CHN-01"
+   "dep": "KAI-FN-CHN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-16",
@@ -914,8 +1183,12 @@
    "blob": "83fb868c0c3f4a4cf4013e0028dae5230dbac87d",
    "symbol": "pub struct Transaction {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-06",
    "technik": "Schlüssel, Tx-Bau, Balance",
-   "dep": "KAI-FN-CHN-06"
+   "dep": "KAI-FN-CHN-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-17",
@@ -928,8 +1201,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-08 | genutzt von: KAI-FN-CHN-18",
    "technik": "Stake-Registry",
-   "dep": "KAI-FN-CHN-08"
+   "dep": "KAI-FN-CHN-08",
+   "spez": {
+    "eingaben": "Stake-Transaktion, Validator-ID, Epoche",
+    "ausgaben": "Stake-Registry, Reward- und Slashing-Ergebnis",
+    "akzeptanz": "Stake bindet nachweislich an das ValidatorSet; Slashing ist deterministisch und über State-Root prüfbar",
+    "schnittstelle": "Transaktionstyp, State-Transition, ValidatorSet"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-CHN-18",
@@ -942,8 +1224,12 @@
    "blob": "cecb798afd4c1dd3a6c746468a822416e5870946",
    "symbol": "pub struct RewardPolicy {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-17",
    "technik": "Reward-Ledger",
-   "dep": "KAI-FN-CHN-17"
+   "dep": "KAI-FN-CHN-17",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-CHN-19",
@@ -956,8 +1242,12 @@
    "blob": "86352211258f592a9214586515877a169a36615e",
    "symbol": "pub struct Genesis {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: KAI-FN-CHN-10",
    "technik": "Batch-Import, Snapshots",
-   "dep": "KAI-FN-CHN-10"
+   "dep": "KAI-FN-CHN-10",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-01",
@@ -970,8 +1260,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub enum Op {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-08 | genutzt von: KAI-FN-VM-02",
    "technik": "ATCB-Bytecode",
-   "dep": "KAI-FN-LANG-08"
+   "dep": "KAI-FN-LANG-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-02",
@@ -984,8 +1278,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub struct Vm {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-01 | genutzt von: KAI-FN-VM-03, KAI-FN-VM-04, KAI-FN-VM-05, KAI-FN-VM-07, KAI-FN-VM-08, KAI-FN-LANG-12",
    "technik": "Interpreter, deterministisch",
-   "dep": "KAI-FN-VM-01"
+   "dep": "KAI-FN-VM-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-03",
@@ -998,8 +1296,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub const MAX_STACK_ITEMS: usize = 4_096;",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02",
    "technik": "Stack, Fehlercodes",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-04",
@@ -1012,8 +1314,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub const MAX_STACK_ITEMS: usize = 4_096;",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02 | genutzt von: KAI-FN-VM-09",
    "technik": "Slots, Caller-Kontext",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-05",
@@ -1026,8 +1332,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "fn gas_cost(op: &Op) -> u64 {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02 | genutzt von: KAI-FN-VM-10",
    "technik": "Gas-Tabelle",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-06",
@@ -1040,8 +1350,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "Load(usize), Store(usize), Caller, JumpIfZero(usize), Halt,",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-CHN-11 | genutzt von: KAI-FN-VM-11",
    "technik": "Host-Storage",
-   "dep": "KAI-FN-CHN-11"
+   "dep": "KAI-FN-CHN-11",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-07",
@@ -1054,8 +1368,12 @@
    "blob": "82a48407d3e6b4d776f5de68714a30485b5c04cc",
    "symbol": "#[test]",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02",
    "technik": "E2E-Fixtures, Exec-Receipt",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-08",
@@ -1068,8 +1386,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub enum VmError {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02",
    "technik": "VmError, BadSlot, BadTarget",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-09",
@@ -1082,8 +1404,12 @@
    "blob": "0a4f4eba1d61b29ad2fb4693cbfa13b293159fb3",
    "symbol": "pub fn execution_gate(context: &ChainContext, computed_genesis_id: &str, expected_protocol: &str, expected_vm:",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-04",
    "technik": "Caller-Identität",
-   "dep": "KAI-FN-VM-04"
+   "dep": "KAI-FN-VM-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-10",
@@ -1096,8 +1422,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "OutOfGas { required: u64, remaining: u64 },",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-05",
    "technik": "Gas, Stack-Limit",
-   "dep": "KAI-FN-VM-05"
+   "dep": "KAI-FN-VM-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-VM-11",
@@ -1110,8 +1440,12 @@
    "blob": "57a919d911ae7900f740bab739bb20fabf0d4313",
    "symbol": "pub fn execute_state_transition(",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-06",
    "technik": "State-Übergang, Receipt",
-   "dep": "KAI-FN-VM-06"
+   "dep": "KAI-FN-VM-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-01",
@@ -1124,8 +1458,12 @@
    "blob": "eb196f33d7208c1a2a121ea09d4299264d994c3e",
    "symbol": "pub struct LexError {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: nichts | genutzt von: KAI-FN-LANG-02",
    "technik": "Token-Strom, f-String-Desugaring",
-   "dep": "-"
+   "dep": "-",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-02",
@@ -1138,8 +1476,12 @@
    "blob": "50e6ff7f1c9db8de214b9bf5155368b516c920bc",
    "symbol": "pub struct ParseError {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-01 | genutzt von: KAI-FN-LANG-03",
    "technik": "Recursive Descent, AST-Bau",
-   "dep": "KAI-FN-LANG-01"
+   "dep": "KAI-FN-LANG-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-03",
@@ -1152,8 +1494,12 @@
    "blob": "71190f40b7a245f76b5fd5cd0f60bae0166cb306",
    "symbol": "pub enum Expr {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-02 | genutzt von: KAI-FN-LANG-04",
    "technik": "Expr/Stmt-Bäume",
-   "dep": "KAI-FN-LANG-02"
+   "dep": "KAI-FN-LANG-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-04",
@@ -1166,8 +1512,12 @@
    "blob": "2818e4d00061769ad20de4b02681ae316d11a057",
    "symbol": "pub fn compatible(&self, other: &Ty) -> bool {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-03 | genutzt von: KAI-FN-LANG-05",
    "technik": "Typinferenz",
-   "dep": "KAI-FN-LANG-03"
+   "dep": "KAI-FN-LANG-03",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-05",
@@ -1180,8 +1530,12 @@
    "blob": "006ba9e47e85be025299d97059670be08a42aea6",
    "symbol": "pub struct Report {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-04 | genutzt von: KAI-FN-LANG-06",
    "technik": "Namensauflösung, Contract-Regeln",
-   "dep": "KAI-FN-LANG-04"
+   "dep": "KAI-FN-LANG-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-06",
@@ -1194,8 +1548,12 @@
    "blob": "081cf8df0600cb952fc2b569122eed5a22912047",
    "symbol": "pub enum ProtocolType {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-05 | genutzt von: KAI-FN-LANG-07, KAI-FN-LANG-08",
    "technik": "IR",
-   "dep": "KAI-FN-LANG-05"
+   "dep": "KAI-FN-LANG-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-07",
@@ -1208,8 +1566,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-06",
    "technik": "-",
-   "dep": "KAI-FN-LANG-06"
+   "dep": "KAI-FN-LANG-06",
+   "spez": {
+    "eingaben": "IR aus dem Lowering",
+    "ausgaben": "optimierte IR",
+    "akzeptanz": "Semantik unverändert (Property-Tests gegen unoptimierte Ausführung); Bytecode nicht größer",
+    "schnittstelle": "IR-Pass zwischen `ir.rs` und `lower.rs`"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-LANG-08",
@@ -1222,8 +1589,12 @@
    "blob": "f686ee93ad216cbdf5511cb1952c9aa35c9c5fe7",
    "symbol": "pub struct LowerError {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-06 | genutzt von: KAI-FN-VM-01, KAI-FN-LANG-09, KAI-FN-LANG-11",
    "technik": "ATCB-Bytecode",
-   "dep": "KAI-FN-LANG-06"
+   "dep": "KAI-FN-LANG-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-09",
@@ -1236,8 +1607,12 @@
    "blob": "bae7f3fb6a60d1f3228238277ef3eacab92e392b",
    "symbol": "reference_boundary: \"atclang/crates/atc-core/tests/stdlib_reference_conformance.rs\"",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-08 | genutzt von: KAI-FN-LANG-13",
    "technik": "Spec + Conformance-Test",
-   "dep": "KAI-FN-LANG-08"
+   "dep": "KAI-FN-LANG-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-10",
@@ -1250,8 +1625,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-OS-13",
    "technik": "-",
-   "dep": "KAI-FN-OS-13"
+   "dep": "KAI-FN-OS-13",
+   "spez": {
+    "eingaben": "Manifest, Registry-Endpunkt",
+    "ausgaben": "aufgelöster Abhängigkeitsgraph, Lockfile",
+    "akzeptanz": "Reproduzierbar: gleicher Lockfile ergibt gleiche Hashes; keine ungeprüfte Fremdquelle",
+    "schnittstelle": "atc-CLI, Registry-RPC, Hash-Prüfung"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-LANG-11",
@@ -1264,8 +1648,12 @@
    "blob": "ff7b38464407adb7d783279e5f4137675d1f6580",
    "symbol": "fn main() -> ExitCode {",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-08 | genutzt von: KAI-FN-GEN-10, KAI-FN-GEN-14",
    "technik": "CLI-Subcommands",
-   "dep": "KAI-FN-LANG-08"
+   "dep": "KAI-FN-LANG-08",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-LANG-12",
@@ -1278,8 +1666,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-VM-02",
    "technik": "-",
-   "dep": "KAI-FN-VM-02"
+   "dep": "KAI-FN-VM-02",
+   "spez": {
+    "eingaben": "Bytecode, Trace-Hook",
+    "ausgaben": "Breakpoints, Stack- und Slot-Inspektion",
+    "akzeptanz": "Ausführung bleibt deterministisch; Debuggen verändert das Ergebnis nicht",
+    "schnittstelle": "Trace-Hook der ATC-VM, kein zweiter Interpreter"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-LANG-13",
@@ -1292,8 +1689,12 @@
    "blob": "a7ada9f5e3c8597ca647cec206201e1ef0ede68c",
    "symbol": "#[test]",
    "status": "IMPLEMENTED",
+   "layer": "L3",
+   "verbindungen": "braucht: KAI-FN-LANG-09",
    "technik": "Cargo-Test, Conformance",
-   "dep": "KAI-FN-LANG-09"
+   "dep": "KAI-FN-LANG-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-01",
@@ -1306,8 +1707,12 @@
    "blob": "050cfebcb1c216a4e1d85e0505367647e5cf7cfc",
    "symbol": "pub struct ReadOptions {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-PLT-05 | genutzt von: KAI-FN-AI-02, KAI-FN-AI-03",
    "technik": "Signierte Modellpakete, Gewichte",
-   "dep": "KAI-FN-PLT-05"
+   "dep": "KAI-FN-PLT-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-02",
@@ -1320,8 +1725,12 @@
    "blob": "c1fbf95ac04fc3f79133fa184457c9da65d139bb",
    "symbol": "pub fn digest(data: &[u8]) -> [u8; DIGEST_LEN] {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-01 | genutzt von: KAI-FN-AI-13",
    "technik": "SHA-256, Digest-Vektoren",
-   "dep": "KAI-FN-AI-01"
+   "dep": "KAI-FN-AI-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-03",
@@ -1334,8 +1743,12 @@
    "blob": "6d2a8331d8a3a9b603cd8625aa917945bfb0ecef",
    "symbol": "pub struct Bpe {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-01",
    "technik": "BPE",
-   "dep": "KAI-FN-AI-01"
+   "dep": "KAI-FN-AI-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-04",
@@ -1348,8 +1761,12 @@
    "blob": "46f4dac36d4f426e13e9371212c1a965502f93be",
    "symbol": "pub fn forward(",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-05",
    "technik": "Forward-Pass, CPU",
-   "dep": "KAI-FN-AI-05"
+   "dep": "KAI-FN-AI-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-05",
@@ -1362,8 +1779,12 @@
    "blob": "1caf3080b178a3aad195b4dbdec3fbe6191bc648",
    "symbol": "pub struct Tensor {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: nichts | genutzt von: KAI-FN-AI-04, KAI-FN-AI-06",
    "technik": "Autograd, Layers, Loss",
-   "dep": "-"
+   "dep": "-",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-06",
@@ -1376,8 +1797,12 @@
    "blob": "092995163587e24198413f3ae86f8b3491777d93",
    "symbol": "pub struct Budget {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-05 | genutzt von: KAI-FN-AI-07",
    "technik": "Budget, RAM/VRAM-Grenzen",
-   "dep": "KAI-FN-AI-05"
+   "dep": "KAI-FN-AI-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-07",
@@ -1390,8 +1815,12 @@
    "blob": "94e9fa7ae7714ec53797b6982211d591ff50f854",
    "symbol": "pub struct ContextWindow {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-06",
    "technik": "Context-Window",
-   "dep": "KAI-FN-AI-06"
+   "dep": "KAI-FN-AI-06",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-08",
@@ -1404,8 +1833,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-PLT-03",
    "technik": "-",
-   "dep": "KAI-FN-PLT-03"
+   "dep": "KAI-FN-PLT-03",
+   "spez": {
+    "eingaben": "Tool-Aufruf, Capability, Kontext",
+    "ausgaben": "Ergebnis oder begründete Ablehnung",
+    "akzeptanz": "Jeder Aufruf läuft durch die Policy und erzeugt einen Audit-Eintrag; ohne Capability keine Ausführung",
+    "schnittstelle": "`capability_policy`, `audit`, Werkzeug-Registry"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-AI-09",
@@ -1418,8 +1856,12 @@
    "blob": "e0213be399e4d397b7b355556484912eeb379f19",
    "symbol": "pub struct ActionRequest {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-PLT-03 | genutzt von: KAI-FN-AI-12",
    "technik": "Capability-Policy, Approval",
-   "dep": "KAI-FN-PLT-03"
+   "dep": "KAI-FN-PLT-03",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-10",
@@ -1432,8 +1874,12 @@
    "blob": "949afc10aaba0e56eff844da0019bdfe41e8d1ee",
    "symbol": "pub struct KnowledgeEntry {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-PLT-05 | genutzt von: KAI-FN-AI-11",
    "technik": "Knowledge-Base",
-   "dep": "KAI-FN-PLT-05"
+   "dep": "KAI-FN-PLT-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-11",
@@ -1446,8 +1892,12 @@
    "blob": "9a8d6afeecf98660c6a3ec685772b54eb880cebc",
    "symbol": "pub struct VectorStore {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-10",
    "technik": "Vector-Store, Memory-Index",
-   "dep": "KAI-FN-AI-10"
+   "dep": "KAI-FN-AI-10",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-12",
@@ -1460,8 +1910,12 @@
    "blob": "d2100fb930774af7b63c51705a801f22de4ca010",
    "symbol": "pub struct AgentPool {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-09 | genutzt von: KAI-FN-GEN-11",
    "technik": "Agent-Pool, Agent-Base",
-   "dep": "KAI-FN-AI-09"
+   "dep": "KAI-FN-AI-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-13",
@@ -1474,22 +1928,12 @@
    "blob": "488876ea3064a2cd87e1a240438494b9681985a2",
    "symbol": "pub struct ModelInfo {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-02",
    "technik": "ModelHub, LLM-Router",
-   "dep": "KAI-FN-AI-02"
-  },
-  {
-   "id": "KAI-FN-AI-14",
-   "gruppe": "Aurora-AI",
-   "funktion": "Audit Logging",
-   "zweck": "Aktionen nachvollziehen",
-   "repo": "aurora-ai",
-   "pfad": "modules/atc-aurora-core/src/audit.rs",
-   "head": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
-   "blob": "0881730adaa5ff5f21b87db593da5ec856c4f9f1",
-   "symbol": "pub struct AuditRecord {",
-   "status": "IMPLEMENTED",
-   "technik": "Audit-Records",
-   "dep": "KAI-FN-PLT-09"
+   "dep": "KAI-FN-AI-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-AI-15",
@@ -1502,8 +1946,12 @@
    "blob": "a4dfca09e3df5d38f2365c2c44b65c24036e979c",
    "symbol": "pub fn is_terminal(self) -> bool {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-OS-03",
    "technik": "Task-Scheduler",
-   "dep": "KAI-FN-OS-03"
+   "dep": "KAI-FN-OS-03",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-01",
@@ -1516,8 +1964,12 @@
    "blob": "484e01007f26364ad80067f255e611e31b42be94",
    "symbol": "pub struct Camera {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-HW-04 | genutzt von: KAI-FN-GEN-02",
    "technik": "Render-Items, Batching",
-   "dep": "KAI-FN-HW-04"
+   "dep": "KAI-FN-HW-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-02",
@@ -1530,8 +1982,12 @@
    "blob": "c5bd15099195c933756b734583307941e372a0fc",
    "symbol": "pub trait RenderBackend {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-01",
    "technik": "Vulkan (nur Enum-Variante)",
-   "dep": "KAI-FN-GEN-01"
+   "dep": "KAI-FN-GEN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-03",
@@ -1544,8 +2000,12 @@
    "blob": "9f489088581dc8ea773200b9524475d26d7f7471",
    "symbol": "pub struct WorldBounds {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-04",
    "technik": "World, Scene-Graph",
-   "dep": "KAI-FN-GEN-04"
+   "dep": "KAI-FN-GEN-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-04",
@@ -1558,8 +2018,12 @@
    "blob": "e5227050fb472819fd670e4eb44a333d07a3479f",
    "symbol": "pub struct Parent(pub EntityId);",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-05 | genutzt von: KAI-FN-GEN-03, KAI-FN-GEN-05, KAI-FN-GEN-08",
    "technik": "ECS, Lifecycle",
-   "dep": "KAI-FN-GEN-05"
+   "dep": "KAI-FN-GEN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-05",
@@ -1572,8 +2036,12 @@
    "blob": "dc70fb579d2ad48b694304c8318f36e85094649d",
    "symbol": "pub struct Aabb {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-04 | genutzt von: KAI-FN-GEN-04",
    "technik": "Kollision, Integration",
-   "dep": "KAI-FN-GEN-04"
+   "dep": "KAI-FN-GEN-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-06",
@@ -1586,8 +2054,12 @@
    "blob": "9b55d82ee8ea150719e796a734ebf43d8da920ec",
    "symbol": "pub struct AudioVoiceId(pub u32);",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-OS-15",
    "technik": "Mixer",
-   "dep": "KAI-FN-OS-15"
+   "dep": "KAI-FN-OS-15",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-07",
@@ -1600,8 +2072,12 @@
    "blob": "47df40ea4992f5e2ea450af03ce863919e1d52e1",
    "symbol": "pub struct InputState {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-OS-01",
    "technik": "Input-Queue, Keymap",
-   "dep": "KAI-FN-OS-01"
+   "dep": "KAI-FN-OS-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-08",
@@ -1614,8 +2090,12 @@
    "blob": "f028cd6950dc9d36faa15f04fc027de42f769c60",
    "symbol": "pub struct AnimationClipId(pub u64);",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-04",
    "technik": "Animation, Timing",
-   "dep": "KAI-FN-GEN-04"
+   "dep": "KAI-FN-GEN-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-09",
@@ -1628,8 +2108,12 @@
    "blob": "9041f6a4fb8ce505cf94506458accbfb3208db2c",
    "symbol": "pub struct AssetMetadata{pub id:AssetId,pub kind:AssetKind,pub source:String,pub dependencies:Vec<AssetId>}",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-PLT-05",
    "technik": "Asset-Registry, Import",
-   "dep": "KAI-FN-PLT-05"
+   "dep": "KAI-FN-PLT-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-10",
@@ -1642,8 +2126,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-LANG-11",
    "technik": "-",
-   "dep": "KAI-FN-LANG-11"
+   "dep": "KAI-FN-LANG-11",
+   "spez": {
+    "eingaben": "ATCLang-Quelltext",
+    "ausgaben": "Ausführung auf der ATC-VM",
+    "akzeptanz": "Keine eigene VM in der Engine; Ausführung ausschließlich über `components/vm`",
+    "schnittstelle": "ATCLang-Compiler, ATC-VM-API"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-GEN-11",
@@ -1656,8 +2149,12 @@
    "blob": "baebd8a7f281227b2bace2f4f1b99956810cbe3e",
    "symbol": "pub struct AiAgent {",
    "status": "IMPLEMENTED",
+   "layer": "L6",
+   "verbindungen": "braucht: KAI-FN-AI-12",
    "technik": "Aurora-Anbindung",
-   "dep": "KAI-FN-AI-12"
+   "dep": "KAI-FN-AI-12",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-12",
@@ -1670,8 +2167,12 @@
    "blob": "8ae774e07900bb9c428eb3cf10d6051f5a62d617",
    "symbol": "pub struct NetworkEntity(pub u64);",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-OS-09",
    "technik": "Netzwerk-Session, Security",
-   "dep": "KAI-FN-OS-09"
+   "dep": "KAI-FN-OS-09",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-13",
@@ -1684,8 +2185,12 @@
    "blob": "f735195d889b90b77778955068dcf8914d1bef74",
    "symbol": "pub struct SceneNode {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-OS-15",
    "technik": "Editor-Shell",
-   "dep": "KAI-FN-OS-15"
+   "dep": "KAI-FN-OS-15",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-14",
@@ -1698,8 +2203,12 @@
    "blob": "c8ca893727f292f0ae397dcb35549dabdb68e710",
    "symbol": "pub struct BuildProfile {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-LANG-11 | genutzt von: KAI-FN-GEN-15",
    "technik": "Build-Pipeline, CLI",
-   "dep": "KAI-FN-LANG-11"
+   "dep": "KAI-FN-LANG-11",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-GEN-15",
@@ -1712,8 +2221,12 @@
    "blob": "156fd828cfdb546ac433d46b7ddbe9abc22bd992",
    "symbol": "pub struct Counter {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-GEN-14",
    "technik": "Developer-Tools",
-   "dep": "KAI-FN-GEN-14"
+   "dep": "KAI-FN-GEN-14",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-01",
@@ -1726,8 +2239,12 @@
    "blob": "70cec02dc84fa885d92121141e630e9266f7efb8",
    "symbol": "pub struct KdfParams {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-PLT-02",
    "technik": "Identity-Core, Issuance",
-   "dep": "KAI-FN-PLT-02"
+   "dep": "KAI-FN-PLT-02",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-02",
@@ -1740,36 +2257,12 @@
    "blob": "97d3bee54f95caf2439765383041b0e120d1ab46",
    "symbol": "pub fn atc_hash(input: &[u8]) -> [u8; 32] {",
    "status": "IMPLEMENTED",
+   "layer": "L2",
+   "verbindungen": "braucht: nichts | genutzt von: KAI-FN-CHN-06, KAI-FN-PLT-01, KAI-FN-OS-22",
    "technik": "SHA-256, Keccak, Ed25519/Secp256k1",
-   "dep": "-"
-  },
-  {
-   "id": "KAI-FN-PLT-03",
-   "gruppe": "KAI Services",
-   "funktion": "KAI Security",
-   "zweck": "Rechte, Capabilities, Autorisierung",
-   "repo": "globus-os",
-   "pfad": "system/security/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "f99605050954db16991340ad296258def5073dbc",
-   "symbol": "pub mod capability_registry;",
-   "status": "IMPLEMENTED",
-   "technik": "Capability-Registry",
-   "dep": "KAI-FN-KRN-10"
-  },
-  {
-   "id": "KAI-FN-PLT-04",
-   "gruppe": "KAI Services",
-   "funktion": "KAI IPC",
-   "zweck": "Prozesskommunikation als Dienst-API",
-   "repo": "globus-os",
-   "pfad": "system/ipc/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "7b1a834490ec5c45326146915ca350dd4289d755",
-   "symbol": "pub mod channel;",
-   "status": "IMPLEMENTED",
-   "technik": "Channels, Nachrichtentypen",
-   "dep": "KAI-FN-KRN-09"
+   "dep": "-",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-05",
@@ -1782,22 +2275,12 @@
    "blob": "3fe281cbdfe0f67bdaceb3c1d06cc5191cb395cf",
    "symbol": "pub mod cas;",
    "status": "IMPLEMENTED",
+   "layer": "L1",
+   "verbindungen": "braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-AI-01, KAI-FN-AI-10, KAI-FN-GEN-09, KAI-FN-PLT-07",
    "technik": "Store, CAS, Chunking",
-   "dep": "KAI-FN-OS-04"
-  },
-  {
-   "id": "KAI-FN-PLT-06",
-   "gruppe": "KAI Services",
-   "funktion": "KAI Networking",
-   "zweck": "Netzwerkzugriffe",
-   "repo": "globus-os",
-   "pfad": "system/net/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "92a2e0ff03fdb7533c8f5d288480d7c2f0bf1f91",
-   "symbol": "pub mod address;",
-   "status": "IMPLEMENTED",
-   "technik": "Socket-API",
-   "dep": "KAI-FN-OS-09"
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-07",
@@ -1810,8 +2293,12 @@
    "blob": "3d005a85fbabde156e805865ca868d6e5dfe4087",
    "symbol": "pub struct Mutation {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-PLT-05",
    "technik": "Settings-Store",
-   "dep": "KAI-FN-PLT-05"
+   "dep": "KAI-FN-PLT-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-08",
@@ -1824,8 +2311,12 @@
    "blob": "b24e7c635facc3b72b795e3dd792667969edc85e",
    "symbol": "pub struct SystemErrorView {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-14",
    "technik": "Error-Reporting, Runtime-API",
-   "dep": "KAI-FN-KRN-14"
+   "dep": "KAI-FN-KRN-14",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-09",
@@ -1838,8 +2329,12 @@
    "blob": "0881730adaa5ff5f21b87db593da5ec856c4f9f1",
    "symbol": "pub struct AuditRecord {",
    "status": "IMPLEMENTED",
+   "layer": "X",
+   "verbindungen": "braucht: KAI-FN-PLT-03",
    "technik": "Audit-Records",
-   "dep": "KAI-FN-PLT-03"
+   "dep": "KAI-FN-PLT-03",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-10",
@@ -1852,36 +2347,12 @@
    "blob": "d7a502f3ec0ac11541ffb073646d99edb11904e6",
    "symbol": "pub mod boot_state;",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-PLT-11",
    "technik": "A/B-Boot-State, Health, Transition",
-   "dep": "KAI-FN-PLT-11"
-  },
-  {
-   "id": "KAI-FN-PLT-11",
-   "gruppe": "KAI Services",
-   "funktion": "KAI Package Manager",
-   "zweck": "Softwareinstallation und Abhängigkeiten",
-   "repo": "globus-os",
-   "pfad": "system/package/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "3b89d0349b7f5b27a62d3b4e113f0d1179de7676",
-   "symbol": "pub mod dependency;",
-   "status": "IMPLEMENTED",
-   "technik": "Manifest, Dependencies",
-   "dep": "KAI-FN-OS-04"
-  },
-  {
-   "id": "KAI-FN-PLT-12",
-   "gruppe": "KAI Services",
-   "funktion": "KAI Service Manager",
-   "zweck": "Systemdienste starten und überwachen",
-   "repo": "globus-os",
-   "pfad": "system/services/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "bfdae1d78e60f1ff13f8011722365af3d61c53ec",
-   "symbol": "pub fn boot_order() -> [&'static str; 8] {",
-   "status": "IMPLEMENTED",
-   "technik": "ServiceSpec, Boot-Order",
-   "dep": "KAI-FN-PLT-04"
+   "dep": "KAI-FN-PLT-11",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-PLT-13",
@@ -1894,22 +2365,12 @@
    "blob": "e39f76fce415ebcaa6bc779d1de4b411f8261065",
    "symbol": "pub struct RpcRequest<P> {",
    "status": "IMPLEMENTED",
+   "layer": "L7",
+   "verbindungen": "braucht: KAI-FN-CHN-15",
    "technik": "SDK-Crates, RPC-Client",
-   "dep": "KAI-FN-CHN-15"
-  },
-  {
-   "id": "KAI-FN-PLT-14",
-   "gruppe": "KAI Services",
-   "funktion": "KAI Monitoring",
-   "zweck": "CPU, RAM, Netzwerk, Fehler",
-   "repo": "globus-os",
-   "pfad": "system/diagnostics/src/lib.rs",
-   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
-   "blob": "516ea4d514f48df6f3a757e0c73b347322e10635",
-   "symbol": "pub struct CrashEvent {",
-   "status": "IMPLEMENTED",
-   "technik": "Diagnostics",
-   "dep": "KAI-FN-PLT-08"
+   "dep": "KAI-FN-CHN-15",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-01",
@@ -1922,8 +2383,12 @@
    "blob": "a77a688d322c9b5a9fdba433237a5e1eef8ed123",
    "symbol": "pub struct PciAddress {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-HW-03, KAI-FN-HW-05, KAI-FN-HW-06, KAI-FN-HW-08, KAI-FN-HW-09, KAI-FN-HW-10, KAI-FN-HW-14",
    "technik": "ECAM, Config-Space",
-   "dep": "KAI-FN-OS-01"
+   "dep": "KAI-FN-OS-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-02",
@@ -1936,8 +2401,12 @@
    "blob": "204017d7de4616d1516d1509a53a1868bd0adcb1",
    "symbol": "pub struct RsdpV1 {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-HW-16",
    "technik": "RSDT/XSDT, MADT",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-03",
@@ -1950,8 +2419,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01",
    "technik": "xHCI/HID",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": {
+    "eingaben": "PCIe-xHCI, MMIO-Ringe, HID-Deskriptoren",
+    "ausgaben": "HID-Ereignisse in der Input-Queue",
+    "akzeptanz": "Tastatureingabe erreicht den Greeter auf physischer Hardware; kein Polling-Notbehelf",
+    "schnittstelle": "xHCI, HID, `input_queue.rs`"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-04",
@@ -1964,8 +2442,12 @@
    "blob": "b3328f8b57706afdecd46a74aaf50fbd900848a7",
    "symbol": "pub struct FbWriter {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01 | genutzt von: KAI-FN-GEN-01",
    "technik": "Linear-Framebuffer",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-05",
@@ -1978,8 +2460,12 @@
    "blob": "00fa14411a53d4044c3c7d724ebb1212829f94de",
    "symbol": "pub struct NvmeQueueId(pub u16);",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01 | genutzt von: KAI-FN-HW-07",
    "technik": "NVMe-Queue-Paare, MMIO, DMA",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-06",
@@ -1992,8 +2478,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01",
    "technik": "-",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": {
+    "eingaben": "PCIe-AHCI, MMIO",
+    "ausgaben": "Block-Device über das bestehende Block-Trait",
+    "akzeptanz": "Daten lesbar und schreibbar; Gerät erscheint im Block-Manager",
+    "schnittstelle": "`block.rs`, `block_manager.rs`"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-07",
@@ -2006,8 +2501,12 @@
    "blob": "a87b9decd206a30d4c64360ecd035adf8acf67f5",
    "symbol": "pub struct BlockGeometry {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-05",
    "technik": "Block-Trait, Cache, Manager",
-   "dep": "KAI-FN-HW-05"
+   "dep": "KAI-FN-HW-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-08",
@@ -2020,8 +2519,12 @@
    "blob": "0b7d249f56d48c7104ba21360f5ae282d2c11c91",
    "symbol": "pub struct DmaBuffer {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01",
    "technik": "PCIe-NIC, DMA-Ringe",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-09",
@@ -2034,8 +2537,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01",
    "technik": "-",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": {
+    "eingaben": "TIS- oder CRB-Schnittstelle, PCR-Bank",
+    "ausgaben": "versiegelte Schlüssel, Messwerte, Quote",
+    "akzeptanz": "Seal und Unseal funktionieren; Quote gegen PCR prüfbar",
+    "schnittstelle": "Keystore, Secure Boot, Attestierung"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-10",
@@ -2048,8 +2560,12 @@
    "blob": "ae03f7ff8a967a7ccb623f222be483d737845a1f",
    "symbol": "pub struct DmaDomainId(pub u64);",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01 | genutzt von: KAI-FN-HW-18",
    "technik": "VT-d/AMD-Vi, DMAR",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-11",
@@ -2062,8 +2578,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-01",
    "technik": "-",
-   "dep": "KAI-FN-KRN-01"
+   "dep": "KAI-FN-KRN-01",
+   "spez": {
+    "eingaben": "UEFI-Signaturdatenbank, Bootloader-Image",
+    "ausgaben": "nur signierte Bootkette wird geladen",
+    "akzeptanz": "Unsigned Loader wird abgelehnt; Messwerte gehen an das TPM",
+    "schnittstelle": "UEFI, TPM 2.0, Bootloader"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-12",
@@ -2076,8 +2601,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-11",
    "technik": "-",
-   "dep": "KAI-FN-KRN-11"
+   "dep": "KAI-FN-KRN-11",
+   "spez": {
+    "eingaben": "CMOS oder HPET",
+    "ausgaben": "Wanduhrzeit beim Boot und monotoner Fortschritt",
+    "akzeptanz": "Zeit stimmt nach Boot; keine Rücksprünge; Grundlage für Zertifikatsprüfung und Log-Korrelation",
+    "schnittstelle": "`timer.rs`, Zeitquelle für alle Dienste"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-13",
@@ -2090,8 +2624,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-18",
    "technik": "-",
-   "dep": "KAI-FN-OS-18"
+   "dep": "KAI-FN-OS-18",
+   "spez": {
+    "eingaben": "Watchdog-Register, Fütterintervall",
+    "ausgaben": "Reset bei ausbleibendem Lebenszeichen",
+    "akzeptanz": "Watchdog wird planmäßig gefüttert; absichtlicher Hänger löst Reset aus",
+    "schnittstelle": "`timer.rs`, `services.rs`"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-14",
@@ -2104,8 +2647,12 @@
    "blob": "82c830974f70991015330e80dffb90ad23a7fa02",
    "symbol": "pub struct GpuCapabilities {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-01",
    "technik": "GPU-Abstraktion (kein Treiber)",
-   "dep": "KAI-FN-HW-01"
+   "dep": "KAI-FN-HW-01",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-15",
@@ -2118,8 +2665,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-02",
    "technik": "-",
-   "dep": "KAI-FN-KRN-02"
+   "dep": "KAI-FN-KRN-02",
+   "spez": {
+    "eingaben": "CPUID-Bit, AES-Schlüsselplan",
+    "ausgaben": "beschleunigter AES-Pfad mit Fallback",
+    "akzeptanz": "Beschleunigung messbar; Fallback liefert identische Ergebnisse",
+    "schnittstelle": "`hal/cpu.rs`, Kryptomodul"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-16",
@@ -2132,8 +2688,17 @@
    "blob": null,
    "symbol": null,
    "status": "MISSING",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-02",
    "technik": "-",
-   "dep": "KAI-FN-HW-02"
+   "dep": "KAI-FN-HW-02",
+   "spez": {
+    "eingaben": "SMBIOS-Tabellen über ACPI oder Speicherscan",
+    "ausgaben": "Hardware-Inventar (Hersteller, Modell, Seriennummer)",
+    "akzeptanz": "Referenzhardware ist eindeutig identifizierbar; Grundlage für HBM-001-Kompatibilitätsaussagen",
+    "schnittstelle": "`acpi.rs`, Hardware-Baseline"
+   },
+   "note": "kein Beleg im Bestand gefunden"
   },
   {
    "id": "KAI-FN-HW-17",
@@ -2146,8 +2711,12 @@
    "blob": "63263ccc9035022e60dc23ea3fa09a61e519247f",
    "symbol": "pub struct ApicId(pub u8);",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-KRN-05",
    "technik": "Local APIC, IOAPIC",
-   "dep": "KAI-FN-KRN-05"
+   "dep": "KAI-FN-KRN-05",
+   "spez": null,
+   "note": ""
   },
   {
    "id": "KAI-FN-HW-18",
@@ -2160,8 +2729,84 @@
    "blob": "5c2a307a818edd0f7453bbd36dac4dd1f43f5e87",
    "symbol": "pub struct DmaAllocation {",
    "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-HW-10",
    "technik": "DMA-Allocator, MSI",
-   "dep": "KAI-FN-HW-10"
+   "dep": "KAI-FN-HW-10",
+   "spez": null,
+   "note": ""
+  },
+  {
+   "id": "KAI-FN-OS-21",
+   "gruppe": "GlobusOS",
+   "funktion": "ATCFS-Treiber (Userspace)",
+   "zweck": "Das proprietäre Dateisystem ATCFS aus dem Userspace bedienen",
+   "repo": "globus-os",
+   "pfad": "modules/atc-globus-fs/src/atcfs_driver.atc",
+   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
+   "blob": "0a24e2f36215a50649574a64c8fbec7d77f79f80",
+   "symbol": "module atcfs_driver {",
+   "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-04",
+   "technik": "ATCLang, ATCFS-Format",
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": "Der Userspace-Treiber hat 49 Zeilen. Das eigentliche Dateisystem liegt mit 731 Zeilen in `kernel/src/atcfs.rs`. Das widerspricht der Regel, dass Dateisysteme in den Userspace gehören, nicht in den Microkernel."
+  },
+  {
+   "id": "KAI-FN-OS-22",
+   "gruppe": "GlobusOS",
+   "funktion": "Keystore / Schlüsselverwaltung",
+   "zweck": "Schlüssel erzeugen, schützen und zum Signieren bereitstellen, ohne sie herauszugeben",
+   "repo": "globus-os",
+   "pfad": "system/identity/src/keystore.rs",
+   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
+   "blob": "d38540f4355958bffddf56a13f9b6b51583a8272",
+   "symbol": "pub struct ProtectedKey {",
+   "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-PLT-02",
+   "technik": "KeyId, ProtectedKey, SignRequest",
+   "dep": "KAI-FN-PLT-02",
+   "spez": null,
+   "note": "Schlüssel verlassen die Keystore-Grenze nicht; `SignRequest` signiert ohne Schlüsselexport."
+  },
+  {
+   "id": "KAI-FN-OS-23",
+   "gruppe": "GlobusOS",
+   "funktion": "Identity-Transaktionsjournal",
+   "zweck": "Identitätsänderungen crash-sicher und nachvollziehbar machen",
+   "repo": "globus-os",
+   "pfad": "system/identity/src/transaction_journal.rs",
+   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
+   "blob": "775a9743cb977db3f0e5bcc85e7d826538362f70",
+   "symbol": "pub trait JournalBackend {",
+   "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-05",
+   "technik": "TransactionState, JournalRecord, JournalBackend",
+   "dep": "KAI-FN-OS-05",
+   "spez": null,
+   "note": "Journal mit eigenem Backend-Trait; Zustand je Transaktion explizit modelliert."
+  },
+  {
+   "id": "KAI-FN-OS-24",
+   "gruppe": "GlobusOS",
+   "funktion": "VFS-Journal (Crash-Konsistenz)",
+   "zweck": "Dateisystemoperationen nach Absturz konsistent wiederherstellen",
+   "repo": "globus-os",
+   "pfad": "system/vfs/src/journal.rs",
+   "head": "200ac3186fd76a17631f6e939f0ec1633b85c48f",
+   "blob": "6549aed9f0c2768398a99eb8af265dd6664c2616",
+   "symbol": "pub enum JournalOp {",
+   "status": "IMPLEMENTED",
+   "layer": "L0",
+   "verbindungen": "braucht: KAI-FN-OS-04",
+   "technik": "JournalOp, JournalRecord, Checksumme",
+   "dep": "KAI-FN-OS-04",
+   "spez": null,
+   "note": "Operationen werden mit Checksumme protokolliert; Recovery liegt in `vfs/src/recovery.rs`."
   }
  ]
 }
