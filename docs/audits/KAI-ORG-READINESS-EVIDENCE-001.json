@@ -1,0 +1,2889 @@
+{
+ "audit": "KAI-ORG-REPOSITORY-READINESS-AUDIT-001",
+ "measured_at": "2026-12-01T14:15:00Z",
+ "source": "GitHub REST API, live",
+ "repos": [
+  {
+   "name": ".github",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-17T08:48:17Z",
+   "size_kb": 283,
+   "head_sha": "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8",
+   "head_date": "2026-11-16T18:55:26Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46462202355,
+     "name": "Org Compliance Scan",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:28:03Z",
+     "head_sha": "7f76c5092cee",
+     "branch": "main"
+    },
+    {
+     "id": 46129251466,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-28T09:11:01Z",
+     "head_sha": "7f76c5092cee",
+     "branch": "main"
+    },
+    {
+     "id": 45206969323,
+     "name": "Org Compliance Scan",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-23T15:35:40Z",
+     "head_sha": "7f76c5092cee",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142001173802
+    ]
+   },
+   "open_prs": 3,
+   "open_pr_list": [
+    {
+     "number": 22,
+     "draft": false,
+     "head": "e9675c1a4ed1",
+     "title": "feat(security): implement organisation Security Layer",
+     "updated": "2026-10-08T22:45:34Z"
+    },
+    {
+     "number": 23,
+     "draft": false,
+     "head": "61f19417e181",
+     "title": "ci: establish organization-wide Markdown lint policy",
+     "updated": "2026-10-10T16:40:51Z"
+    },
+    {
+     "number": 33,
+     "draft": true,
+     "head": "a4f3b46c704b",
+     "title": "Draft: Wire fail-closed readiness consumer chain",
+     "updated": "2026-10-14T19:26:56Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "a-townchain",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T15:10:19Z",
+   "size_kb": 28936,
+   "head_sha": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+   "head_date": "2026-11-20T13:08:21Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 4,
+   "ci_failure": 4,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46461150597,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:22:33Z",
+     "head_sha": "bd79758a6045",
+     "branch": "main"
+    },
+    {
+     "id": 46450551573,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "push",
+     "conclusion": "success",
+     "created_at": "2026-11-30T15:27:32Z",
+     "head_sha": "e176111a154e",
+     "branch": "dependabot/npm_and_yarn/modules/atc-blockchain/lucide-react-1.82.0"
+    },
+    {
+     "id": 46450551314,
+     "name": "SDK Build and Test",
+     "event": "push",
+     "conclusion": "success",
+     "created_at": "2026-11-30T15:27:32Z",
+     "head_sha": "e176111a154e",
+     "branch": "dependabot/npm_and_yarn/modules/atc-blockchain/lucide-react-1.82.0"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     141997412189
+    ]
+   },
+   "open_prs": 26,
+   "open_pr_list": [
+    {
+     "number": 65,
+     "draft": false,
+     "head": "6a98d7fdd0ea",
+     "title": "docs: clarify historical audit and canonical consensus ownership",
+     "updated": "2026-10-08T23:25:27Z"
+    },
+    {
+     "number": 72,
+     "draft": true,
+     "head": "00f9e6aab801",
+     "title": "[Draft] Enforce ATC-VM input bounds before allocation",
+     "updated": "2026-10-27T07:27:08Z"
+    },
+    {
+     "number": 88,
+     "draft": true,
+     "head": "6c0944ac848a",
+     "title": "fix(protocol): reconcile V2 gas_price and harden fee accounting",
+     "updated": "2026-10-27T21:06:31Z"
+    },
+    {
+     "number": 89,
+     "draft": true,
+     "head": "e3f65ccb3ebd",
+     "title": "fix(node): fail closed on validator voting power overflow",
+     "updated": "2026-10-30T16:27:18Z"
+    },
+    {
+     "number": 90,
+     "draft": true,
+     "head": "94d74920f432",
+     "title": "[Draft][F-02] Harden F-105 ATCLang boundary scan and add AD-02 decisio",
+     "updated": "2026-10-30T19:04:09Z"
+    },
+    {
+     "number": 38,
+     "draft": false,
+     "head": "e3147388f778",
+     "title": "P0: align blockchain core with canonical L2/L3 ownership",
+     "updated": "2026-11-01T05:02:01Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "a-townchain-ecosystem",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T16:58:38Z",
+   "size_kb": 70495,
+   "head_sha": "efafee46e03a58b64d4a7c64d9290f3ab206354b",
+   "head_date": "2026-11-23T07:52:41Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 3,
+   "ci_failure": 5,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46504957674,
+     "name": "Competitive Monitoring Registry Validation",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T20:20:02Z",
+     "head_sha": "efafee46e03a",
+     "branch": "main"
+    },
+    {
+     "id": 46468047642,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:58:46Z",
+     "head_sha": "c162c8bb6ad9",
+     "branch": "docs/kai-ecosystem-transformation-001"
+    },
+    {
+     "id": 46468047623,
+     "name": "Blockchain Core Integration",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-11-30T16:58:46Z",
+     "head_sha": "c162c8bb6ad9",
+     "branch": "docs/kai-ecosystem-transformation-001"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142152632057
+    ]
+   },
+   "open_prs": 30,
+   "open_pr_list": [
+    {
+     "number": 72,
+     "draft": false,
+     "head": "5ec058121b44",
+     "title": "audit: implement master capability evidence contract",
+     "updated": "2026-09-28T13:19:49Z"
+    },
+    {
+     "number": 75,
+     "draft": true,
+     "head": "5435d94fc6fd",
+     "title": "audit: add machine-readable component implementation evidence matrix",
+     "updated": "2026-09-28T15:55:02Z"
+    },
+    {
+     "number": 76,
+     "draft": true,
+     "head": "ee10be8e2a73",
+     "title": "docs: add RELEASE-001 release readiness matrix",
+     "updated": "2026-09-28T16:07:55Z"
+    },
+    {
+     "number": 79,
+     "draft": true,
+     "head": "a323180f6569",
+     "title": "docs: make all Markdown machine-readable",
+     "updated": "2026-09-28T16:17:11Z"
+    },
+    {
+     "number": 91,
+     "draft": true,
+     "head": "0d21a58d9382",
+     "title": "CI: Centralize dependency review at ecosystem level",
+     "updated": "2026-10-02T00:21:35Z"
+    },
+    {
+     "number": 94,
+     "draft": true,
+     "head": "5ed8d4f018b6",
+     "title": "arch: implement P0 boundary contracts",
+     "updated": "2026-10-02T20:30:35Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "a-townchain-os",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:02Z",
+   "size_kb": 5059,
+   "head_sha": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+   "head_date": "2026-11-14T09:54:11Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 3,
+   "ci_startup_failure": 5,
+   "ci_success": 3,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46346382362,
+     "name": "github_actions in /. - Update #1738083235",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T03:19:50Z",
+     "head_sha": "8dbbb5ddfad1",
+     "branch": "main"
+    },
+    {
+     "id": 45105328828,
+     "name": "github_actions in /. - Update #1722496343",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-23T03:19:50Z",
+     "head_sha": "8dbbb5ddfad1",
+     "branch": "main"
+    },
+    {
+     "id": 43797523922,
+     "name": "github_actions in /. - Update #1706869535",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-16T03:19:48Z",
+     "head_sha": "8dbbb5ddfad1",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     141609528692
+    ]
+   },
+   "open_prs": 2,
+   "open_pr_list": [
+    {
+     "number": 127,
+     "draft": true,
+     "head": "d0d448f4ea68",
+     "title": "P0: Add OS integration and identity traceability contract",
+     "updated": "2026-10-15T16:37:16Z"
+    },
+    {
+     "number": 129,
+     "draft": false,
+     "head": "71aa5d894001",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-15T16:58:59Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 2,
+   "release_latest": [
+    {
+     "tag": "v2.0.0",
+     "created": "2026-05-18"
+    },
+    {
+     "tag": "v1.0.0",
+     "created": "2026-08-04"
+    }
+   ],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "a-townchain-os-docs",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-18T10:52:49Z",
+   "size_kb": 7076,
+   "head_sha": "35aa1492f947249ff680b4e0a42f6c1105c7467e",
+   "head_date": "2026-11-18T10:52:48Z",
+   "head_author": "aurora-agent@base44.local",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46493117974,
+     "name": "pip in /wiki/kai-os/code/gateway - Update #1741106554",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:14:56Z",
+     "head_sha": "35aa1492f947",
+     "branch": "main"
+    },
+    {
+     "id": 46493117206,
+     "name": "npm_and_yarn in /. - Update #1741106558",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:14:56Z",
+     "head_sha": "35aa1492f947",
+     "branch": "main"
+    },
+    {
+     "id": 46493117059,
+     "name": "pip in /wiki/kai-os/code/backend - Update #1741106557",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:14:56Z",
+     "head_sha": "35aa1492f947",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142110739235
+    ]
+   },
+   "open_prs": 9,
+   "open_pr_list": [
+    {
+     "number": 32,
+     "draft": false,
+     "head": "7c0dbd1176b2",
+     "title": "docs: add Master Architecture evidence matrix",
+     "updated": "2026-10-07T08:39:29Z"
+    },
+    {
+     "number": 34,
+     "draft": false,
+     "head": "7450e82c73c1",
+     "title": "docs: establish Globus Software Wiki v1.0",
+     "updated": "2026-10-07T08:40:01Z"
+    },
+    {
+     "number": 35,
+     "draft": false,
+     "head": "0d7de8423450",
+     "title": "fix: align legacy chain constants with canonical L1 economics",
+     "updated": "2026-10-07T08:40:17Z"
+    },
+    {
+     "number": 36,
+     "draft": false,
+     "head": "0c1891d286f9",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:19Z"
+    },
+    {
+     "number": 30,
+     "draft": false,
+     "head": "cba692fd7761",
+     "title": "chore(deps): bump @google/genai from 2.21.0 to 2.27.0 in /aistudio",
+     "updated": "2026-11-02T01:46:08Z"
+    },
+    {
+     "number": 53,
+     "draft": false,
+     "head": "90c55ac42de5",
+     "title": "chore(deps): bump @tanstack/react-virtual from 3.14.14 to 3.14.26 in /",
+     "updated": "2026-11-16T19:16:02Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-algorithm",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:48Z",
+   "size_kb": 145,
+   "head_sha": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+   "head_date": "2026-10-13T22:01:44Z",
+   "head_author": "alexander.gregwood@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46489452452,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:54:45Z",
+     "head_sha": "f25b43383433",
+     "branch": "main"
+    },
+    {
+     "id": 46462209977,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:28:05Z",
+     "head_sha": "f25b43383433",
+     "branch": "main"
+    },
+    {
+     "id": 46063313055,
+     "name": "cargo in /. - Update #1735331847",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-27T20:23:33Z",
+     "head_sha": "f25b43383433",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142097769452
+    ]
+   },
+   "open_prs": 2,
+   "open_pr_list": [
+    {
+     "number": 12,
+     "draft": false,
+     "head": "ffb64b8b0a86",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:51Z"
+    },
+    {
+     "number": 13,
+     "draft": false,
+     "head": "b13d66d324da",
+     "title": "docs: align algorithm ownership with canonical source",
+     "updated": "2026-10-08T23:31:39Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-compute",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:35Z",
+   "size_kb": 103,
+   "head_sha": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+   "head_date": "2026-10-12T21:12:17Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46477225604,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T17:47:33Z",
+     "head_sha": "89d833edf338",
+     "branch": "main"
+    },
+    {
+     "id": 46464460110,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:39:45Z",
+     "head_sha": "89d833edf338",
+     "branch": "main"
+    },
+    {
+     "id": 46034647425,
+     "name": "github_actions in /. - Update #1735041576",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-27T16:33:41Z",
+     "head_sha": "89d833edf338",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142054545768
+    ]
+   },
+   "open_prs": 1,
+   "open_pr_list": [
+    {
+     "number": 6,
+     "draft": false,
+     "head": "339d39aa30f7",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:50Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-contracts",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-20T13:10:06Z",
+   "size_kb": 9566,
+   "head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+   "head_date": "2026-11-20T13:10:05Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46507016487,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T20:31:24Z",
+     "head_sha": "72c4fa27427b",
+     "branch": "main"
+    },
+    {
+     "id": 46465354492,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:44:31Z",
+     "head_sha": "72c4fa27427b",
+     "branch": "main"
+    },
+    {
+     "id": 46329475278,
+     "name": "pip in /. - Update #1737645174",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T00:32:08Z",
+     "head_sha": "72c4fa27427b",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142159890799,
+     142159891335
+    ]
+   },
+   "open_prs": 3,
+   "open_pr_list": [
+    {
+     "number": 9,
+     "draft": false,
+     "head": "c07fd6d9689c",
+     "title": "fix: remove 21M ATC supply conflict",
+     "updated": "2026-09-29T10:22:13Z"
+    },
+    {
+     "number": 12,
+     "draft": false,
+     "head": "2c5777a4e7ee",
+     "title": "docs: mark contracts audit and repository-count claims historical",
+     "updated": "2026-10-08T23:25:09Z"
+    },
+    {
+     "number": 8,
+     "draft": false,
+     "head": "083b88bbdcfe",
+     "title": "fix(token): align native ATC supply with canonical economics",
+     "updated": "2026-11-05T11:08:09Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-engineering",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:59Z",
+   "size_kb": 618,
+   "head_sha": "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1",
+   "head_date": "2026-11-02T02:11:15Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 7,
+   "ci_failure": 1,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46607760411,
+     "name": "ai-code-agent-remediation-intake",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-12-01T08:31:42Z",
+     "head_sha": "0f94b4f7cc7f",
+     "branch": "main"
+    },
+    {
+     "id": 46558494437,
+     "name": "ai-code-agent-remediation-intake",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-12-01T02:06:11Z",
+     "head_sha": "0f94b4f7cc7f",
+     "branch": "main"
+    },
+    {
+     "id": 46495138925,
+     "name": "ai-code-agent-remediation-intake",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:25:57Z",
+     "head_sha": "0f94b4f7cc7f",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142504789537,
+     142504853889
+    ]
+   },
+   "open_prs": 9,
+   "open_pr_list": [
+    {
+     "number": 3,
+     "draft": true,
+     "head": "9b96ce8de0a3",
+     "title": "docs: define Scripts-KI architecture contract",
+     "updated": "2026-09-27T10:56:17Z"
+    },
+    {
+     "number": 4,
+     "draft": true,
+     "head": "584200969378",
+     "title": "[AI] ATC-TASK-OPT-001 System-wide architecture and technology optimiza",
+     "updated": "2026-09-29T11:17:17Z"
+    },
+    {
+     "number": 11,
+     "draft": true,
+     "head": "ab184130f0bc",
+     "title": "feat(ci): inventory red PR gates and merge conflicts",
+     "updated": "2026-10-11T13:38:46Z"
+    },
+    {
+     "number": 22,
+     "draft": true,
+     "head": "a0a4f3d54d47",
+     "title": "CI: validate gate report semantics and exact evidence hashes",
+     "updated": "2026-10-12T21:23:09Z"
+    },
+    {
+     "number": 25,
+     "draft": true,
+     "head": "1dfde8eec857",
+     "title": "fix(audit-cli): fleet checker signal quality (CONS-AUDIT-001 lockfile ",
+     "updated": "2026-10-14T00:22:12Z"
+    },
+    {
+     "number": 18,
+     "draft": false,
+     "head": "8fc615927f5e",
+     "title": "docs: refresh main-bound fleet audit evidence",
+     "updated": "2026-10-14T09:57:41Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "verify",
+    "markdownlint / markdownlint-cli2",
+    "Engineering self-test"
+   ]
+  },
+  {
+   "name": "atc-explorer",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-07T08:41:34Z",
+   "size_kb": 568,
+   "head_sha": "c4da05304f214bb68bd942e7705c96c35d9a18ae",
+   "head_date": "2026-10-07T08:33:39Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37629535849,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "c4da05304f21",
+     "branch": "main"
+    },
+    {
+     "id": 37595469206,
+     "name": "Markdown Lint",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T08:41:39Z",
+     "head_sha": "3b82a2d59f39",
+     "branch": "feat/org-markdownlint-20261003"
+    },
+    {
+     "id": 37595468578,
+     "name": "Dependency Review",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-10-07T08:41:39Z",
+     "head_sha": "3b82a2d59f39",
+     "branch": "feat/org-markdownlint-20261003"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "skipped",
+     "success"
+    ],
+    "ids": [
+     112819881503,
+     112820615537
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-ide",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:54Z",
+   "size_kb": 767,
+   "head_sha": "84a233b4fbe559b37e3db2e6633f6b30aa443380",
+   "head_date": "2026-11-05T11:26:08Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 4,
+   "ci_startup_failure": 4,
+   "ci_success": 4,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46449385512,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T15:21:34Z",
+     "head_sha": "84a233b4fbe5",
+     "branch": "main"
+    },
+    {
+     "id": 45204415688,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-23T15:22:02Z",
+     "head_sha": "84a233b4fbe5",
+     "branch": "main"
+    },
+    {
+     "id": 43895859543,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-16T15:23:47Z",
+     "head_sha": "84a233b4fbe5",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     141955422562
+    ]
+   },
+   "open_prs": 1,
+   "open_pr_list": [
+    {
+     "number": 3,
+     "draft": true,
+     "head": "d9c236101627",
+     "title": "test(ide): add real npm test entry point for interpreter",
+     "updated": "2026-10-25T17:32:57Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-indexer",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-07T08:41:36Z",
+   "size_kb": 310,
+   "head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
+   "head_date": "2026-10-07T08:32:37Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 7,
+   "ci_failure": 1,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37629535550,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "7f3da49f3046",
+     "branch": "main"
+    },
+    {
+     "id": 37595473273,
+     "name": "Markdown Lint",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T08:41:42Z",
+     "head_sha": "b750d839d3f2",
+     "branch": "feat/org-markdownlint-20261003"
+    },
+    {
+     "id": 37595472602,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-10-07T08:41:41Z",
+     "head_sha": "b750d839d3f2",
+     "branch": "feat/org-markdownlint-20261003"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "skipped",
+     "success"
+    ],
+    "ids": [
+     112819880669,
+     112820599740
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-interop",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-02T23:59:35Z",
+   "size_kb": 80,
+   "head_sha": "5905fca02274704a00bdf708948180bc211a46d3",
+   "head_date": "2026-09-16T10:04:45Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37629535108,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "5905fca02274",
+     "branch": "main"
+    },
+    {
+     "id": 37347118775,
+     "name": "cargo in /modules/atc-bridge - Update #1610926188",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-05T17:15:54Z",
+     "head_sha": "5905fca02274",
+     "branch": "main"
+    },
+    {
+     "id": 37320705117,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-10-05T13:56:28Z",
+     "head_sha": "5905fca02274",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "skipped",
+     "success"
+    ],
+    "ids": [
+     112819876177,
+     112820279666
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "cargo-audit",
+    "codeql",
+    "Dependabot"
+   ]
+  },
+  {
+   "name": "atc-launchpad",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-17T08:54:51Z",
+   "size_kb": 106,
+   "head_sha": "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9",
+   "head_date": "2026-11-17T08:54:51Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46484377442,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:26:50Z",
+     "head_sha": "83067c0bd13e",
+     "branch": "main"
+    },
+    {
+     "id": 46463422127,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:34:18Z",
+     "head_sha": "83067c0bd13e",
+     "branch": "main"
+    },
+    {
+     "id": 46080341585,
+     "name": "cargo in /. - Update #1735518780",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-27T23:04:04Z",
+     "head_sha": "83067c0bd13e",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142079888392
+    ]
+   },
+   "open_prs": 1,
+   "open_pr_list": [
+    {
+     "number": 7,
+     "draft": false,
+     "head": "bae3374ae85f",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:45Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-marketplace",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T12:28:14Z",
+   "size_kb": 483,
+   "head_sha": "2e2bc090c982f189566b67af9847043c59f7c103",
+   "head_date": "2026-11-16T19:05:45Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46464888910,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:42:02Z",
+     "head_sha": "2e2bc090c982",
+     "branch": "main"
+    },
+    {
+     "id": 46418956960,
+     "name": "CodeQL",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T12:28:20Z",
+     "head_sha": "19113e391a47",
+     "branch": "dependabot/npm_and_yarn/modules/atc-dex/types/node-26.6.11"
+    },
+    {
+     "id": 46418956896,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T12:28:20Z",
+     "head_sha": "19113e391a47",
+     "branch": "dependabot/npm_and_yarn/modules/atc-dex/types/node-26.6.11"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142010761847
+    ]
+   },
+   "open_prs": 2,
+   "open_pr_list": [
+    {
+     "number": 10,
+     "draft": false,
+     "head": "5d0e96e1f835",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:48Z"
+    },
+    {
+     "number": 16,
+     "draft": false,
+     "head": "19113e391a47",
+     "title": "chore(deps-dev): bump @types/node from 26.6.6 to 26.6.11 in /modules/a",
+     "updated": "2026-11-30T12:28:19Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-mining",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-07T08:41:38Z",
+   "size_kb": 84,
+   "head_sha": "227f2d700307191f59596c5a78ccfd3a4b657aa9",
+   "head_date": "2026-10-03T19:58:29Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37629535113,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "227f2d700307",
+     "branch": "main"
+    },
+    {
+     "id": 37595478373,
+     "name": "Markdown Lint",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T08:41:44Z",
+     "head_sha": "bdc5d0946272",
+     "branch": "feat/org-markdownlint-20261003"
+    },
+    {
+     "id": 37595477569,
+     "name": "Determinism Gate",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T08:41:44Z",
+     "head_sha": "bdc5d0946272",
+     "branch": "feat/org-markdownlint-20261003"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "skipped",
+     "success"
+    ],
+    "ids": [
+     112819877532,
+     112820581680
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-node",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-16T14:56:50Z",
+   "size_kb": 136,
+   "head_sha": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+   "head_date": "2026-11-02T01:48:32Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46488334593,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:48:29Z",
+     "head_sha": "821d049efc5b",
+     "branch": "main"
+    },
+    {
+     "id": 46461936039,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:26:38Z",
+     "head_sha": "821d049efc5b",
+     "branch": "main"
+    },
+    {
+     "id": 46062634879,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-27T20:17:39Z",
+     "head_sha": "821d049efc5b",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142093805719
+    ]
+   },
+   "open_prs": 4,
+   "open_pr_list": [
+    {
+     "number": 12,
+     "draft": false,
+     "head": "888b87d61c47",
+     "title": "ci: add ATC Node quality gates",
+     "updated": "2026-10-08T16:01:58Z"
+    },
+    {
+     "number": 13,
+     "draft": false,
+     "head": "41f88d77a089",
+     "title": "docs: align node architecture with canonical VM and algorithm SSOT",
+     "updated": "2026-10-08T23:25:01Z"
+    },
+    {
+     "number": 15,
+     "draft": false,
+     "head": "3aa14d0f7b1c",
+     "title": "ci(e2): reproduzierbarer Build-Workflow (GATE-002, eigenstaendige Defi",
+     "updated": "2026-11-16T15:49:02Z"
+    },
+    {
+     "number": 16,
+     "draft": false,
+     "head": "46333478dbb1",
+     "title": "build(e4a): Cargo.lock versionieren (PARTIAL -> LOCKED)",
+     "updated": "2026-11-16T15:49:14Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "audit",
+    "cargo-audit",
+    "codeql"
+   ]
+  },
+  {
+   "name": "atc-oracle",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-07T16:13:37Z",
+   "size_kb": 86,
+   "head_sha": "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8",
+   "head_date": "2026-10-07T16:13:24Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 7,
+   "ci_failure": 1,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37650344553,
+     "name": "ATC Test Suite",
+     "event": "push",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T16:13:27Z",
+     "head_sha": "8087d34ddb8c",
+     "branch": "main"
+    },
+    {
+     "id": 37650344481,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "push",
+     "conclusion": "success",
+     "created_at": "2026-10-07T16:13:27Z",
+     "head_sha": "8087d34ddb8c",
+     "branch": "main"
+    },
+    {
+     "id": 37650344463,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "push",
+     "conclusion": "success",
+     "created_at": "2026-10-07T16:13:27Z",
+     "head_sha": "8087d34ddb8c",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "failure"
+    ],
+    "ids": [
+     112891736803
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "cargo-audit",
+    "codeql"
+   ]
+  },
+  {
+   "name": "atc-sdk",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T18:45:54Z",
+   "size_kb": 187,
+   "head_sha": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+   "head_date": "2026-10-24T05:47:24Z",
+   "head_author": "alexander.gregwood@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46487898493,
+     "name": "ATC Test Suite",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:46:05Z",
+     "head_sha": "af19d0482d47",
+     "branch": "dependabot/pip/modules/atc-cli/pyyaml-gte-6.0.4"
+    },
+    {
+     "id": 46487898437,
+     "name": "Repository Governance (ATC-STD-201/202/203)",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:46:05Z",
+     "head_sha": "af19d0482d47",
+     "branch": "dependabot/pip/modules/atc-cli/pyyaml-gte-6.0.4"
+    },
+    {
+     "id": 46487898211,
+     "name": "SDK Build and Test",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:46:05Z",
+     "head_sha": "af19d0482d47",
+     "branch": "dependabot/pip/modules/atc-cli/pyyaml-gte-6.0.4"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 3,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142092286436,
+     142092287242,
+     142092492227
+    ]
+   },
+   "open_prs": 4,
+   "open_pr_list": [
+    {
+     "number": 11,
+     "draft": true,
+     "head": "6f9134233320",
+     "title": "P0: fix canonical TX-V2 wire encoders",
+     "updated": "2026-10-01T18:31:30Z"
+    },
+    {
+     "number": 13,
+     "draft": false,
+     "head": "acebd7804cb3",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-02T23:59:20Z"
+    },
+    {
+     "number": 15,
+     "draft": false,
+     "head": "d807ec787cae",
+     "title": "chore(deps): update click requirement from >=8.5.0 to >=8.5.1 in /modu",
+     "updated": "2026-11-09T18:46:15Z"
+    },
+    {
+     "number": 16,
+     "draft": false,
+     "head": "af19d0482d47",
+     "title": "chore(deps): update pyyaml requirement from >=6.0.3 to >=6.0.4 in /mod",
+     "updated": "2026-11-30T18:46:00Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-shivacore",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:08Z",
+   "size_kb": 986,
+   "head_sha": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+   "head_date": "2026-11-08T19:28:18Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46482322149,
+     "name": "cargo in /sdk - Update #1740962508",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:15:39Z",
+     "head_sha": "d817de2deccb",
+     "branch": "main"
+    },
+    {
+     "id": 46482247965,
+     "name": "cargo in /modules/atc-security - Update #1740960643",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:15:17Z",
+     "head_sha": "d817de2deccb",
+     "branch": "main"
+    },
+    {
+     "id": 46476983531,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T17:46:13Z",
+     "head_sha": "d817de2deccb",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142072656541
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-standards",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T16:56:40Z",
+   "size_kb": 5121,
+   "head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+   "head_date": "2026-11-17T11:27:46Z",
+   "head_author": "alexander.gregwood@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46470817519,
+     "name": "Allocation-Gate",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T17:13:11Z",
+     "head_sha": "5ef28537b8d0",
+     "branch": "main"
+    },
+    {
+     "id": 46467618794,
+     "name": "Ruff Code Quality",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:56:26Z",
+     "head_sha": "7737b13f2d98",
+     "branch": "proposal/kai-normative-change-package-001"
+    },
+    {
+     "id": 46467617964,
+     "name": "SDK Build and Test",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:56:26Z",
+     "head_sha": "7737b13f2d98",
+     "branch": "proposal/kai-normative-change-package-001"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142031859111
+    ]
+   },
+   "open_prs": 29,
+   "open_pr_list": [
+    {
+     "number": 47,
+     "draft": true,
+     "head": "692d9e357963",
+     "title": "spec: define Scripts-KI IR and capability contracts",
+     "updated": "2026-09-27T11:24:02Z"
+    },
+    {
+     "number": 49,
+     "draft": true,
+     "head": "001fced05f33",
+     "title": "draft: MEMORY-001 machine-readable federation contract",
+     "updated": "2026-09-27T16:47:37Z"
+    },
+    {
+     "number": 52,
+     "draft": true,
+     "head": "43ec53e292a9",
+     "title": "governance: propose Aurora AI compute platform contracts",
+     "updated": "2026-09-28T15:33:34Z"
+    },
+    {
+     "number": 51,
+     "draft": false,
+     "head": "ad5516f9a6b1",
+     "title": "ARCH-001: add P0 authority identity memory contract candidates",
+     "updated": "2026-09-29T07:46:17Z"
+    },
+    {
+     "number": 54,
+     "draft": false,
+     "head": "4244d7d29f21",
+     "title": "[AI] ATC-TASK-0129 Canonical AI Development Lifecycle",
+     "updated": "2026-09-29T11:13:22Z"
+    },
+    {
+     "number": 56,
+     "draft": true,
+     "head": "04bde9b7f1a8",
+     "title": "SCR-0129: Extend SCR with purpose, necessity, safety and completeness ",
+     "updated": "2026-09-30T09:29:42Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 1,
+   "release_latest": [
+    {
+     "tag": "v1.1.0",
+     "created": "2026-09-07"
+    }
+   ],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "ruff / Ruff",
+    "Ruff format baseline",
+    "quality",
+    "validate",
+    "analyze",
+    "registry-consistency",
+    "Cross-Registry-Konsistenztest (SCR-0091, R1-R10, Exit 1 bei Drift)",
+    "atc-repo-audit",
+    "tools-smoke",
+    "version-gate",
+    "allocation-gate",
+    "matrix",
+    "dependency-security",
+    "cargo"
+   ]
+  },
+  {
+   "name": "atc-storage",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-07T08:41:42Z",
+   "size_kb": 91,
+   "head_sha": "230746c1dc5e4c1355c2707368de50d6c1008660",
+   "head_date": "2026-10-07T08:30:00Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37629535876,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "230746c1dc5e",
+     "branch": "main"
+    },
+    {
+     "id": 37595483942,
+     "name": "Markdown Lint",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-10-07T08:41:47Z",
+     "head_sha": "e8b6a2034534",
+     "branch": "feat/org-markdownlint-20261003"
+    },
+    {
+     "id": 37595482994,
+     "name": "Dependency Review",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-10-07T08:41:47Z",
+     "head_sha": "e8b6a2034534",
+     "branch": "feat/org-markdownlint-20261003"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "skipped",
+     "success"
+    ],
+    "ids": [
+     112819881244,
+     112820555576
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-toolchain",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-17T08:54:55Z",
+   "size_kb": 87,
+   "head_sha": "e42aed3ece0e84c8ff59bc7000720ff3a7cf549a",
+   "head_date": "2026-11-17T08:54:54Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46375565297,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T07:40:40Z",
+     "head_sha": "e42aed3ece0e",
+     "branch": "main"
+    },
+    {
+     "id": 45132829478,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-23T07:40:33Z",
+     "head_sha": "e42aed3ece0e",
+     "branch": "main"
+    },
+    {
+     "id": 44050810639,
+     "name": "ATC Toolchain Validation",
+     "event": "push",
+     "conclusion": "success",
+     "created_at": "2026-11-17T08:54:58Z",
+     "head_sha": "e42aed3ece0e",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     141702153862
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-vm",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:47Z",
+   "size_kb": 190,
+   "head_sha": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+   "head_date": "2026-09-25T14:00:20Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46488535671,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:49:37Z",
+     "head_sha": "21132a49355e",
+     "branch": "main"
+    },
+    {
+     "id": 46464714562,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:41:05Z",
+     "head_sha": "21132a49355e",
+     "branch": "main"
+    },
+    {
+     "id": 45915315341,
+     "name": "cargo in /. - Update #1733630757",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-27T00:11:51Z",
+     "head_sha": "21132a49355e",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142094521618
+    ]
+   },
+   "open_prs": 5,
+   "open_pr_list": [
+    {
+     "number": 13,
+     "draft": false,
+     "head": "f7ff39363678",
+     "title": "ci: enforce exact-SHA evidence binding",
+     "updated": "2026-09-28T13:54:55Z"
+    },
+    {
+     "number": 14,
+     "draft": false,
+     "head": "a03dfe4bb345",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-11-02T05:04:03Z"
+    },
+    {
+     "number": 17,
+     "draft": false,
+     "head": "e4d97fa54b65",
+     "title": "chore(deps): bump actions/upload-artifact from 4 to 6",
+     "updated": "2026-11-16T18:48:52Z"
+    },
+    {
+     "number": 16,
+     "draft": false,
+     "head": "6693286f3ccd",
+     "title": "docs: clarify historical audit and canonical ATC-VM ownership",
+     "updated": "2026-11-16T18:49:42Z"
+    },
+    {
+     "number": 15,
+     "draft": false,
+     "head": "8ae644be7d56",
+     "title": "ci: add ATC VM quality gates",
+     "updated": "2026-11-16T18:49:52Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": [
+    "audit",
+    "cargo-tests",
+    "cargo-audit",
+    "codeql",
+    "exec-chain",
+    "dependency-review"
+   ]
+  },
+  {
+   "name": "atc-wallet",
+   "archived": true,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-10-03T00:12:55Z",
+   "size_kb": 234,
+   "head_sha": "812a31d292364304c72cae8be6f448c130d7428e",
+   "head_date": "2026-09-18T17:22:31Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 37639929719,
+     "name": "Configured Graph Update: pip in /modules/atc-wallet #1615446066",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T14:49:19Z",
+     "head_sha": "812a31d29236",
+     "branch": "main"
+    },
+    {
+     "id": 37639929434,
+     "name": "Configured Graph Update: pip in /. #1615446067",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T14:49:19Z",
+     "head_sha": "812a31d29236",
+     "branch": "main"
+    },
+    {
+     "id": 37629535158,
+     "name": "Code Quality: CodeQL Setup",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-10-07T13:34:12Z",
+     "head_sha": "812a31d29236",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     112855869061
+    ]
+   },
+   "open_prs": 0,
+   "open_pr_list": [],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atc-zkp",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:49Z",
+   "size_kb": 160,
+   "head_sha": "a284eeab3dfea29ad4fd56855541978e229e5dbc",
+   "head_date": "2026-10-23T15:41:24Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46500395399,
+     "name": "cargo in /. - Update #1741211178",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:54:51Z",
+     "head_sha": "a284eeab3dfe",
+     "branch": "main"
+    },
+    {
+     "id": 46500395347,
+     "name": "cargo in /crates/zkp-verifier - Update #1741211094",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:54:51Z",
+     "head_sha": "a284eeab3dfe",
+     "branch": "main"
+    },
+    {
+     "id": 46500395317,
+     "name": "cargo in /crates/zkp-circuits - Update #1741211083",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T19:54:51Z",
+     "head_sha": "a284eeab3dfe",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142136528802
+    ]
+   },
+   "open_prs": 3,
+   "open_pr_list": [
+    {
+     "number": 7,
+     "draft": false,
+     "head": "5807d4426f27",
+     "title": "docs: label ZKP audit metadata as historical",
+     "updated": "2026-10-08T23:19:37Z"
+    },
+    {
+     "number": 5,
+     "draft": false,
+     "head": "1d7286d81cbb",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-24T05:54:23Z"
+    },
+    {
+     "number": 10,
+     "draft": false,
+     "head": "d720536bbf95",
+     "title": "chore(deps): bump sha2 from 0.10.9 to 0.11.1",
+     "updated": "2026-11-02T10:29:06Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "atclang",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:04Z",
+   "size_kb": 16825,
+   "head_sha": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+   "head_date": "2026-11-13T08:59:20Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46528343765,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T22:33:55Z",
+     "head_sha": "516482abbfa9",
+     "branch": "main"
+    },
+    {
+     "id": 46504029639,
+     "name": "cargo in /crates/atc-core - Update #1741270848",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T20:14:54Z",
+     "head_sha": "516482abbfa9",
+     "branch": "main"
+    },
+    {
+     "id": 46485235835,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:31:29Z",
+     "head_sha": "516482abbfa9",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142235319970
+    ]
+   },
+   "open_prs": 8,
+   "open_pr_list": [
+    {
+     "number": 27,
+     "draft": true,
+     "head": "7e15ca0b5003",
+     "title": "docs: expand source-derived component and function catalog",
+     "updated": "2026-10-14T03:11:54Z"
+    },
+    {
+     "number": 30,
+     "draft": true,
+     "head": "d99a7fb44485",
+     "title": "docs(atclang): align execution draft with frozen ATCB v1",
+     "updated": "2026-10-15T15:05:07Z"
+    },
+    {
+     "number": 31,
+     "draft": true,
+     "head": "ac488bcdf2a1",
+     "title": "fix(lexer): reject overflowing decimal integer literals",
+     "updated": "2026-10-15T15:59:53Z"
+    },
+    {
+     "number": 32,
+     "draft": true,
+     "head": "16f8a7243497",
+     "title": "Fix native .atc conformance check path",
+     "updated": "2026-10-18T17:07:02Z"
+    },
+    {
+     "number": 29,
+     "draft": true,
+     "head": "b7401d8d871e",
+     "title": "[Draft] Add ATCB v1 decoder conformance tests",
+     "updated": "2026-10-27T07:39:15Z"
+    },
+    {
+     "number": 40,
+     "draft": true,
+     "head": "1e2ce775c9b6",
+     "title": "fix(evidence): prevent unsupported ATCLang PASS claims",
+     "updated": "2026-11-03T15:03:37Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "aurora-ai",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T20:45:39Z",
+   "size_kb": 2036,
+   "head_sha": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+   "head_date": "2026-11-23T07:11:31Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46596235205,
+     "name": "Code Quality: Scheduled",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-12-01T07:10:37Z",
+     "head_sha": "e05b172b9fe6",
+     "branch": "main"
+    },
+    {
+     "id": 46509564600,
+     "name": "Markdown Lint",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-11-30T20:45:49Z",
+     "head_sha": "a5b1e4d0e12b",
+     "branch": "dependabot/pip/modules/atc-aurora-ai/pyyaml-gte-6.0.4"
+    },
+    {
+     "id": 46509563816,
+     "name": "Aurora AI Code Quality",
+     "event": "pull_request",
+     "conclusion": "failure",
+     "created_at": "2026-11-30T20:45:49Z",
+     "head_sha": "a5b1e4d0e12b",
+     "branch": "dependabot/pip/modules/atc-aurora-ai/pyyaml-gte-6.0.4"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 2,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142465949332,
+     142465949602
+    ]
+   },
+   "open_prs": 15,
+   "open_pr_list": [
+    {
+     "number": 28,
+     "draft": false,
+     "head": "18c2f72c4a0a",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:27Z"
+    },
+    {
+     "number": 58,
+     "draft": true,
+     "head": "3b0f84e5017f",
+     "title": "style(memory): apply rustfmt formatting",
+     "updated": "2026-10-25T16:31:37Z"
+    },
+    {
+     "number": 57,
+     "draft": true,
+     "head": "d7919c089e55",
+     "title": "security(agents): gate AgentPool dispatch through Aurora authorization",
+     "updated": "2026-10-25T17:34:03Z"
+    },
+    {
+     "number": 24,
+     "draft": false,
+     "head": "c88dd8c6770f",
+     "title": "P0: Implement canonical Aurora AI architecture and authorization bound",
+     "updated": "2026-11-01T05:02:36Z"
+    },
+    {
+     "number": 61,
+     "draft": false,
+     "head": "2b7ce3da7172",
+     "title": "chore(deps-dev): bump jsdom from 30.1.2 to 30.1.3 in /modules/atc-aist",
+     "updated": "2026-11-03T12:29:14Z"
+    },
+    {
+     "number": 64,
+     "draft": true,
+     "head": "f77cccf9a7dd",
+     "title": "fix(ci): align Node runtime with Undici v8",
+     "updated": "2026-11-03T15:03:32Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "demo-repository",
+   "archived": false,
+   "disabled": false,
+   "visibility": "private",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:54Z",
+   "size_kb": 30,
+   "head_sha": "58c6bf577cee26163f44ccb417f5411cfd79e937",
+   "head_date": "2026-11-06T17:21:08Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 5,
+   "ci_startup_failure": 3,
+   "ci_success": 2,
+   "ci_failure": 3,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 42260844446,
+     "name": "",
+     "event": "push",
+     "conclusion": "startup_failure",
+     "created_at": "2026-11-06T17:21:10Z",
+     "head_sha": "58c6bf577cee",
+     "branch": "main"
+    },
+    {
+     "id": 42260458636,
+     "name": "Aurora Smoke",
+     "event": "workflow_dispatch",
+     "conclusion": "startup_failure",
+     "created_at": "2026-11-06T17:18:44Z",
+     "head_sha": "f88ebbecdb86",
+     "branch": "main"
+    },
+    {
+     "id": 42260451616,
+     "name": "",
+     "event": "push",
+     "conclusion": "startup_failure",
+     "created_at": "2026-11-06T17:18:41Z",
+     "head_sha": "f88ebbecdb86",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 0,
+    "conclusions": [],
+    "ids": []
+   },
+   "open_prs": 1,
+   "open_pr_list": [
+    {
+     "number": 3,
+     "draft": false,
+     "head": "c2e60eaa764d",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-03T00:00:02Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": false,
+   "bp_required_checks": null
+  },
+  {
+   "name": "genesis-chronicles",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-17T09:17:30Z",
+   "size_kb": 133,
+   "head_sha": "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9",
+   "head_date": "2026-11-17T09:17:30Z",
+   "head_author": "michael.worob@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46487708993,
+     "name": "cargo in /modules/atc-game - Update #1741032375",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:45:05Z",
+     "head_sha": "361dbc0a9e43",
+     "branch": "main"
+    },
+    {
+     "id": 46487708197,
+     "name": "pip in /modules/genesis-chronicles - Update #1741032395",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:45:05Z",
+     "head_sha": "361dbc0a9e43",
+     "branch": "main"
+    },
+    {
+     "id": 46487708182,
+     "name": "pip in /. - Update #1741032382",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:45:04Z",
+     "head_sha": "361dbc0a9e43",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142091644079
+    ]
+   },
+   "open_prs": 3,
+   "open_pr_list": [
+    {
+     "number": 11,
+     "draft": false,
+     "head": "ae1c4204e7f2",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-07T08:41:42Z"
+    },
+    {
+     "number": 16,
+     "draft": false,
+     "head": "6e35b3168770",
+     "title": "chore(deps): update pytest requirement from >=9.1.1 to >=9.2.0 in /mod",
+     "updated": "2026-11-02T18:46:33Z"
+    },
+    {
+     "number": 17,
+     "draft": false,
+     "head": "836f714e3a26",
+     "title": "chore(deps): update pytest requirement from >=9.1.1 to >=9.2.0",
+     "updated": "2026-11-02T18:46:40Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "genesis-engine",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:28Z",
+   "size_kb": 15645,
+   "head_sha": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+   "head_date": "2026-10-23T16:19:36Z",
+   "head_author": "aurora@base44.ai",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 8,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46460263475,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:17:57Z",
+     "head_sha": "3c2be8c11c00",
+     "branch": "main"
+    },
+    {
+     "id": 46459669568,
+     "name": "cargo in /. - Update #1740639310",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:15:00Z",
+     "head_sha": "3c2be8c11c00",
+     "branch": "main"
+    },
+    {
+     "id": 46459669562,
+     "name": "github_actions in /. - Update #1740639304",
+     "event": "dynamic",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:15:00Z",
+     "head_sha": "3c2be8c11c00",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     141994234090
+    ]
+   },
+   "open_prs": 16,
+   "open_pr_list": [
+    {
+     "number": 13,
+     "draft": false,
+     "head": "310bd52d7c66",
+     "title": "feat: Franchise Factory complete migration to components/gff (full his",
+     "updated": "2026-09-17T16:21:47Z"
+    },
+    {
+     "number": 17,
+     "draft": true,
+     "head": "b93591c7a5e0",
+     "title": "feat(identity): implement species and civilization domain",
+     "updated": "2026-09-28T15:46:08Z"
+    },
+    {
+     "number": 20,
+     "draft": true,
+     "head": "9a411d58b5f9",
+     "title": "feat: make Franchise Factory Rust-first",
+     "updated": "2026-10-01T17:39:34Z"
+    },
+    {
+     "number": 21,
+     "draft": true,
+     "head": "12bbafb9c026",
+     "title": "feat(factory): structured Rust .atc spec contract",
+     "updated": "2026-10-01T18:17:05Z"
+    },
+    {
+     "number": 22,
+     "draft": true,
+     "head": "f031efb95bcf",
+     "title": "feat(vehicle-ai): implement deterministic vehicle intelligence",
+     "updated": "2026-10-02T08:57:19Z"
+    },
+    {
+     "number": 18,
+     "draft": false,
+     "head": "503a5a920469",
+     "title": "fix(runtime): constrain GenesisRuntime replication transport",
+     "updated": "2026-10-07T08:39:31Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "genesis-franchise-factory",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-14T10:17:55Z",
+   "size_kb": 116,
+   "head_sha": "673fa560322b1449e8f23cc38bf839de1b246361",
+   "head_date": "2026-10-10T22:55:47Z",
+   "head_author": "alexander.gregwood@gmail.com",
+   "commits_this_week": 0,
+   "ci_total_recent": 8,
+   "ci_started": 6,
+   "ci_startup_failure": 2,
+   "ci_success": 6,
+   "ci_failure": 0,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46462368554,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-30T16:28:54Z",
+     "head_sha": "673fa560322b",
+     "branch": "main"
+    },
+    {
+     "id": 45207162298,
+     "name": "CodeQL",
+     "event": "schedule",
+     "conclusion": "success",
+     "created_at": "2026-11-23T15:36:41Z",
+     "head_sha": "673fa560322b",
+     "branch": "main"
+    },
+    {
+     "id": 43874406498,
+     "name": "",
+     "event": "schedule",
+     "conclusion": "startup_failure",
+     "created_at": "2026-11-16T13:17:47Z",
+     "head_sha": "673fa560322b",
+     "branch": "main"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "success"
+    ],
+    "ids": [
+     142001769141
+    ]
+   },
+   "open_prs": 1,
+   "open_pr_list": [
+    {
+     "number": 5,
+     "draft": false,
+     "head": "1d268c197311",
+     "title": "ci: enable organization Markdown linting",
+     "updated": "2026-10-03T00:00:08Z"
+    }
+   ],
+   "merged_this_week": 0,
+   "merged_recent": [],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  },
+  {
+   "name": "globus-os",
+   "archived": false,
+   "disabled": false,
+   "visibility": "public",
+   "default_branch": "main",
+   "pushed_at": "2026-11-30T18:36:26Z",
+   "size_kb": 4867,
+   "head_sha": "9ef59263216dc0fc54f0383fb6cc09b719e0e57c",
+   "head_date": "2026-11-26T18:42:31Z",
+   "head_author": "alexander.gregwood@gmail.com",
+   "commits_this_week": 4,
+   "ci_total_recent": 8,
+   "ci_started": 8,
+   "ci_startup_failure": 0,
+   "ci_success": 6,
+   "ci_failure": 2,
+   "ci_cancelled": 0,
+   "ci_last": [
+    {
+     "id": 46488429756,
+     "name": "Cargo Security Audit (RustSec)",
+     "event": "schedule",
+     "conclusion": "failure",
+     "created_at": "2026-11-30T18:49:01Z",
+     "head_sha": "9ef59263216d",
+     "branch": "main"
+    },
+    {
+     "id": 46486160099,
+     "name": "CodeQL",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:36:33Z",
+     "head_sha": "97b4d22d93de",
+     "branch": "dependabot/npm_and_yarn/modules/atc-globus-os/types/node-26.6.11"
+    },
+    {
+     "id": 46486159986,
+     "name": "GlobusOS System CI",
+     "event": "pull_request",
+     "conclusion": "success",
+     "created_at": "2026-11-30T18:36:33Z",
+     "head_sha": "97b4d22d93de",
+     "branch": "dependabot/npm_and_yarn/modules/atc-globus-os/types/node-26.6.11"
+    }
+   ],
+   "ci_last_jobs": {
+    "count": 1,
+    "conclusions": [
+     "failure"
+    ],
+    "ids": [
+     142094147891
+    ]
+   },
+   "open_prs": 30,
+   "open_pr_list": [
+    {
+     "number": 23,
+     "draft": true,
+     "head": "111b08d42b9f",
+     "title": "ci: verify SCHED-001 real QEMU round-trip",
+     "updated": "2026-09-20T16:14:49Z"
+    },
+    {
+     "number": 26,
+     "draft": true,
+     "head": "d96005489e8d",
+     "title": "Implement Reference Architecture v3 and formalize ShivaCore Syscall AB",
+     "updated": "2026-09-22T13:37:59Z"
+    },
+    {
+     "number": 42,
+     "draft": true,
+     "head": "4447a01af2d6",
+     "title": "feat(boot): define capability ABI ownership boundary",
+     "updated": "2026-10-05T21:27:11Z"
+    },
+    {
+     "number": 43,
+     "draft": true,
+     "head": "34ecd3610adc",
+     "title": "fix(boot): apply rustfmt to capability handoff",
+     "updated": "2026-10-06T07:41:39Z"
+    },
+    {
+     "number": 28,
+     "draft": false,
+     "head": "56e5371b8a98",
+     "title": "feat(memory): define decentralized memory node contract",
+     "updated": "2026-10-07T08:39:37Z"
+    },
+    {
+     "number": 30,
+     "draft": false,
+     "head": "7cb4434c34bd",
+     "title": "docs: implement ATC-SHIVACORE-KERNEL-MATRIX-001",
+     "updated": "2026-10-07T08:40:03Z"
+    }
+   ],
+   "merged_this_week": 4,
+   "merged_recent": [
+    {
+     "number": 138,
+     "merged_at": "2026-11-26T18:42:32Z",
+     "merge_sha": "9ef59263216d"
+    },
+    {
+     "number": 137,
+     "merged_at": "2026-11-26T18:42:04Z",
+     "merge_sha": "d0eabd99b8a0"
+    },
+    {
+     "number": 136,
+     "merged_at": "2026-11-26T18:41:30Z",
+     "merge_sha": "d5370e53b308"
+    },
+    {
+     "number": 131,
+     "merged_at": "2026-11-26T17:06:39Z",
+     "merge_sha": "6e975ed985ac"
+    }
+   ],
+   "releases": 0,
+   "release_latest": [],
+   "branch_protection": true,
+   "bp_required_checks": null
+  }
+ ]
+}
