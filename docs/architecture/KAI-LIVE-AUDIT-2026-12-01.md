@@ -32,6 +32,21 @@
 
 **Nicht entfernt.** Die 15 Lücken bleiben stehen. Sie sind nicht sinnlos, sondern unbelegt; sie zu löschen würde den Bestand schönen. Ebenso bleiben Funktionen, die nur teilweise oder gar nicht im Build sind (`KRN-07`, `OS-17`), mit ausdrücklichem Vermerk.
 
+
+### 0.1 Korrekturlauf – GlobusOS-HEAD, Layer und Status
+
+Die 53 GlobusOS-Datensätze wurden auf den aktuellen `main`-HEAD `b4d506cbff0c0d370fe0ef5507114b66159f175f` revalidiert. Für alle **51 Datensätze mit Quellpfad** stimmt der zuvor gebundene Blob-SHA weiterhin exakt überein. Zwei Datensätze (`KAI-FN-KRN-12`, `KAI-FN-HW-03`) besitzen weiterhin keinen Quellpfad und bleiben ohne Beleg. Die `head`-Felder der 53 GlobusOS-Datensätze sind auf den geprüften HEAD aktualisiert; Blob-SHAs wurden nicht verändert.
+
+**Layer-Korrektur:** `ARCHITECTURE.md` definiert L0–L7 als Verantwortungsdomänen, nicht als technische Laufzeitreihenfolge. L0 umfasst System/GlobusOS/Kernel/Netzwerk; L1 umfasst kanonische Persistenz und Storage; L7 umfasst Anwendungen und Benutzeroberflächen; X umfasst Identität, Capability, Autorisierung, Kryptografie, Audit und Observability. Daraus folgen die korrigierten Zuordnungen in den Datensätzen und Tabellen: Benutzer-/Login-/Rechteverwaltung und KAI Identity → X; Paketverwaltung/Update → L0; GUI/Shell/Desktop-Greeter → L7; Monitoring/Logging/Keystore → X; ATCFS/VFS-Journal und Identity-Transaktionsjournal → L1.
+
+**Statuskorrekturen:**
+- `KAI-FN-OS-17`: JSON-Status an den bereits im Bericht ausgewiesenen Befund angepasst: Legacy-Pfad `kernel-src-uncompiled`, daher nicht im aktiven Build.
+- `KAI-FN-OS-21`: von `IMPLEMENTED` auf `SPLIT/OFFEN/NICHT IM BUILD/STUB` korrigiert. Der ATCLang-Treiber enthält TODOs und Default-Rückgaben.
+- `KAI-FN-OS-23`: auf `ABSTRAKTION` herabgestuft. Codec/State-Machine/Backend-Trait existieren, aber kein produktiver dauerhafter Backend-Adapter und keine integrierte Replay-/Reconciliation-Freigabe.
+- `KAI-FN-OS-24`: auf `SPLIT/OFFEN/NICHT IM BUILD/STUB` herabgestuft. Das Journal ist eine In-Memory-Vec ohne persistenten BlockDevice-/Flush-Pfad; Crash-Recovery über Neustarts ist nicht nachgewiesen.
+
+Diese Korrekturen ändern nicht die Gesamtzahl 136/121/15. Sie ändern ausschließlich die Genauigkeit von HEAD-Bindung, Architekturdomäne und Implementierungsstatus. Der Quelltextbeleg bleibt von funktionaler Verifikation getrennt.
+
 ## 1. Befund
 
 Der Katalog ist strukturell reif und inhaltlich dünn: 104 Funktionsverträge für 31 Komponenten, **keiner funktional verifiziert**, alle `RESIDUAL` oder `BLOCKED`. Gleichzeitig ist die Software vollständiger als der Katalog: ShivaCore 3 Verträge gegen 13 belegte Funktionen, GlobusOS 3 gegen 24, A-TownChain 3 gegen 18, Genesis Engine 2 gegen 14. Eine **Hardware-Komponente fehlt vollständig**, obwohl 8 von 18 Hardwarefunktionen unbelegt sind und drei davon den ersten echten Login blockieren.
@@ -114,26 +129,26 @@ Stand nach dieser Fassung: **136 Funktionen**, davon **121 mit Quelltextbeleg** 
 | KAI-FN-OS-02 | **Treibermanagement** | Treiber registrieren, binden, Lebenszyklus verwalten | globus-os<br>`system/devices/src/driver_lifecycle.rs` | braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-OS-04, KAI-FN-OS-08 | L0 | Driver-Framework, Registry | ✅ IMPLEMENTED |
 | KAI-FN-OS-03 | **Prozessdienste** | Anwendungen über Systemdienste verwalten | globus-os<br>`system/process/src/scheduler.rs` | braucht: KAI-FN-KRN-06 | genutzt von: KAI-FN-AI-15 | L0 | Kernel-Scheduler-API | ✅ IMPLEMENTED |
 | KAI-FN-OS-04 | **Dateisystem (VFS)** | Daten persistent speichern, Pfade und Inodes | globus-os<br>`system/vfs/src/lib.rs` | braucht: KAI-FN-OS-02 | genutzt von: KAI-FN-OS-05, KAI-FN-OS-13, KAI-FN-OS-19, KAI-FN-CHN-13, KAI-FN-PLT-05, KAI-FN-OS-21, KAI-FN-OS-24 | L1 | VFS, Journal, GPT, Extents | ✅ IMPLEMENTED |
-| KAI-FN-OS-05 | **Benutzerverwaltung** | Benutzerkonten und Kontolebenszyklus | globus-os<br>`system/identity/src/account_registry.rs` | braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-06, KAI-FN-OS-23 | L0 | Account-Registry, Persistenz | ✅ IMPLEMENTED |
-| KAI-FN-OS-06 | **Anmeldung (Login)** | Sicherer Systemzugang mit Sperr- und Logout-Pfad | globus-os<br>`system/identity/src/service.rs` | braucht: KAI-FN-OS-05 | genutzt von: KAI-FN-OS-20 | L0 | Login-Service, Lockout, Session | ✅ IMPLEMENTED |
-| KAI-FN-OS-07 | **Rechteverwaltung** | Benutzer und Prozesse begrenzen | globus-os<br>`system/security/src/capability_registry.rs` | braucht: KAI-FN-KRN-10 | L0 | Capability-Registry, Policy | ✅ IMPLEMENTED |
+| KAI-FN-OS-05 | **Benutzerverwaltung** | Benutzerkonten und Kontolebenszyklus | globus-os<br>`system/identity/src/account_registry.rs` | braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-06, KAI-FN-OS-23 | X | Account-Registry, Persistenz | ✅ IMPLEMENTED |
+| KAI-FN-OS-06 | **Anmeldung (Login)** | Sicherer Systemzugang mit Sperr- und Logout-Pfad | globus-os<br>`system/identity/src/service.rs` | braucht: KAI-FN-OS-05 | genutzt von: KAI-FN-OS-20 | X | Login-Service, Lockout, Session | ✅ IMPLEMENTED |
+| KAI-FN-OS-07 | **Rechteverwaltung** | Benutzer und Prozesse begrenzen | globus-os<br>`system/security/src/capability_registry.rs` | braucht: KAI-FN-KRN-10 | X | Capability-Registry, Policy | ✅ IMPLEMENTED |
 | KAI-FN-OS-08 | **Netzwerkstack (Sockets)** | Kommunikation über Socket-API | globus-os<br>`system/net/src/socket.rs` | braucht: KAI-FN-OS-02 | genutzt von: KAI-FN-OS-09 | L0 | Socket-API, Adressen | ✅ IMPLEMENTED |
 | KAI-FN-OS-09 | **TCP/IP-Stack** | Transport und Vermittlung für Blockchain und Dienste | globus-os<br>`modules/atc-shivacore/service_space/src/tcpip.rs` | braucht: KAI-FN-OS-08 | genutzt von: KAI-FN-OS-10, KAI-FN-CHN-02, KAI-FN-GEN-12 | L0 | IPv4/IPv6, TCP, UDP | ✅ IMPLEMENTED |
 | KAI-FN-OS-10 | **DNS-Auflösung** | Namensauflösung für Dienste und Peers | globus-os<br>`system/net/src/address.rs` | braucht: KAI-FN-OS-09 | L0 | Resolver | ✅ IMPLEMENTED |
 | KAI-FN-OS-11 | **IPC-Dienste** | Systemdienste verbinden | globus-os<br>`system/ipc/src/channel.rs` | braucht: KAI-FN-KRN-09 | genutzt von: KAI-FN-OS-12 | L0 | Channel, Identity-Login-Nachricht | ✅ IMPLEMENTED |
 | KAI-FN-OS-12 | **Service Manager / Init** | Systemdienste in definierter Reihenfolge starten | globus-os<br>`system/services/src/lib.rs` | braucht: KAI-FN-OS-11 | genutzt von: KAI-FN-OS-16, KAI-FN-OS-18, KAI-FN-CHN-01 | L0 | ServiceSpec, Boot-Order | ✅ IMPLEMENTED |
-| KAI-FN-OS-13 | **Paketverwaltung** | Software und Abhängigkeiten installieren | globus-os<br>`system/package/src/dependency.rs` | braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-14, KAI-FN-LANG-10 | L1 | Manifest, Abhängigkeitsauflösung | ✅ IMPLEMENTED |
-| KAI-FN-OS-14 | **Update-System** | Signierte Updates mit Rollback | globus-os<br>`system/update/src/boot_state.rs` | braucht: KAI-FN-OS-13 | L1 | A/B-Boot-State, Health-Check, Transition | ✅ IMPLEMENTED |
-| KAI-FN-OS-15 | **GUI / Display** | Grafische Bedienung, Fenster, Compositing | globus-os<br>`system/graphics/src/compositor.rs` | braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-GEN-06, KAI-FN-GEN-13 | L0 | Framebuffer, Compositor, Window-Manager | ✅ IMPLEMENTED |
-| KAI-FN-OS-16 | **Shell** | Systemsteuerung über Kommandozeile | globus-os<br>`modules/atc-globus-shell/src/shell.rs` | braucht: KAI-FN-OS-12 | L0 | Shell-Runtime, Pipes, History | ✅ IMPLEMENTED |
+| KAI-FN-OS-13 | **Paketverwaltung** | Software und Abhängigkeiten installieren | globus-os<br>`system/package/src/dependency.rs` | braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-OS-14, KAI-FN-LANG-10 | L0 | Manifest, Abhängigkeitsauflösung | ✅ IMPLEMENTED |
+| KAI-FN-OS-14 | **Update-System** | Signierte Updates mit Rollback | globus-os<br>`system/update/src/boot_state.rs` | braucht: KAI-FN-OS-13 | L0 | A/B-Boot-State, Health-Check, Transition | ✅ IMPLEMENTED |
+| KAI-FN-OS-15 | **GUI / Display** | Grafische Bedienung, Fenster, Compositing | globus-os<br>`system/graphics/src/compositor.rs` | braucht: KAI-FN-OS-01 | genutzt von: KAI-FN-GEN-06, KAI-FN-GEN-13 | L7 | Framebuffer, Compositor, Window-Manager | ✅ IMPLEMENTED |
+| KAI-FN-OS-16 | **Shell** | Systemsteuerung über Kommandozeile | globus-os<br>`modules/atc-globus-shell/src/shell.rs` | braucht: KAI-FN-OS-12 | L7 | Shell-Runtime, Pipes, History | ✅ IMPLEMENTED |
 | KAI-FN-OS-17 | **Energieverwaltung** | Stromverbrauch und Schlafzustände steuern | globus-os<br>`modules/atc-shivacore/legacy/kernel-src-uncompiled/power.rs` | braucht: KAI-FN-OS-01 | L0 | ACPI | ⚠️ NICHT IM BUILD |
-| KAI-FN-OS-18 | **Systemmonitoring** | Ressourcen und Fehler überwachen | globus-os<br>`system/diagnostics/src/lib.rs` | braucht: KAI-FN-OS-12 | genutzt von: KAI-FN-HW-13 | L0 | Diagnostics, Error-Reporting | ✅ IMPLEMENTED |
+| KAI-FN-OS-18 | **Systemmonitoring** | Ressourcen und Fehler überwachen | globus-os<br>`system/diagnostics/src/lib.rs` | braucht: KAI-FN-OS-12 | genutzt von: KAI-FN-HW-13 | X | Diagnostics, Error-Reporting | ✅ IMPLEMENTED |
 | KAI-FN-OS-19 | **Wiederherstellung (Recovery)** | Fehlerhafte Starts reparieren | globus-os<br>`system/vfs/src/recovery.rs` | braucht: KAI-FN-OS-04 | L1 | Journal-Replay, Recovery-Pfad | ✅ IMPLEMENTED |
-| KAI-FN-OS-20 | **Desktop / Login-Greeter (Ring 3)** | Anmeldung und Desktop als Userspace-Programm | globus-os<br>`modules/atc-shivacore/greeter/src/main.rs` | braucht: KAI-FN-OS-06 | L0 | Ring-3-Binary, Console, Login-Service | ✅ IMPLEMENTED |
-| KAI-FN-OS-21 | **ATCFS-Treiber (Userspace)** | Das proprietäre Dateisystem ATCFS aus dem Userspace bedienen | globus-os<br>`modules/atc-globus-fs/src/atcfs_driver.atc` | braucht: KAI-FN-OS-04 | L0 | ATCLang, ATCFS-Format | ⚠️ STUB |
-| KAI-FN-OS-22 | **Keystore / Schlüsselverwaltung** | Schlüssel erzeugen, schützen und zum Signieren bereitstellen, ohne sie herauszugeben | globus-os<br>`system/identity/src/keystore.rs` | braucht: KAI-FN-PLT-02 | L0 | KeyId, ProtectedKey, SignRequest | ✅ IMPLEMENTED |
-| KAI-FN-OS-23 | **Identity-Transaktionsjournal** | Identitätsänderungen crash-sicher und nachvollziehbar machen | globus-os<br>`system/identity/src/transaction_journal.rs` | braucht: KAI-FN-OS-05 | L0 | TransactionState, JournalRecord, JournalBackend | ✅ IMPLEMENTED |
-| KAI-FN-OS-24 | **VFS-Journal (Crash-Konsistenz)** | Dateisystemoperationen nach Absturz konsistent wiederherstellen | globus-os<br>`system/vfs/src/journal.rs` | braucht: KAI-FN-OS-04 | L0 | JournalOp, JournalRecord, Checksumme | ✅ IMPLEMENTED |
+| KAI-FN-OS-20 | **Desktop / Login-Greeter (Ring 3)** | Anmeldung und Desktop als Userspace-Programm | globus-os<br>`modules/atc-shivacore/greeter/src/main.rs` | braucht: KAI-FN-OS-06 | L7 | Ring-3-Binary, Console, Login-Service | ✅ IMPLEMENTED |
+| KAI-FN-OS-21 | **ATCFS-Treiber (Userspace)** | Das proprietäre Dateisystem ATCFS aus dem Userspace bedienen | globus-os<br>`modules/atc-globus-fs/src/atcfs_driver.atc` | braucht: KAI-FN-OS-04 | L1 | ATCLang, ATCFS-Format | ⚠️ STUB |
+| KAI-FN-OS-22 | **Keystore / Schlüsselverwaltung** | Schlüssel erzeugen, schützen und zum Signieren bereitstellen, ohne sie herauszugeben | globus-os<br>`system/identity/src/keystore.rs` | braucht: KAI-FN-PLT-02 | X | KeyId, ProtectedKey, SignRequest | ✅ IMPLEMENTED |
+| KAI-FN-OS-23 | **Identity-Transaktionsjournal** | Identitätsänderungen crash-sicher und nachvollziehbar machen | globus-os<br>`system/identity/src/transaction_journal.rs` | braucht: KAI-FN-OS-05 | L1 | TransactionState, JournalRecord, JournalBackend | 🔲 ABSTRAKTION |
+| KAI-FN-OS-24 | **VFS-Journal (Crash-Konsistenz)** | Dateisystemoperationen nach Absturz konsistent wiederherstellen | globus-os<br>`system/vfs/src/journal.rs` | braucht: KAI-FN-OS-04 | L1 | JournalOp, JournalRecord, Checksumme | ⚠️ SPLIT / OFFEN |
 
 - **KAI-FN-OS-17** (`): p
 - **KAI-FN-OS-21** (4): 9
@@ -248,11 +263,11 @@ Stand nach dieser Fassung: **136 Funktionen**, davon **121 mit Quelltextbeleg** 
 
 | ID | Funktion | Warum | Komponente | Verbindungen | Position | Technologien / Schnittstellen | Status |
 |---|---|---|---|---|---|---|---|
-| KAI-FN-PLT-01 | **KAI Identity** | Identitäten und Schlüsselzuordnungen | globus-os<br>`system/identity-core/src/lib.rs` | braucht: KAI-FN-PLT-02 | L0 | Identity-Core, Issuance | ✅ IMPLEMENTED |
+| KAI-FN-PLT-01 | **KAI Identity** | Identitäten und Schlüsselzuordnungen | globus-os<br>`system/identity-core/src/lib.rs` | braucht: KAI-FN-PLT-02 | X | Identity-Core, Issuance | ✅ IMPLEMENTED |
 | KAI-FN-PLT-02 | **KAI Cryptography** | Hashing, Signaturen, Schlüssel | a-townchain<br>`components/algorithm/src/hash.rs` | braucht: nichts | genutzt von: KAI-FN-CHN-06, KAI-FN-PLT-01, KAI-FN-OS-22 | L2 | SHA-256, Keccak, Ed25519/Secp256k1 | ⚠️ SPLIT |
 | KAI-FN-PLT-05 | **KAI Storage** | Einheitliche Speicherzugriffe | a-townchain<br>`components/storage/src/lib.rs` | braucht: KAI-FN-OS-04 | genutzt von: KAI-FN-AI-01, KAI-FN-AI-10, KAI-FN-GEN-09, KAI-FN-PLT-07 | L1 | Store, CAS, Chunking | ✅ IMPLEMENTED |
 | KAI-FN-PLT-07 | **KAI Configuration** | Zentrale Systemkonfiguration | globus-os<br>`system/settings/src/lib.rs` | braucht: KAI-FN-PLT-05 | L0 | Settings-Store | ✅ IMPLEMENTED |
-| KAI-FN-PLT-08 | **KAI Logging** | Einheitliche Protokollierung | globus-os<br>`system/runtime/src/error_reporting.rs` | braucht: KAI-FN-KRN-14 | L0 | Error-Reporting, Runtime-API | ⚠️ KEIN DIENST |
+| KAI-FN-PLT-08 | **KAI Logging** | Einheitliche Protokollierung | globus-os<br>`system/runtime/src/error_reporting.rs` | braucht: KAI-FN-KRN-14 | X | Error-Reporting, Runtime-API | ⚠️ KEIN DIENST |
 | KAI-FN-PLT-09 | **KAI Audit** | Nachvollziehbare Sicherheitsereignisse | aurora-ai<br>`modules/atc-aurora-core/src/audit.rs` | braucht: KAI-FN-PLT-03 | X | Audit-Records | ✅ IMPLEMENTED |
 | KAI-FN-PLT-10 | **KAI Update** | Signierte System- und Softwareupdates | globus-os<br>`system/update/src/lib.rs` | braucht: KAI-FN-PLT-11 | L0 | A/B-Boot-State, Health, Transition | ✅ IMPLEMENTED |
 | KAI-FN-PLT-13 | **KAI Developer SDK** | Einheitliche Entwickler-APIs | atc-sdk<br>`modules/atc-sdk/rust/src/lib.rs` | braucht: KAI-FN-CHN-15 | L7 | SDK-Crates, RPC-Client | ✅ IMPLEMENTED |
@@ -289,7 +304,7 @@ Stand nach dieser Fassung: **136 Funktionen**, davon **121 mit Quelltextbeleg** 
 
 | Repository | HEAD | Suiten | Tests | rot | Aufruf |
 |---|---|---|---|---|---|
-| globus-os | `200ac3186fd76a17631f6e939f0ec1633b85c48f` | 34 | 1892 | 0 | `cargo test --workspace --all-targets`, rustc 1.100.0 |
+| globus-os | `b4d506cbff0c0d370fe0ef5507114b66159f175f` | 34 | 1892 | 0 | `cargo test --workspace --all-targets`, rustc 1.100.0 |
 | atc-vm | `21132a4` | 3 | 52 | 0 | `cargo test --workspace` |
 | atclang | `516482a` | 5 | 34 | 0 | `cargo test` in `crates/atc-core` |
 | a-townchain (`atc-node`) | `bd79758a6` | 5 | 31 | 0 | `cargo test -p atc-node` |
