@@ -840,13 +840,13 @@
       "head": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
       "blob": "717daef9bf8ad527902c7603f19eb084fbd16224",
       "symbol": "pub fn new(signature: [u8; 4], length: u32, revision: u8) -> Self {",
-      "status": "IMPLEMENTED",
+      "status": "SPLIT/OFFEN/NICHT IM BUILD/STUB",
       "layer": "L0",
       "verbindungen": "braucht: KAI-FN-OS-01",
       "technik": "ACPI",
       "dep": "KAI-FN-OS-01",
       "spez": null,
-      "note": ""
+      "note": "Beleg liegt unter legacy/kernel-src-uncompiled/power.rs und ist nicht Teil des aktiven Kernel-Builds. Der Symbolfund belegt keine implementierte Energieverwaltung."
     },
     {
       "id": "KAI-FN-OS-18",
