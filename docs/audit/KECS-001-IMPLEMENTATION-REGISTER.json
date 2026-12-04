@@ -327,6 +327,11 @@
       "id": "KECS-R-006",
       "status": "OPEN",
       "description": "Repository names/lifecycle archive flags reconcile 33/33 against registry/repositories.yaml, but stale/conflicting count and tier summaries remain in AGENT_MANIFEST.md, ORG_ACTIVE_STATE_2026-09-15.md, ATC-ORG-BASELINE-001 and ATC-STD-REPO-AUDIT-001; tracked by atc-standards#141."
+    },
+    {
+      "id": "KECS-R-007",
+      "status": "OPEN",
+      "description": "All 26 non-archived repositories have a docs/ directory, but content-level documentation compliance and accuracy have not been audited."
     }
   ],
   "completion_claims": {
@@ -592,6 +597,15 @@
         "mismatches": 0
       },
       "note": "The live GitHub repository names and archive flags match the registry. Summary documents remain inconsistent/stale and are tracked in atc-standards#141."
+    },
+    "docs_directory_presence": {
+      "scope": "GitHub repositories with archived=false at snapshot",
+      "repositories_checked": 26,
+      "docs_directory_present": 26,
+      "docs_directory_missing": 0,
+      "method": "GET /repos/{owner}/{repo}/contents/docs?ref=main",
+      "result": "PRESENCE_ONLY",
+      "limitation": "This proves only that a docs/ directory exists. It does not assess required document coverage, correctness, freshness, architecture-to-code alignment, normative traceability or documentation quality."
     }
   }
 }
