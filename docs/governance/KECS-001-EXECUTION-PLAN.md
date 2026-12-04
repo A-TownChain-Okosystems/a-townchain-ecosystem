@@ -26,7 +26,7 @@ The GitHub organization query returned 33 repositories. The default-branch refs 
 - Module/source inventories completed by this census: **0/33**
 - Functional completion status inferred from this census: **NONE**
 
-This is a point-in-time GitHub inventory snapshot, not yet a certified normative denominator. It does not assess branch protection, code ownership, module inventory, CI, tests, vulnerabilities, documentation completeness or whether an archived repository should remain archived.
+This is a point-in-time GitHub inventory snapshot. The 33 repository names and all 7 GitHub archive flags match `atc-standards/registry/repositories.yaml` (33 entries; lifecycle split: 20 ACTIVE, 6 FROZEN, 7 ARCHIVED). It is not yet a complete repository audit and does not assess branch protection, code ownership, module inventory, CI, tests, vulnerabilities or documentation completeness. Summary-level inventory/tier statements in several governance documents remain inconsistent and are tracked in [atc-standards#141](https://github.com/A-TownChain-Okosystems/atc-standards/issues/141).
 
 | Repository | Lifecycle | main HEAD |
 |---|---|---|
@@ -69,7 +69,7 @@ This is a point-in-time GitHub inventory snapshot, not yet a certified normative
 | WP | Priority | Scope | Exit criteria | Initial status |
 |---|---|---|---|---|
 | WP-00 | P0 | Organization census | 33/33 default-branch refs captured; lifecycle counts recorded; source and limitations documented | COMPLETE — inventory only |
-| WP-01 | P0 | Normative inventory reconciliation | Compare census with standards registry, repository audit and organization baseline; resolve missing/extra/archived lifecycle discrepancies | BLOCKED / NOT STARTED |
+| WP-01 | P0 | Normative inventory reconciliation | Compare census with standards registry, repository audit and organization baseline; resolve missing/extra/archived lifecycle discrepancies | PARTIAL — names/lifecycle reconcile; summary/tier drift open (#141) |
 | WP-02 | P0 | Architecture, ownership and SSOT | Every active capability mapped to exactly one implementation owner; duplicate and ambiguous owners dispositioned by approved ADR/SCR | NOT ASSESSED |
 | WP-03 | P0 | Contract closure | Critical API/ABI/wire/data/crypto contracts have approved normative source, version policy and shared vectors | BLOCKED pending WP-01/02 |
 | WP-04 | P1 | Functional test binding | Every applicable mandatory requirement maps to real executable test target and negative test | NOT ASSESSED |
@@ -77,10 +77,16 @@ This is a point-in-time GitHub inventory snapshot, not yet a certified normative
 | WP-06 | P1 | Security and operations | Threat model, SBOM/provenance, vulnerability disposition, soak, backup/restore and fault-injection evidence accepted | NOT ASSESSED |
 | WP-07 | P1 | Release readiness | Reproducible build, signed artifacts, installation/update/rollback and independent release approval | BLOCKED until prior gates |
 
-### WP-01 — immediate actions
+### WP-01 — immediate actions and observed result
 
-1. Read the current repository inventory and lifecycle requirements from `atc-standards`; do not assume the observed census is authoritative.
-2. Compare all 33 repository names and lifecycle flags against the normative registry and audit artifacts.
+**Completed on 2026-12-04:** the live GitHub repository name set matches `registry/repositories.yaml` 33/33; all 7 archived flags match. Registry lifecycle split is 20 ACTIVE, 6 FROZEN and 7 ARCHIVED. No repository lifecycle mutation is needed from this comparison.
+
+**Open governance discrepancy — tracked by [atc-standards#141](https://github.com/A-TownChain-Okosystems/atc-standards/issues/141):** `registry/repositories.yaml` machine count is 33 but its header comment says 31; `AGENT_MANIFEST.md` §5 says 31; `ORG_ACTIVE_STATE_2026-09-15.md` says 31; `ATC-ORG-BASELINE-001` describes 27 governed repositories and omits six registry entries in its tier summary. The distinction between non-archived (26), lifecycle ACTIVE (20), FROZEN (6) and ARCHIVED (7) must be made explicit. `ATC-STD-REPO-AUDIT-001`'s 26-repository scope needs confirmation against that definition.
+
+
+
+1. Read the current repository inventory and lifecycle requirements from `atc-standards`; this comparison is now performed against `registry/repositories.yaml` at blob `81cb6898001804d9a1c774e302cf39248d7860fc`.
+2. Names and GitHub archive flags already match 33/33. Reconcile stale count/tier summaries and confirm the semantics of governed vs non-archived vs ACTIVE/FROZEN/ARCHIVED.
 3. Identify the 26 active repositories' default branch, protection status, CODEOWNERS/ownership metadata, required workflows and documentation structure.
 4. Reconcile all seven archived repositories and verify whether any active capability still depends on archived code.
 5. Publish a discrepancy table with evidence and owners; do not archive, unarchive, rename or delete repositories as part of the audit.
@@ -131,7 +137,8 @@ Permitted test results: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `NOT_ASSESSED`, `E
 ## 6. Current overall decision
 
 **KECS framework:** PROPOSAL / NON-NORMATIVE.  
-**Repository ref census:** COMPLETE for 33 visible organization repositories at the recorded snapshot.  
+**Repository ref census:** COMPLETE for 33 visible organization repositories at the recorded snapshot; registry names/archive flags match 33/33.  
+**Repository inventory summary consistency:** RESIDUAL — atc-standards#141.  
 **Repository/module audit:** NOT ASSESSED.  
 **Architecture and contract closure:** RESIDUAL / BLOCKED.  
 **Functional integration:** NOT ASSESSED.  
