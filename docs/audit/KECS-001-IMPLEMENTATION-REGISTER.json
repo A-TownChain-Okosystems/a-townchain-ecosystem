@@ -301,7 +301,7 @@
     {
       "id": "KECS-R-001",
       "status": "OPEN",
-      "description": "No fresh organization-wide exact-HEAD inventory has been executed by this proposal."
+      "description": "A fresh 2026-12-04 GitHub organization census and exact main HEAD snapshot now exist for 33/33 repositories. Per-repository module/source inventories, ownership evidence, branch protection, workflow/test evidence and full 16-area repository audits remain outstanding."
     },
     {
       "id": "KECS-R-002",
@@ -321,7 +321,7 @@
     {
       "id": "KECS-R-005",
       "status": "OPEN",
-      "description": "The live organization census records 33 visible repositories (26 active, 7 archived) and exact main HEADs, but repository/module inventory, governance registry reconciliation, branch protection, and CI evidence have not yet been assessed."
+      "description": "The live organization census records 33 visible repositories (26 non-archived, 7 archived) and exact main HEADs. Repository/module inventories, branch protection, CI evidence and functional audit status have not yet been assessed."
     },
     {
       "id": "KECS-R-006",
