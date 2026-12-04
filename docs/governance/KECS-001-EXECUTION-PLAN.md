@@ -79,6 +79,8 @@ This is a point-in-time GitHub inventory snapshot. The 33 repository names and a
 
 ### WP-01 — immediate actions and observed result
 
+**Documentation directory presence scan — completed 2026-12-04:** all 26 GitHub non-archived repositories returned a `docs/` directory from the GitHub Contents API (26/26 present, 0 missing). This is a presence-only check. It does not establish that the required documents exist, are current, accurate, traceable to standards, or match implementation. Repository-specific documentation coverage remains an open audit item.
+
 **Completed on 2026-12-04:** the live GitHub repository name set matches `registry/repositories.yaml` 33/33; all 7 archived flags match. Registry lifecycle split is 20 ACTIVE, 6 FROZEN and 7 ARCHIVED. No repository lifecycle mutation is needed from this comparison.
 
 **Open governance discrepancy — tracked by [atc-standards#141](https://github.com/A-TownChain-Okosystems/atc-standards/issues/141):** `registry/repositories.yaml` machine count is 33 but its header comment says 31; `AGENT_MANIFEST.md` §5 says 31; `ORG_ACTIVE_STATE_2026-09-15.md` says 31; `ATC-ORG-BASELINE-001` describes 27 governed repositories and omits six registry entries in its tier summary. The distinction between non-archived (26), lifecycle ACTIVE (20), FROZEN (6) and ARCHIVED (7) must be made explicit. `ATC-STD-REPO-AUDIT-001`'s 26-repository scope needs confirmation against that definition.
@@ -139,6 +141,7 @@ Permitted test results: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `NOT_ASSESSED`, `E
 **KECS framework:** PROPOSAL / NON-NORMATIVE.  
 **Repository ref census:** COMPLETE for 33 visible organization repositories at the recorded snapshot; registry names/archive flags match 33/33.  
 **Repository inventory summary consistency:** RESIDUAL — atc-standards#141.  
+**Documentation directory presence:** 26/26 non-archived repositories have `docs/`; content-level compliance NOT ASSESSED.  
 **Repository/module audit:** NOT ASSESSED.  
 **Architecture and contract closure:** RESIDUAL / BLOCKED.  
 **Functional integration:** NOT ASSESSED.  
