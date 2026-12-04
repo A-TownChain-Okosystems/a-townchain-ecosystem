@@ -1,0 +1,327 @@
+{
+  "schema_id": "KECS-001-IMPLEMENTATION-REGISTER",
+  "schema_version": "0.1.0",
+  "document_status": "PROPOSAL_NON_NORMATIVE",
+  "snapshot_date": "2026-12-04",
+  "purpose": "Aggregation view for KECS-001 assessment. This register is not the authoritative repository inventory, standards registry, requirements registry, findings registry, or component implementation catalog.",
+  "authority": {
+    "normative_ssot": "A-TownChain-Okosystems/atc-standards",
+    "ecosystem_control_plane": "A-TownChain-Okosystems/a-townchain-ecosystem",
+    "implementation_ssot": "Each canonical component repository"
+  },
+  "baseline": {
+    "ecosystem_main_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+    "standards_main_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+    "ecosystem_pr_264": "OPEN_DRAFT_SEPARATE_CHANGE",
+    "existing_architecture_review": "docs/architecture/ATC-7-SYSTEM-ARCHITECTURE-REVIEW-001.md",
+    "existing_repository_audit_standard": "ATC-STD-REPO-AUDIT-001",
+    "existing_org_engineering_baseline": "ATC-ORG-BASELINE-001"
+  },
+  "status_semantics": {
+    "allowed": [
+      "SPEC_ONLY",
+      "DEFINED",
+      "IMPLEMENTED",
+      "TESTED",
+      "CI_VERIFIED",
+      "E2E_VERIFIED",
+      "VERIFIED",
+      "RESIDUAL",
+      "BLOCKED",
+      "EXCLUDED",
+      "NOT_ASSESSED"
+    ],
+    "rule": "No status is promoted from repository/file presence or historical evidence. VERIFIED requires exact-SHA evidence and applicable owner/reviewer acceptance."
+  },
+  "required_evidence_fields": [
+    "requirement_id",
+    "test_id",
+    "repository",
+    "default_branch",
+    "commit_sha",
+    "path",
+    "symbol_or_test_target",
+    "blob_sha",
+    "workflow_run_id",
+    "job",
+    "step",
+    "exit_code",
+    "log_url",
+    "artifact_url",
+    "artifact_sha256",
+    "environment",
+    "reviewer",
+    "verified_at",
+    "residual_ids",
+    "applicability",
+    "approval_reference"
+  ],
+  "domains": [
+    {
+      "domain": "ShivaCore",
+      "capability": "Microkernel implementation",
+      "canonical_repository": "A-TownChain-Okosystems/globus-os",
+      "canonical_path": "modules/atc-shivacore/kernel/",
+      "authority_note": "Kernel SSOT is inside globus-os; atc-shivacore is specification/governance/support, not a second kernel.",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "SHIVA-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "SHIVA-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "GlobusOS",
+      "capability": "Operating system and userspace",
+      "canonical_repository": "A-TownChain-Okosystems/globus-os",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "GOS-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "GOS-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "A-TownChain L1",
+      "capability": "Blockchain protocol, node, consensus and canonical state",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "ATC-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "ATC-T-*"
+      ],
+      "open_residuals": [
+        "Revalidate transaction encoding/crypto contract",
+        "Prove canonical VM is on active L1 execution path",
+        "Prove committed State Root and durable finality evidence",
+        "Prove RPC transaction roundtrip"
+      ]
+    },
+    {
+      "domain": "ATC-VM",
+      "capability": "Canonical deterministic VM runtime",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "components/vm/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "VM-*",
+        "INT-003"
+      ],
+      "test_refs": [
+        "VM-T-*"
+      ],
+      "open_residuals": [
+        "Revalidate canonical ownership against current approved ADR/standards and exact source HEAD"
+      ]
+    },
+    {
+      "domain": "ATCLang",
+      "capability": "Language and compiler",
+      "canonical_repository": "A-TownChain-Okosystems/atclang",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "LANG-*",
+        "INT-004"
+      ],
+      "test_refs": [
+        "LANG-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Aurora-AI",
+      "capability": "AI model, runtime, memory and tool authorization",
+      "canonical_repository": "A-TownChain-Okosystems/aurora-ai",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "AUR-*"
+      ],
+      "test_refs": [
+        "AUR-T-*"
+      ],
+      "open_residuals": [
+        "Memory ownership/provenance/retention/deletion",
+        "Side-effect authorization",
+        "Runtime/tool-execution SSOT",
+        "ModelHub adapter boundaries"
+      ]
+    },
+    {
+      "domain": "Genesis Engine",
+      "capability": "Game/software engine and runtime",
+      "canonical_repository": "A-TownChain-Okosystems/genesis-engine",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "GEN-*"
+      ],
+      "test_refs": [
+        "GEN-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Wallet",
+      "capability": "Canonical wallet implementation and UX",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "components/wallet/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": [
+        "Reconcile wallet signing contract with approved transaction standard; verify against current vectors"
+      ]
+    },
+    {
+      "domain": "Smart Contracts",
+      "capability": "Contract authoring/deployment/execution",
+      "canonical_repository": "A-TownChain-Okosystems/atc-contracts",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "NFTs",
+      "capability": "NFT protocol/data model and ownership lifecycle",
+      "canonical_repository": null,
+      "canonical_path": null,
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": [
+        "Canonical repository and normative standard mapping require explicit confirmation"
+      ]
+    },
+    {
+      "domain": "SDK/API",
+      "capability": "Developer SDK and API compatibility",
+      "canonical_repository": "A-TownChain-Okosystems/atc-sdk",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "KAI-008",
+        "KAI-010"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Standards/Governance",
+      "capability": "Normative registry and change control",
+      "canonical_repository": "A-TownChain-Okosystems/atc-standards",
+      "canonical_path": "registry/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+      "owner": "Standards Governance",
+      "requirement_refs": [
+        "GOV-*",
+        "KAI-006"
+      ],
+      "test_refs": [
+        "KAI-T-004",
+        "KAI-T-006",
+        "KAI-T-011"
+      ],
+      "open_residuals": [
+        "KECS adoption route and any normative ID require SCR/registry approval"
+      ]
+    },
+    {
+      "domain": "Ecosystem Control Plane",
+      "capability": "Architecture, integration and evidence aggregation",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
+      "canonical_path": "docs/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+      "owner": "Ecosystem Governance",
+      "requirement_refs": [
+        "KAI-*",
+        "INT-*"
+      ],
+      "test_refs": [
+        "KAI-T-*"
+      ],
+      "open_residuals": [
+        "Fresh 26-active/7-archived census required; historical manifest is not a current audit result"
+      ]
+    }
+  ],
+  "global_residuals": [
+    {
+      "id": "KECS-R-001",
+      "status": "OPEN",
+      "description": "No fresh organization-wide exact-HEAD inventory has been executed by this proposal."
+    },
+    {
+      "id": "KECS-R-002",
+      "status": "OPEN",
+      "description": "Domain-specific measurable performance SLOs must be approved; no universal numeric targets are asserted."
+    },
+    {
+      "id": "KECS-R-003",
+      "status": "OPEN",
+      "description": "Supporting domains (storage, network, identity, crypto, oracle, interop, compute/mining, ZKP, marketplace, launchpad, explorer/indexer) need explicit owner/profile mapping."
+    },
+    {
+      "id": "KECS-R-004",
+      "status": "OPEN",
+      "description": "KECS normative adoption route must be decided through Standards Governance and SCR."
+    }
+  ],
+  "completion_claims": {
+    "current_completion_percentage": null,
+    "status": "NOT_ASSESSED",
+    "rule": "Do not calculate a completion percentage until applicability, denominator, source HEADs and evidence freshness have been validated."
+  }
+}
