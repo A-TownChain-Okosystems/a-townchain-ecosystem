@@ -114,7 +114,7 @@ The current repository `a-townchain-ecosystem` is the audit/control-plane host. 
 ## 3. Current-pass summary
 
 - 12 remaining repository/control-plane records reviewed at tree/evidence/selected-document level.
-- 10 non-demo repositories have selected evidence and/or engineering-audit files inspected; the demo is separately classified as experimental/excluded.
+- Selected evidence and engineering-audit files were inspected for 10 repository records, including the demo; the demo is separately classified as experimental/excluded. The normative registry tree and the control-plane host were sampled separately.
 - Exact-HEAD push-event workflow results were fetched for 10 repositories; this is not an exhaustive Actions event/workflow inventory.
 - Concrete CI/evidence-pipeline issues identified: atc-ide startup failure (diagnostics unavailable), marketplace protected-main evidence push, chronicles protected-main evidence push and four Ruff E741 violations, launchpad protected-main evidence push, demo startup failure (excluded).
 - No local builds, tests, security scans or end-to-end integrations were executed in this pass.
