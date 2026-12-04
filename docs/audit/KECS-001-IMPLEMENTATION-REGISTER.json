@@ -1,0 +1,799 @@
+{
+  "schema_id": "KECS-001-IMPLEMENTATION-REGISTER",
+  "schema_version": "0.1.0",
+  "document_status": "PROPOSAL_NON_NORMATIVE",
+  "snapshot_date": "2026-12-04",
+  "purpose": "Aggregation view for KECS-001 assessment. This register is not the authoritative repository inventory, standards registry, requirements registry, findings registry, or component implementation catalog.",
+  "authority": {
+    "normative_ssot": "A-TownChain-Okosystems/atc-standards",
+    "ecosystem_control_plane": "A-TownChain-Okosystems/a-townchain-ecosystem",
+    "implementation_ssot": "Each canonical component repository"
+  },
+  "baseline": {
+    "ecosystem_main_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+    "standards_main_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+    "ecosystem_pr_264": "OPEN_DRAFT_SEPARATE_CHANGE",
+    "existing_architecture_review": "docs/architecture/ATC-7-SYSTEM-ARCHITECTURE-REVIEW-001.md",
+    "existing_repository_audit_standard": "ATC-STD-REPO-AUDIT-001",
+    "existing_org_engineering_baseline": "ATC-ORG-BASELINE-001"
+  },
+  "status_semantics": {
+    "allowed": [
+      "SPEC_ONLY",
+      "DEFINED",
+      "IMPLEMENTED",
+      "TESTED",
+      "CI_VERIFIED",
+      "E2E_VERIFIED",
+      "VERIFIED",
+      "RESIDUAL",
+      "BLOCKED",
+      "EXCLUDED",
+      "NOT_ASSESSED"
+    ],
+    "rule": "No status is promoted from repository/file presence or historical evidence. VERIFIED requires exact-SHA evidence and applicable owner/reviewer acceptance."
+  },
+  "required_evidence_fields": [
+    "requirement_id",
+    "test_id",
+    "repository",
+    "default_branch",
+    "commit_sha",
+    "path",
+    "symbol_or_test_target",
+    "blob_sha",
+    "workflow_run_id",
+    "job",
+    "step",
+    "exit_code",
+    "log_url",
+    "artifact_url",
+    "artifact_sha256",
+    "environment",
+    "reviewer",
+    "verified_at",
+    "residual_ids",
+    "applicability",
+    "approval_reference"
+  ],
+  "domains": [
+    {
+      "domain": "ShivaCore",
+      "capability": "Microkernel implementation",
+      "canonical_repository": "A-TownChain-Okosystems/globus-os",
+      "canonical_path": "modules/atc-shivacore/kernel/",
+      "authority_note": "Kernel SSOT is inside globus-os; atc-shivacore is specification/governance/support, not a second kernel.",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "SHIVA-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "SHIVA-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "GlobusOS",
+      "capability": "Operating system and userspace",
+      "canonical_repository": "A-TownChain-Okosystems/globus-os",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "GOS-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "GOS-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "A-TownChain L1",
+      "capability": "Blockchain protocol, node, consensus and canonical state",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "ATC-*",
+        "KAI-*"
+      ],
+      "test_refs": [
+        "ATC-T-*"
+      ],
+      "open_residuals": [
+        "Revalidate transaction encoding/crypto contract",
+        "Prove canonical VM is on active L1 execution path",
+        "Prove committed State Root and durable finality evidence",
+        "Prove RPC transaction roundtrip"
+      ]
+    },
+    {
+      "domain": "ATC-VM",
+      "capability": "Canonical deterministic VM runtime",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "components/vm/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "VM-*",
+        "INT-003"
+      ],
+      "test_refs": [
+        "VM-T-*"
+      ],
+      "open_residuals": [
+        "Revalidate canonical ownership against current approved ADR/standards and exact source HEAD"
+      ]
+    },
+    {
+      "domain": "ATCLang",
+      "capability": "Language and compiler",
+      "canonical_repository": "A-TownChain-Okosystems/atclang",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "LANG-*",
+        "INT-004"
+      ],
+      "test_refs": [
+        "LANG-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Aurora-AI",
+      "capability": "AI model, runtime, memory and tool authorization",
+      "canonical_repository": "A-TownChain-Okosystems/aurora-ai",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "AUR-*"
+      ],
+      "test_refs": [
+        "AUR-T-*"
+      ],
+      "open_residuals": [
+        "Memory ownership/provenance/retention/deletion",
+        "Side-effect authorization",
+        "Runtime/tool-execution SSOT",
+        "ModelHub adapter boundaries"
+      ]
+    },
+    {
+      "domain": "Genesis Engine",
+      "capability": "Game/software engine and runtime",
+      "canonical_repository": "A-TownChain-Okosystems/genesis-engine",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "GEN-*"
+      ],
+      "test_refs": [
+        "GEN-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Wallet",
+      "capability": "Canonical wallet implementation and UX",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain",
+      "canonical_path": "components/wallet/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": [
+        "Reconcile wallet signing contract with approved transaction standard; verify against current vectors"
+      ]
+    },
+    {
+      "domain": "Smart Contracts",
+      "capability": "Contract authoring/deployment/execution",
+      "canonical_repository": "A-TownChain-Okosystems/atc-contracts",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "NFTs",
+      "capability": "NFT protocol/data model and ownership lifecycle",
+      "canonical_repository": null,
+      "canonical_path": null,
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "WEB3-*"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": [
+        "Canonical repository and normative standard mapping require explicit confirmation"
+      ]
+    },
+    {
+      "domain": "SDK/API",
+      "capability": "Developer SDK and API compatibility",
+      "canonical_repository": "A-TownChain-Okosystems/atc-sdk",
+      "canonical_path": "/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": null,
+      "owner": null,
+      "requirement_refs": [
+        "KAI-008",
+        "KAI-010"
+      ],
+      "test_refs": [
+        "WEB3-T-*"
+      ],
+      "open_residuals": []
+    },
+    {
+      "domain": "Standards/Governance",
+      "capability": "Normative registry and change control",
+      "canonical_repository": "A-TownChain-Okosystems/atc-standards",
+      "canonical_path": "registry/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+      "owner": "Standards Governance",
+      "requirement_refs": [
+        "GOV-*",
+        "KAI-006"
+      ],
+      "test_refs": [
+        "KAI-T-004",
+        "KAI-T-006",
+        "KAI-T-011"
+      ],
+      "open_residuals": [
+        "KECS adoption route and any normative ID require SCR/registry approval"
+      ]
+    },
+    {
+      "domain": "Ecosystem Control Plane",
+      "capability": "Architecture, integration and evidence aggregation",
+      "canonical_repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
+      "canonical_path": "docs/",
+      "status": "NOT_ASSESSED",
+      "assessed_head_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+      "owner": "Ecosystem Governance",
+      "requirement_refs": [
+        "KAI-*",
+        "INT-*"
+      ],
+      "test_refs": [
+        "KAI-T-*"
+      ],
+      "open_residuals": [
+        "Fresh 26-active/7-archived census required; historical manifest is not a current audit result"
+      ]
+    }
+  ],
+  "global_residuals": [
+    {
+      "id": "KECS-R-001",
+      "status": "OPEN",
+      "description": "A fresh 2026-12-04 GitHub organization census and exact main HEAD snapshot now exist for 33/33 repositories. Per-repository module/source inventories, ownership evidence, branch protection, workflow/test evidence and full 16-area repository audits remain outstanding."
+    },
+    {
+      "id": "KECS-R-002",
+      "status": "OPEN",
+      "description": "Domain-specific measurable performance SLOs must be approved; no universal numeric targets are asserted."
+    },
+    {
+      "id": "KECS-R-003",
+      "status": "OPEN",
+      "description": "Supporting domains (storage, network, identity, crypto, oracle, interop, compute/mining, ZKP, marketplace, launchpad, explorer/indexer) need explicit owner/profile mapping."
+    },
+    {
+      "id": "KECS-R-004",
+      "status": "OPEN",
+      "description": "KECS normative adoption route must be decided through Standards Governance and SCR."
+    },
+    {
+      "id": "KECS-R-005",
+      "status": "OPEN",
+      "description": "The live organization census records 33 visible repositories (26 non-archived, 7 archived) and exact main HEADs. Repository/module inventories, branch protection, CI evidence and functional audit status have not yet been assessed."
+    },
+    {
+      "id": "KECS-R-006",
+      "status": "OPEN",
+      "description": "Repository names/lifecycle archive flags reconcile 33/33 against registry/repositories.yaml, but stale/conflicting count and tier summaries remain in AGENT_MANIFEST.md, ORG_ACTIVE_STATE_2026-09-15.md, ATC-ORG-BASELINE-001 and ATC-STD-REPO-AUDIT-001; tracked by atc-standards#141."
+    },
+    {
+      "id": "KECS-R-007",
+      "status": "OPEN",
+      "description": "All 26 non-archived repositories have a docs/ directory, but content-level documentation compliance and accuracy have not been audited."
+    },
+    {
+      "id": "KECS-R-008",
+      "status": "BLOCKED_P0",
+      "description": "Normative registry declares atc-shivacore as canonical kernel repository while GlobusOS current source and STATUS declare modules/atc-shivacore/kernel as canonical implementation. Tracked at atc-standards#142; no TCB ownership verification until SCR resolution."
+    },
+    {
+      "id": "KECS-R-009",
+      "status": "RESIDUAL_P0",
+      "description": "GlobusOS Service Space exports a separately built contract VM, contract executor, mempool, blockchain and consensus modules. Registry places canonical VM runtime in a-townchain/components/vm. Reachability and approved scope are not proven; owner review required under globus-os#45."
+    },
+    {
+      "id": "KECS-R-010",
+      "status": "BLOCKED",
+      "description": "Six core system evidence records are not bound to their current main HEADs or are pending: a-townchain, GlobusOS, ATCLang, Aurora-AI, Genesis Engine and a-townchain-os. Refresh exact-SHA evidence before status promotion."
+    },
+    {
+      "id": "KECS-R-011",
+      "status": "OPEN_P1",
+      "description": "Frozen standalone atc-vm and atc-algorithm evidence files still declare canonical_role.canonical=true while normative registry records both as frozen/non-canonical and migrated into a-townchain/components. Tracked at atc-standards#143."
+    },
+    {
+      "id": "KECS-R-012",
+      "status": "RESIDUAL_P0_P1",
+      "description": "ATC-Node current source is explicitly Devnet-only, with read-only RPC, no block production, no TLS/authentication and no transaction submission; do not treat as production L1 node. Current evidence stale."
+    },
+    {
+      "id": "KECS-R-013",
+      "status": "RESIDUAL_P1",
+      "description": "ATC-Compute source is only a bounded FIFO scheduler; ATC-COMP-500..509 matrix says specs remain SPEC-DRAFT and job/worker/metering/attestation/verification/settlement are absent in inspected baseline. Historical evidence stale."
+    },
+    {
+      "id": "KECS-R-014",
+      "status": "RESIDUAL_P1",
+      "description": "Contract, SDK and engineering evidence is stale against current main HEADs; source presence and historical CI records do not establish current conformance or verification."
+    }
+  ],
+  "completion_claims": {
+    "current_completion_percentage": null,
+    "status": "NOT_ASSESSED",
+    "rule": "Do not calculate a completion percentage until applicability, denominator, source HEADs and evidence freshness have been validated."
+  },
+  "live_repository_census": {
+    "snapshot_date": "2026-12-04",
+    "organization": "A-TownChain-Okosystems",
+    "source": "GitHub organization repository search (page 1, per_page 100) plus individual default-branch ref reads",
+    "observed_repository_count": 33,
+    "observed_archived_count": 7,
+    "scope_note": "This is a live repository/default-branch-ref snapshot only. It does not certify module inventories, repository completeness, implementation status, branch protection, CI health, or archival correctness. Reconcile this observed census with the normative repository registry before using it as the authoritative denominator.",
+    "repositories": [
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atclang",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atclang/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-os-docs",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "35aa1492f947249ff680b4e0a42f6c1105c7467e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-os-docs/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-os",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-os/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-shivacore",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-shivacore/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-contracts",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-contracts/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-engineering",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-engineering/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-node",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-node/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-algorithm",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-algorithm/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-compute",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-compute/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-ecosystem/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-engine",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-engine/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-oracle",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-oracle/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/globus-os",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/globus-os/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-ide",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "84a233b4fbe559b37e3db2e6633f6b30aa443380",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-ide/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-wallet",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "812a31d292364304c72cae8be6f448c130d7428e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-wallet/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-vm",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-vm/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-sdk",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-sdk/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-marketplace",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "2e2bc090c982f189566b67af9847043c59f7c103",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-marketplace/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-toolchain",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "e42aed3ece0e84c8ff59bc7000720ff3a7cf549a",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-toolchain/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-zkp",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "a284eeab3dfea29ad4fd56855541978e229e5dbc",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-zkp/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/aurora-ai",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/aurora-ai/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/demo-repository",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "58c6bf577cee26163f44ccb417f5411cfd79e937",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/demo-repository/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-chronicles",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-chronicles/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-storage",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "230746c1dc5e4c1355c2707368de50d6c1008660",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-storage/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-franchise-factory",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "673fa560322b1449e8f23cc38bf839de1b246361",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-franchise-factory/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/.github",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/.github/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-mining",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "227f2d700307191f59596c5a78ccfd3a4b657aa9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-mining/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-explorer",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "c4da05304f214bb68bd942e7705c96c35d9a18ae",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-explorer/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-standards",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-standards/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-interop",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "5905fca02274704a00bdf708948180bc211a46d3",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-interop/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-launchpad",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-launchpad/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-indexer",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-indexer/branches/main"
+      }
+    ],
+    "observed_non_archived_count": 26,
+    "registry_reconciliation": {
+      "repository_registry": "A-TownChain-Okosystems/atc-standards/registry/repositories.yaml",
+      "registry_blob_sha": "81cb6898001804d9a1c774e302cf39248d7860fc",
+      "declared_count": 33,
+      "entry_count": 33,
+      "live_name_set_match": true,
+      "lifecycle_counts": {
+        "active": 20,
+        "frozen": 6,
+        "archived": 7
+      },
+      "github_archived_flag_match": {
+        "matched": 33,
+        "archived_entries_matched": 7,
+        "mismatches": 0
+      },
+      "note": "The live GitHub repository names and archive flags match the registry. Summary documents remain inconsistent/stale and are tracked in atc-standards#141."
+    },
+    "docs_directory_presence": {
+      "scope": "GitHub repositories with archived=false at snapshot",
+      "repositories_checked": 26,
+      "docs_directory_present": 26,
+      "docs_directory_missing": 0,
+      "method": "GET /repos/{owner}/{repo}/contents/docs?ref=main",
+      "result": "PRESENCE_ONLY",
+      "limitation": "This proves only that a docs/ directory exists. It does not assess required document coverage, correctness, freshness, architecture-to-code alignment, normative traceability or documentation quality."
+    }
+  },
+  "system_source_audit": {
+    "date": "2026-12-04",
+    "report": "docs/audit/KECS-001-CANONICAL-SYSTEMS-SOURCE-AUDIT-2026-12-04.md",
+    "status": "READ_ONLY_SOURCE_TRIAGE_NOT_VERIFIED",
+    "repositories": {
+      "a-townchain": {
+        "head": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+        "status": "BLOCKED",
+        "finding_ids": [
+          "KECS-SRC-001"
+        ],
+        "evidence_bound_commit": "720c3271016700860afdaf8c009887dd7b9075a5",
+        "owner_issue": "https://github.com/A-TownChain-Okosystems/a-townchain/issues/125"
+      },
+      "globus-os": {
+        "head": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
+        "status": "BLOCKED_RESIDUAL",
+        "finding_ids": [
+          "KECS-SRC-002",
+          "KECS-SRC-003",
+          "KECS-SRC-004",
+          "KECS-SRC-005"
+        ],
+        "owner_issues": [
+          "https://github.com/A-TownChain-Okosystems/atc-standards/issues/142",
+          "https://github.com/A-TownChain-Okosystems/globus-os/issues/45"
+        ]
+      },
+      "atclang": {
+        "head": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+        "status": "NO_GO",
+        "finding_ids": [
+          "KECS-SRC-006"
+        ],
+        "evidence_bound_commit": "8db5ba27f38e619c068d754bdb103080cefc16cf",
+        "owner_issue": "https://github.com/A-TownChain-Okosystems/atclang/issues/12"
+      },
+      "aurora-ai": {
+        "head": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+        "status": "BLOCKED_RESIDUAL",
+        "finding_ids": [
+          "KECS-SRC-007"
+        ],
+        "evidence_bound_commit": "0f23703fdf1163fe1e78307e1b60c1c4fe0fc358",
+        "owner_issues": [
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/52",
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/53",
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/54"
+        ]
+      },
+      "genesis-engine": {
+        "head": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+        "status": "NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-008"
+        ],
+        "evidence_bound_commit": "f95047d63c3ca7304b0e3a003998a15cc09f26ca"
+      },
+      "a-townchain-os": {
+        "head": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+        "status": "BLOCKED_NOT_ASSESSED",
+        "finding_ids": [
+          "KECS-SRC-009"
+        ],
+        "evidence_bound_commit": "pending"
+      }
+    },
+    "execution_limits": [
+      "No local builds/tests executed",
+      "No Actions run/job/step evidence refreshed in this pass",
+      "Service Space VM/consensus runtime reachability not established",
+      "No source changes made"
+    ]
+  },
+  "secondary_source_audit": {
+    "date": "2026-12-04",
+    "report": "docs/audit/KECS-001-SECONDARY-REPOSITORY-SOURCE-AUDIT-2026-12-04.md",
+    "status": "READ_ONLY_SOURCE_TRIAGE_NOT_VERIFIED",
+    "repositories": {
+      "atc-contracts": {
+        "head": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+        "status": "PARTIAL_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-015"
+        ],
+        "evidence_bound_commit": "e9934186f097c93c6c8a41082efdc8b7e8c46e34"
+      },
+      "atc-sdk": {
+        "head": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+        "status": "PARTIAL_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-015"
+        ],
+        "evidence_bound_commit": "e13ec7686795603be3d7101914ea744f437e8c1b"
+      },
+      "atc-vm": {
+        "head": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+        "status": "FROZEN_MIGRATION_SOURCE_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-010",
+          "KECS-SRC-013"
+        ],
+        "evidence_bound_commit": "22fb37df5fbb6b089079d027c820ee3bdd497264"
+      },
+      "atc-algorithm": {
+        "head": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+        "status": "FROZEN_MIGRATION_SOURCE_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-010",
+          "KECS-SRC-014"
+        ],
+        "evidence_bound_commit": "45bd92cbbc4b795ea8539069a86b9e7628e76b2c"
+      },
+      "atc-engineering": {
+        "head": "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1",
+        "status": "PENDING_CURRENT_CI",
+        "finding_ids": [
+          "KECS-SRC-016"
+        ],
+        "evidence_bound_commit": "55f4a5d018a0724cacdd9a10f2dc6882c845f15c"
+      },
+      "atc-compute": {
+        "head": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+        "status": "SCHEDULER_ONLY_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-012"
+        ],
+        "evidence_bound_commit": "d090e022e8d99b036e6b5dffdccd7a6dcd9434c1"
+      },
+      "atc-node": {
+        "head": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+        "status": "DEVNET_ONLY_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-011"
+        ],
+        "evidence_bound_commit": "e09463f3a9a562ba6f9fb144c658bd127d06fb3b"
+      },
+      "atc-shivacore": {
+        "head": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+        "status": "SUPPORT_REPOSITORY_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-017",
+          "KECS-SRC-002"
+        ],
+        "evidence_bound_commit": "dd5d4bc46f87c3b125b7472e276b6f99cc286a64"
+      }
+    },
+    "execution_limits": [
+      "No local builds/tests executed",
+      "No current Actions run/job/step evidence refreshed for these eight repositories",
+      "No source, registry, ownership or lifecycle changes made"
+    ]
+  }
+}
