@@ -151,15 +151,29 @@ Observed blockers/residuals:
 
 **Execution status:** source triage only. No local builds/tests or current Actions run/job/step evidence were executed in this pass. None of these findings is marked VERIFIED or closed.
 
-## 7. Current overall decision
+## 7. Secondary repository source audit — 2026-12-04
+
+The second read-only source triage is recorded in [`KECS-001-SECONDARY-REPOSITORY-SOURCE-AUDIT-2026-12-04.md`](../audit/KECS-001-SECONDARY-REPOSITORY-SOURCE-AUDIT-2026-12-04.md). Eight additional repositories were inspected: `atc-contracts`, `atc-sdk`, `atc-vm`, `atc-algorithm`, `atc-engineering`, `atc-compute`, `atc-node` and `atc-shivacore`.
+
+New findings:
+
+- Frozen `atc-vm` and `atc-algorithm` evidence still declares `canonical: true`, while the normative registry says both are frozen/non-canonical and migrated into `a-townchain`; tracked at [atc-standards#143](https://github.com/A-TownChain-Okosystems/atc-standards/issues/143).
+- `atc-node` source explicitly identifies itself as Devnet-only, with read-only RPC, no TLS/authentication, no block production and no transaction submission in the inspected methods.
+- `atc-compute` implements a bounded FIFO scheduler only; its own matrix says job schema, worker, metering, attestation, verification and settlement remain specification-only.
+- Contract, SDK, VM, algorithm, node and engineering evidence files bind older commits, not current main HEADs. Historical PASS records do not establish current verification.
+- `atc-shivacore` evidence agrees with GlobusOS support-repository ownership, but normative registry still conflicts; tracked at [atc-standards#142](https://github.com/A-TownChain-Okosystems/atc-standards/issues/142).
+
+This remains source triage only. No local builds/tests or current Actions job logs were executed for these eight repositories. No source, registry, ownership or lifecycle changes were made.
+
+## 8. Current overall decision
 
 **KECS framework:** PROPOSAL / NON-NORMATIVE.  
 **Repository ref census:** COMPLETE for 33 visible organization repositories at the recorded snapshot; registry names/archive flags match 33/33.  
 **Repository inventory summary consistency:** RESIDUAL — atc-standards#141.  
 **Documentation directory presence:** 26/26 non-archived repositories have `docs/`; content-level compliance NOT ASSESSED.  
-**Repository/module audit:** PARTIAL — first source triage on 6 core systems; full 16-area audit NOT COMPLETE.  
+**Repository/module audit:** PARTIAL — source triage on 14 repositories; full 16-area audit and 12 remaining non-archived repositories NOT COMPLETE.  
 **Architecture and contract closure:** RESIDUAL / BLOCKED.  
 **Functional integration:** NOT ASSESSED.  
 **Production readiness:** NOT VERIFIED; no release claim is authorized.
 
-Next gate: WP-02 canonical ownership/SSOT resolution (starting with atc-standards#142 and GlobusOS Service Space review), while continuing the 16-area read-only audit. Do not start broad implementation or change repository lifecycle before the P0 ownership and normative gates are complete.
+Next gate: WP-02 canonical ownership/evidence reconciliation (#142 and #143), then continue the 16-area read-only audit across the remaining 12 non-archived repositories. Do not start broad implementation or change repository lifecycle before the P0 ownership and normative gates are complete.
