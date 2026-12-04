@@ -317,11 +317,258 @@
       "id": "KECS-R-004",
       "status": "OPEN",
       "description": "KECS normative adoption route must be decided through Standards Governance and SCR."
+    },
+    {
+      "id": "KECS-R-005",
+      "status": "OPEN",
+      "description": "The live organization census records 33 visible repositories (26 active, 7 archived) and exact main HEADs, but repository/module inventory, governance registry reconciliation, branch protection, and CI evidence have not yet been assessed."
     }
   ],
   "completion_claims": {
     "current_completion_percentage": null,
     "status": "NOT_ASSESSED",
     "rule": "Do not calculate a completion percentage until applicability, denominator, source HEADs and evidence freshness have been validated."
+  },
+  "live_repository_census": {
+    "snapshot_date": "2026-12-04",
+    "organization": "A-TownChain-Okosystems",
+    "source": "GitHub organization repository search (page 1, per_page 100) plus individual default-branch ref reads",
+    "observed_repository_count": 33,
+    "observed_active_count": 26,
+    "observed_archived_count": 7,
+    "scope_note": "This is a live repository/default-branch-ref snapshot only. It does not certify module inventories, repository completeness, implementation status, branch protection, CI health, or archival correctness. Reconcile this observed census with the normative repository registry before using it as the authoritative denominator.",
+    "repositories": [
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atclang",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atclang/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-os-docs",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "35aa1492f947249ff680b4e0a42f6c1105c7467e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-os-docs/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-os",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-os/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-shivacore",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-shivacore/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-contracts",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-contracts/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-engineering",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-engineering/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-node",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-node/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-algorithm",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-algorithm/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-compute",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-compute/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "26d99e31ff2b4160e767df9fcacdecfe053fbd7b",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/a-townchain-ecosystem/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-engine",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-engine/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-oracle",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-oracle/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/globus-os",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/globus-os/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-ide",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "84a233b4fbe559b37e3db2e6633f6b30aa443380",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-ide/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-wallet",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "812a31d292364304c72cae8be6f448c130d7428e",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-wallet/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-vm",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-vm/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-sdk",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-sdk/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-marketplace",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "2e2bc090c982f189566b67af9847043c59f7c103",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-marketplace/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-toolchain",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "e42aed3ece0e84c8ff59bc7000720ff3a7cf549a",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-toolchain/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-zkp",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "a284eeab3dfea29ad4fd56855541978e229e5dbc",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-zkp/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/aurora-ai",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/aurora-ai/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/demo-repository",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "58c6bf577cee26163f44ccb417f5411cfd79e937",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/demo-repository/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-chronicles",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-chronicles/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-storage",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "230746c1dc5e4c1355c2707368de50d6c1008660",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-storage/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/genesis-franchise-factory",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "673fa560322b1449e8f23cc38bf839de1b246361",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/genesis-franchise-factory/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/.github",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/.github/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-mining",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "227f2d700307191f59596c5a78ccfd3a4b657aa9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-mining/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-explorer",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "c4da05304f214bb68bd942e7705c96c35d9a18ae",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-explorer/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-standards",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-standards/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-interop",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "5905fca02274704a00bdf708948180bc211a46d3",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-interop/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-launchpad",
+        "default_branch": "main",
+        "archived": false,
+        "default_branch_head_sha": "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-launchpad/branches/main"
+      },
+      {
+        "repository": "A-TownChain-Okosystems/atc-indexer",
+        "default_branch": "main",
+        "archived": true,
+        "default_branch_head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
+        "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-indexer/branches/main"
+      }
+    ]
   }
 }
