@@ -2,8 +2,6 @@
 
 Belegdatei zu [ADR-0002](../decisions/ADR-0002-vm-canonicality-and-ownership-resolution.md). Reine Bestandsaufnahme ohne Ausführung: keine Tests, keine Builds, keine Gate-Läufe. Alle Angaben sind aus den genannten SHAs und Blobs reproduzierbar.
 
- 
-
 ## 1. Ausgangslage: es sind drei Artefakte, nicht zwei
 
 | Artefakt | HEAD | Dateien | Rust-Quellen | Tests | Registry-Rolle |
