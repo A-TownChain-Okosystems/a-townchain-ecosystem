@@ -347,6 +347,26 @@
       "id": "KECS-R-010",
       "status": "BLOCKED",
       "description": "Six core system evidence records are not bound to their current main HEADs or are pending: a-townchain, GlobusOS, ATCLang, Aurora-AI, Genesis Engine and a-townchain-os. Refresh exact-SHA evidence before status promotion."
+    },
+    {
+      "id": "KECS-R-011",
+      "status": "OPEN_P1",
+      "description": "Frozen standalone atc-vm and atc-algorithm evidence files still declare canonical_role.canonical=true while normative registry records both as frozen/non-canonical and migrated into a-townchain/components. Tracked at atc-standards#143."
+    },
+    {
+      "id": "KECS-R-012",
+      "status": "RESIDUAL_P0_P1",
+      "description": "ATC-Node current source is explicitly Devnet-only, with read-only RPC, no block production, no TLS/authentication and no transaction submission; do not treat as production L1 node. Current evidence stale."
+    },
+    {
+      "id": "KECS-R-013",
+      "status": "RESIDUAL_P1",
+      "description": "ATC-Compute source is only a bounded FIFO scheduler; ATC-COMP-500..509 matrix says specs remain SPEC-DRAFT and job/worker/metering/attestation/verification/settlement are absent in inspected baseline. Historical evidence stale."
+    },
+    {
+      "id": "KECS-R-014",
+      "status": "RESIDUAL_P1",
+      "description": "Contract, SDK and engineering evidence is stale against current main HEADs; source presence and historical CI records do not establish current conformance or verification."
     }
   ],
   "completion_claims": {
@@ -695,6 +715,85 @@
       "No Actions run/job/step evidence refreshed in this pass",
       "Service Space VM/consensus runtime reachability not established",
       "No source changes made"
+    ]
+  },
+  "secondary_source_audit": {
+    "date": "2026-12-04",
+    "report": "docs/audit/KECS-001-SECONDARY-REPOSITORY-SOURCE-AUDIT-2026-12-04.md",
+    "status": "READ_ONLY_SOURCE_TRIAGE_NOT_VERIFIED",
+    "repositories": {
+      "atc-contracts": {
+        "head": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+        "status": "PARTIAL_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-015"
+        ],
+        "evidence_bound_commit": "e9934186f097c93c6c8a41082efdc8b7e8c46e34"
+      },
+      "atc-sdk": {
+        "head": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+        "status": "PARTIAL_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-015"
+        ],
+        "evidence_bound_commit": "e13ec7686795603be3d7101914ea744f437e8c1b"
+      },
+      "atc-vm": {
+        "head": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+        "status": "FROZEN_MIGRATION_SOURCE_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-010",
+          "KECS-SRC-013"
+        ],
+        "evidence_bound_commit": "22fb37df5fbb6b089079d027c820ee3bdd497264"
+      },
+      "atc-algorithm": {
+        "head": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+        "status": "FROZEN_MIGRATION_SOURCE_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-010",
+          "KECS-SRC-014"
+        ],
+        "evidence_bound_commit": "45bd92cbbc4b795ea8539069a86b9e7628e76b2c"
+      },
+      "atc-engineering": {
+        "head": "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1",
+        "status": "PENDING_CURRENT_CI",
+        "finding_ids": [
+          "KECS-SRC-016"
+        ],
+        "evidence_bound_commit": "55f4a5d018a0724cacdd9a10f2dc6882c845f15c"
+      },
+      "atc-compute": {
+        "head": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+        "status": "SCHEDULER_ONLY_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-012"
+        ],
+        "evidence_bound_commit": "d090e022e8d99b036e6b5dffdccd7a6dcd9434c1"
+      },
+      "atc-node": {
+        "head": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+        "status": "DEVNET_ONLY_NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-011"
+        ],
+        "evidence_bound_commit": "e09463f3a9a562ba6f9fb144c658bd127d06fb3b"
+      },
+      "atc-shivacore": {
+        "head": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+        "status": "SUPPORT_REPOSITORY_NOT_CURRENT",
+        "finding_ids": [
+          "KECS-SRC-017",
+          "KECS-SRC-002"
+        ],
+        "evidence_bound_commit": "dd5d4bc46f87c3b125b7472e276b6f99cc286a64"
+      }
+    },
+    "execution_limits": [
+      "No local builds/tests executed",
+      "No current Actions run/job/step evidence refreshed for these eight repositories",
+      "No source, registry, ownership or lifecycle changes made"
     ]
   }
 }
