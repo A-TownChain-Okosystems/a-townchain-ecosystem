@@ -322,6 +322,11 @@
       "id": "KECS-R-005",
       "status": "OPEN",
       "description": "The live organization census records 33 visible repositories (26 active, 7 archived) and exact main HEADs, but repository/module inventory, governance registry reconciliation, branch protection, and CI evidence have not yet been assessed."
+    },
+    {
+      "id": "KECS-R-006",
+      "status": "OPEN",
+      "description": "Repository names/lifecycle archive flags reconcile 33/33 against registry/repositories.yaml, but stale/conflicting count and tier summaries remain in AGENT_MANIFEST.md, ORG_ACTIVE_STATE_2026-09-15.md, ATC-ORG-BASELINE-001 and ATC-STD-REPO-AUDIT-001; tracked by atc-standards#141."
     }
   ],
   "completion_claims": {
@@ -334,7 +339,6 @@
     "organization": "A-TownChain-Okosystems",
     "source": "GitHub organization repository search (page 1, per_page 100) plus individual default-branch ref reads",
     "observed_repository_count": 33,
-    "observed_active_count": 26,
     "observed_archived_count": 7,
     "scope_note": "This is a live repository/default-branch-ref snapshot only. It does not certify module inventories, repository completeness, implementation status, branch protection, CI health, or archival correctness. Reconcile this observed census with the normative repository registry before using it as the authoritative denominator.",
     "repositories": [
@@ -569,6 +573,25 @@
         "default_branch_head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
         "source_ref": "https://api.github.com/repos/A-TownChain-Okosystems/atc-indexer/branches/main"
       }
-    ]
+    ],
+    "observed_non_archived_count": 26,
+    "registry_reconciliation": {
+      "repository_registry": "A-TownChain-Okosystems/atc-standards/registry/repositories.yaml",
+      "registry_blob_sha": "81cb6898001804d9a1c774e302cf39248d7860fc",
+      "declared_count": 33,
+      "entry_count": 33,
+      "live_name_set_match": true,
+      "lifecycle_counts": {
+        "active": 20,
+        "frozen": 6,
+        "archived": 7
+      },
+      "github_archived_flag_match": {
+        "matched": 33,
+        "archived_entries_matched": 7,
+        "mismatches": 0
+      },
+      "note": "The live GitHub repository names and archive flags match the registry. Summary documents remain inconsistent/stale and are tracked in atc-standards#141."
+    }
   }
 }
