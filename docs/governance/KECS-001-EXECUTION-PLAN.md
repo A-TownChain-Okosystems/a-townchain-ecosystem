@@ -136,15 +136,30 @@ Permitted test results: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, `NOT_ASSESSED`, `E
 - `E2E_VERIFIED` does not imply overall `VERIFIED` if security/governance/release evidence is missing.
 - Completion percentage remains null until the mandatory denominator and applicability decisions are approved.
 
-## 6. Current overall decision
+## 6. First canonical source audit — 2026-12-04
+
+The read-only first-pass audit is recorded in [`KECS-001-CANONICAL-SYSTEMS-SOURCE-AUDIT-2026-12-04.md`](../audit/KECS-001-CANONICAL-SYSTEMS-SOURCE-AUDIT-2026-12-04.md). It inspected current source trees and selected source/evidence files for `a-townchain`, `globus-os`, `atclang`, `aurora-ai`, `genesis-engine` and `a-townchain-os`.
+
+Observed blockers/residuals:
+
+- A-TownChain active Node still runs empty transaction slices and inspected RPC dispatch has no transaction-submit method; existing [a-townchain#125](https://github.com/A-TownChain-Okosystems/a-townchain/issues/125) tracks the P0.
+- `atc-standards/registry/repositories.yaml` declares `atc-shivacore` as canonical kernel repository while GlobusOS contains the kernel crate and its STATUS identifies the GlobusOS path as canonical. New P0 governance issue [atc-standards#142](https://github.com/A-TownChain-Okosystems/atc-standards/issues/142).
+- GlobusOS Service Space exports a separately built contract VM, contract executor, mempool, blockchain and consensus modules. Canonical runtime ownership is registered in `a-townchain`; intended scope/reachability require owner review under [globus-os#45](https://github.com/A-TownChain-Okosystems/globus-os/issues/45). No deletion or migration authorized.
+- GlobusOS architecture file tree still lists moved modules under kernel paths while current tree exports them from `service_space`.
+- Current `.atc/evidence` records for L1, GlobusOS, ATCLang, Aurora and Genesis bind older commits; `a-townchain-os` has `bound_commit: pending` and tests `not_run`.
+- ATCLang release gate explicitly remains NO-GO; Aurora AURORA-001 records multiple architecture-only components; Genesis release readiness lists pending SBOM/reproducibility/signing/runtime integration.
+
+**Execution status:** source triage only. No local builds/tests or current Actions run/job/step evidence were executed in this pass. None of these findings is marked VERIFIED or closed.
+
+## 7. Current overall decision
 
 **KECS framework:** PROPOSAL / NON-NORMATIVE.  
 **Repository ref census:** COMPLETE for 33 visible organization repositories at the recorded snapshot; registry names/archive flags match 33/33.  
 **Repository inventory summary consistency:** RESIDUAL — atc-standards#141.  
 **Documentation directory presence:** 26/26 non-archived repositories have `docs/`; content-level compliance NOT ASSESSED.  
-**Repository/module audit:** NOT ASSESSED.  
+**Repository/module audit:** PARTIAL — first source triage on 6 core systems; full 16-area audit NOT COMPLETE.  
 **Architecture and contract closure:** RESIDUAL / BLOCKED.  
 **Functional integration:** NOT ASSESSED.  
 **Production readiness:** NOT VERIFIED; no release claim is authorized.
 
-Next gate: WP-01 normative inventory reconciliation. Do not start broad implementation or change repository lifecycle before that gate is complete.
+Next gate: WP-02 canonical ownership/SSOT resolution (starting with atc-standards#142 and GlobusOS Service Space review), while continuing the 16-area read-only audit. Do not start broad implementation or change repository lifecycle before the P0 ownership and normative gates are complete.
