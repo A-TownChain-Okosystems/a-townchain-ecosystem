@@ -332,6 +332,21 @@
       "id": "KECS-R-007",
       "status": "OPEN",
       "description": "All 26 non-archived repositories have a docs/ directory, but content-level documentation compliance and accuracy have not been audited."
+    },
+    {
+      "id": "KECS-R-008",
+      "status": "BLOCKED_P0",
+      "description": "Normative registry declares atc-shivacore as canonical kernel repository while GlobusOS current source and STATUS declare modules/atc-shivacore/kernel as canonical implementation. Tracked at atc-standards#142; no TCB ownership verification until SCR resolution."
+    },
+    {
+      "id": "KECS-R-009",
+      "status": "RESIDUAL_P0",
+      "description": "GlobusOS Service Space exports a separately built contract VM, contract executor, mempool, blockchain and consensus modules. Registry places canonical VM runtime in a-townchain/components/vm. Reachability and approved scope are not proven; owner review required under globus-os#45."
+    },
+    {
+      "id": "KECS-R-010",
+      "status": "BLOCKED",
+      "description": "Six core system evidence records are not bound to their current main HEADs or are pending: a-townchain, GlobusOS, ATCLang, Aurora-AI, Genesis Engine and a-townchain-os. Refresh exact-SHA evidence before status promotion."
     }
   ],
   "completion_claims": {
@@ -607,5 +622,79 @@
       "result": "PRESENCE_ONLY",
       "limitation": "This proves only that a docs/ directory exists. It does not assess required document coverage, correctness, freshness, architecture-to-code alignment, normative traceability or documentation quality."
     }
+  },
+  "system_source_audit": {
+    "date": "2026-12-04",
+    "report": "docs/audit/KECS-001-CANONICAL-SYSTEMS-SOURCE-AUDIT-2026-12-04.md",
+    "status": "READ_ONLY_SOURCE_TRIAGE_NOT_VERIFIED",
+    "repositories": {
+      "a-townchain": {
+        "head": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+        "status": "BLOCKED",
+        "finding_ids": [
+          "KECS-SRC-001"
+        ],
+        "evidence_bound_commit": "720c3271016700860afdaf8c009887dd7b9075a5",
+        "owner_issue": "https://github.com/A-TownChain-Okosystems/a-townchain/issues/125"
+      },
+      "globus-os": {
+        "head": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
+        "status": "BLOCKED_RESIDUAL",
+        "finding_ids": [
+          "KECS-SRC-002",
+          "KECS-SRC-003",
+          "KECS-SRC-004",
+          "KECS-SRC-005"
+        ],
+        "owner_issues": [
+          "https://github.com/A-TownChain-Okosystems/atc-standards/issues/142",
+          "https://github.com/A-TownChain-Okosystems/globus-os/issues/45"
+        ]
+      },
+      "atclang": {
+        "head": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+        "status": "NO_GO",
+        "finding_ids": [
+          "KECS-SRC-006"
+        ],
+        "evidence_bound_commit": "8db5ba27f38e619c068d754bdb103080cefc16cf",
+        "owner_issue": "https://github.com/A-TownChain-Okosystems/atclang/issues/12"
+      },
+      "aurora-ai": {
+        "head": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+        "status": "BLOCKED_RESIDUAL",
+        "finding_ids": [
+          "KECS-SRC-007"
+        ],
+        "evidence_bound_commit": "0f23703fdf1163fe1e78307e1b60c1c4fe0fc358",
+        "owner_issues": [
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/52",
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/53",
+          "https://github.com/A-TownChain-Okosystems/aurora-ai/issues/54"
+        ]
+      },
+      "genesis-engine": {
+        "head": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+        "status": "NOT_VERIFIED",
+        "finding_ids": [
+          "KECS-SRC-008"
+        ],
+        "evidence_bound_commit": "f95047d63c3ca7304b0e3a003998a15cc09f26ca"
+      },
+      "a-townchain-os": {
+        "head": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+        "status": "BLOCKED_NOT_ASSESSED",
+        "finding_ids": [
+          "KECS-SRC-009"
+        ],
+        "evidence_bound_commit": "pending"
+      }
+    },
+    "execution_limits": [
+      "No local builds/tests executed",
+      "No Actions run/job/step evidence refreshed in this pass",
+      "Service Space VM/consensus runtime reachability not established",
+      "No source changes made"
+    ]
   }
 }
