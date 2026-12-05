@@ -109,7 +109,7 @@ At exact HEAD `58c6bf577cee26163f44ccb417f5411cfd79e937`, evidence identifies a 
 
 ### KECS-SRC-030 — control-plane self-audit remains separate
 
-The current repository `a-townchain-ecosystem` is the audit/control-plane host. PR #265 adds the 12-repository source-triage continuation, but remains Draft and unmerged. This pass does not claim that the host repository's own full 16-area audit is complete. Its current PR HEAD at the time of this correction is `7216c76650e1e96b2078f61cba5158b9f2e8a5cb`; base `main` is `26d99e31ff2b4160e767df9fcacdecfe053fbd7b`.
+The current repository `a-townchain-ecosystem` is the audit/control-plane host. PR #265 adds the 12-repository source-triage continuation, but remains Draft and unmerged. This pass does not claim that the host repository's own full 16-area audit is complete. The initial source-triage record was authored while PR #265 was at HEAD `7216c76650e1e96b2078f61cba5158b9f2e8a5cb`; subsequent documentation corrections are recorded in later PR commits. Base `main` is `26d99e31ff2b4160e767df9fcacdecfe053fbd7b`.
 
 ## 3. Current-pass summary
 
