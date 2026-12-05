@@ -22,7 +22,7 @@ The first two KECS source-triage reports cover 14 of the 26 non-archived reposit
 | `.github` | `7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8` | Organization defaults and governance | SUPPORT / NOT VERIFIED; must not duplicate atc-engineering |
 | `atc-launchpad` | `83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9` | Launchpad | PARTIAL; test evidence binding blocked |
 | `atc-standards` | `5ef28537b8d076dd9548b86ca53819d869a34d1a` | Normative SSOT | Registry sampled; full standards/repository audit not performed |
-| `a-townchain-ecosystem` | `e62731060eb784238e6a244ec0e2a866d8e1a45d` | Integration/evidence control plane | This audit's host; PR #265 remains unmerged |
+| `a-townchain-ecosystem` | `26d99e31ff2b4160e767df9fcacdecfe053fbd7b` | Integration/evidence control plane | PR #265 base `main` SHA; this audit's host; PR remains unmerged |
 
 Tree SHA above equals the observed `main` commit SHA for each listed repository. The recursive tree inventory is a structural observation, not proof of buildability, functional completeness or security.
 
@@ -109,7 +109,7 @@ At exact HEAD `58c6bf577cee26163f44ccb417f5411cfd79e937`, evidence identifies a 
 
 ### KECS-SRC-030 — control-plane self-audit remains separate
 
-The current repository `a-townchain-ecosystem` is the audit/control-plane host. PR #265 adds the 12-repository source-triage continuation, but remains Draft and unmerged. This pass does not claim that the host repository's own full 16-area audit is complete. Its current PR HEAD is `7b4e9012f8d44f4d32f0c74f7f3f3fb5abdf0277`; base `main` is `26d99e31ff2b4160e767df9fcacdecfe053fbd7b`.
+The current repository `a-townchain-ecosystem` is the audit/control-plane host. PR #265 adds the 12-repository source-triage continuation, but remains Draft and unmerged. This pass does not claim that the host repository's own full 16-area audit is complete. Its current PR HEAD at the time of this correction is `7216c76650e1e96b2078f61cba5158b9f2e8a5cb`; base `main` is `26d99e31ff2b4160e767df9fcacdecfe053fbd7b`.
 
 ## 3. Current-pass summary
 
