@@ -89,7 +89,7 @@ This is a point-in-time GitHub inventory snapshot. The 33 repository names and a
 
 1. Read the current repository inventory and lifecycle requirements from `atc-standards`; this comparison is now performed against `registry/repositories.yaml` at blob `81cb6898001804d9a1c774e302cf39248d7860fc`.
 2. Names and GitHub archive flags already match 33/33. Reconcile stale count/tier summaries and confirm the semantics of governed vs non-archived vs ACTIVE/FROZEN/ARCHIVED.
-3. Identify the 26 active repositories' default branch, protection status, CODEOWNERS/ownership metadata, required workflows and documentation structure.
+3. Identify the 26 non-archived repositories' default branch, protection status, CODEOWNERS/ownership metadata, required workflows and documentation structure.
 4. Reconcile all seven archived repositories and verify whether any active capability still depends on archived code.
 5. Publish a discrepancy table with evidence and owners; do not archive, unarchive, rename or delete repositories as part of the audit.
 
