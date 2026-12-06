@@ -9,6 +9,12 @@ on:
     paths-ignore:
       - 'docs/knowledge-system/records/generated/**'
       - 'docs/knowledge-system/registry.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-indexer.yml'
+      - 'tools/knowledge_indexer.py'
+      - 'docs/knowledge-system/**'
 
 permissions:
   contents: write
@@ -48,6 +54,7 @@ jobs:
           print("Validated", len(ids), "generated records.")
           PY
       - name: Create or update knowledge-index PR
+        if: github.event_name != 'pull_request'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
