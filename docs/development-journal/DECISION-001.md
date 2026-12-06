@@ -2,7 +2,7 @@
 
 **Decision ID:** KAI-DJ-DEC-001  
 **Title:** Central storage, historical migration and automatic capture  
-**Status:** PROPOSED FOR GOVERNANCE REVIEW  
+**Status:** ACCEPTED BY REQUESTING OWNER — repository ratification pending  
 **Decision date:** 2026-12-06  
 **Scope:** A-TownChain / KAI development-history system
 
