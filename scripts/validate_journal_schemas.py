@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate KAI Developer Journal migration review batches against their JSON Schema."""
+"""Validate KAI Developer Journal schemas and migration review batches."""
 from __future__ import annotations
 
 import json
@@ -9,15 +9,28 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "docs/development-journal/schemas/migration-review.schema.json"
+SCHEMA_DIR = ROOT / "docs/development-journal/schemas"
+ENTRY_SCHEMA = SCHEMA_DIR / "journal-entry.schema.json"
+REVIEW_SCHEMA = SCHEMA_DIR / "migration-review.schema.json"
 BATCH_DIR = ROOT / "docs/development-journal/registry"
 PATTERN = "review-batch-*.json"
 
 
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main() -> int:
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    try:
+        entry_schema = load_json(ENTRY_SCHEMA)
+        review_schema = load_json(REVIEW_SCHEMA)
+        Draft202012Validator.check_schema(entry_schema)
+        Draft202012Validator.check_schema(review_schema)
+    except (OSError, json.JSONDecodeError, Exception) as exc:
+        print(f"ERROR: schema load/validation failed: {exc}", file=sys.stderr)
+        return 2
+
+    validator = Draft202012Validator(review_schema, format_checker=FormatChecker())
     files = sorted(BATCH_DIR.glob(PATTERN))
     if not files:
         print(f"ERROR: no migration review batches found in {BATCH_DIR}", file=sys.stderr)
@@ -26,7 +39,7 @@ def main() -> int:
     failures = 0
     for path in files:
         try:
-            document = json.loads(path.read_text(encoding="utf-8"))
+            document = load_json(path)
         except (OSError, json.JSONDecodeError) as exc:
             print(f"FAIL {path.relative_to(ROOT)}: {exc}")
             failures += 1
@@ -39,7 +52,7 @@ def main() -> int:
                 print(f"FAIL {path.relative_to(ROOT)} [{location}]: {error.message}")
         else:
             print(f"PASS {path.relative_to(ROOT)}")
-    print(f"Validated {len(files)} batch file(s); {failures} error(s).")
+    print(f"Validated 2 schema definition(s) and {len(files)} review batch file(s); {failures} error(s).")
     return 1 if failures else 0
 
 
