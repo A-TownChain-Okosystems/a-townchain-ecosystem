@@ -27,6 +27,14 @@ exclude = [
   # Legacy duplicate snapshots; retained for history, not workspace members.
   "components/atc-algorithm",
   "components/atc-vm",
+  # Imported standalone snapshots are not members of this root workspace.
+  # Their canonical implementations live in the a-townchain sub-workspace;
+  # exclude the mirrors so Cargo can validate them as independent packages.
+  "components/atc-oracle",
+  "components/atc-compute",
+  "components/atc-launchpad",
+  "components/atc-interop/modules/atc-bridge",
+  "components/aurora-ai/modules/atc-aurora-memory",
   # Canonical crates own independent nested Cargo workspaces.
   "components/a-townchain/components/algorithm",
   "components/a-townchain/components/vm",
