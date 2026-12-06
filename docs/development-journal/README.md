@@ -95,3 +95,18 @@ A green workflow alone MUST NOT imply system integration or `VERIFIED`. Missing 
 - **G6 — Acceptance:** owner review, current-SHA CI evidence and explicit acceptance.
 
 This PR establishes G1. It does not claim G2–G6 complete.
+
+
+## G2 — Repository inventory
+
+The current SHA-bound inventory is maintained in the registry:
+
+- [G2 inventory report](G2-INVENTORY-REPORT.md)
+- [Consolidated migration manifest](registry/migration-manifest.json)
+- [Repository inventory batch 01](registry/inventory-batch-01.json)
+- [Repository inventory batch 02](registry/inventory-batch-02.json)
+- [Repository inventory batch 03](registry/inventory-batch-03.json)
+- [Repository inventory batch 04](registry/inventory-batch-04.json)
+- [Repository inventory batch 05](registry/inventory-batch-05.json)
+
+The manifest currently records 33 repositories and 708 candidate source locations with unique candidate IDs, full repository HEAD SHAs, tree SHAs and Git blob SHAs. Exact duplicate blob groups are recorded without deleting or selecting a canonical copy. Candidate discovery is path-based; content-level classification and SHA-256 payload hashing remain required before migration. G3 is not authorized by inventory completion alone.
