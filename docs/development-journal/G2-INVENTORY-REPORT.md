@@ -32,6 +32,8 @@ The inventory contains **708 candidate source locations**. This count includes e
 | YEARLY_REPORT | 1 |
 | **Total** | **708** |
 
+- Candidate identifiers: **708 unique IDs**, **0 collisions**.
+
 ## Exact Git blob deduplication
 
 - Unique Git blob SHAs: **224**
