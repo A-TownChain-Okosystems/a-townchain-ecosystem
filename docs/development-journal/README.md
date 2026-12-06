@@ -1,7 +1,7 @@
 # KAI Developer Journal
 
 **System ID:** KAI-DJ  
-**Architecture status:** PROPOSED — pending review and merge  
+**Architecture status:** DECIDED — repository ratification pending  
 **Storage authority:** `a-townchain-ecosystem`  
 **Knowledge integration:** ATC-KMS  
 **Decision:** Central storage · Historical migration · Automatic capture
