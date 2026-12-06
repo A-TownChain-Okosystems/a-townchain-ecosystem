@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/docs/development-journal/schemas/journal-entry.schema.json",
+  "title": "KAI Developer Journal Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "journal_id",
+    "event_type",
+    "occurred_at",
+    "recorded_at",
+    "repository",
+    "source",
+    "summary",
+    "status",
+    "provenance"
+  ],
+  "properties": {
+    "journal_id": {
+      "type": "string",
+      "pattern": "^KAI-DJ-[A-Z0-9][A-Z0-9-]{5,120}$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "commit",
+        "push",
+        "pull_request",
+        "issue",
+        "issue_comment_metadata",
+        "review_metadata",
+        "release",
+        "workflow_run",
+        "check_run",
+        "decision",
+        "defect",
+        "migration",
+        "report"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "default_branch"],
+      "properties": {
+        "full_name": { "type": "string", "minLength": 3 },
+        "default_branch": { "type": "string", "minLength": 1 },
+        "lifecycle": {
+          "type": "string",
+          "enum": ["active", "frozen", "archived", "unknown"]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "url"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "git_commit",
+            "git_ref",
+            "pull_request",
+            "issue",
+            "workflow_run",
+            "check_run",
+            "release",
+            "file",
+            "decision",
+            "external"
+          ]
+        },
+        "id": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "ref": { "type": "string" },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "actor": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "login": { "type": "string" },
+        "type": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "details": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RECORDED",
+        "IMPLEMENTED",
+        "TESTED",
+        "CI_VERIFIED",
+        "E2E_VERIFIED",
+        "VERIFIED",
+        "RESIDUAL",
+        "BLOCKED",
+        "SUPERSEDED",
+        "HISTORICAL"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "type": "string" },
+        "tested_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "workflow_run_id": { "type": "string" },
+        "workflow_run_url": { "type": "string", "format": "uri" },
+        "job_id": { "type": "string" },
+        "job_name": { "type": "string" },
+        "step_name": { "type": "string" },
+        "exit_code": { "type": "integer" },
+        "artifact_id": { "type": "string" },
+        "artifact_name": { "type": "string" },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capture_mode", "source_reference"],
+      "properties": {
+        "capture_mode": {
+          "type": "string",
+          "enum": ["automatic", "manual", "migration"]
+        },
+        "source_reference": { "type": "string", "minLength": 1 },
+        "source_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "migration_batch": { "type": "string" },
+        "original_timestamp": { "type": "string" },
+        "original_status": { "type": "string" }
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^KAI-DJ-[A-Z0-9][A-Z0-9-]{5,120}$"
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  }
+}
