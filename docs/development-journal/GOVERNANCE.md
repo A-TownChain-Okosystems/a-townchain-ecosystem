@@ -4,7 +4,7 @@
 
 The KAI Developer Journal is a central governance record maintained in `a-townchain-ecosystem`. The repository owner is accountable for policy, schema changes, migration acceptance and release of the journal capability. Component owners remain accountable for the accuracy of source events and technical claims in their repositories.
 
-This document is proposed governance policy until merged and explicitly accepted.
+The policy direction has been accepted by the requesting owner. This document becomes repository-enforceable only after reviewed merge.
 
 ## 2. Non-destructive migration
 
