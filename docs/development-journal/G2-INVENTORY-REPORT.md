@@ -14,11 +14,11 @@
 - Central repository `main` baseline: `e62731060eb784238e6a244ec0e2a866d8e1a45d`
 - Journal architecture PR: [#268](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/pull/268)
 
-Every repository entry includes its full HEAD SHA and recursive tree SHA. Every candidate file includes its Git blob SHA, path, source URL, classification and migration status in `registry/migration-manifest.json`.
+Each repository entry includes full HEAD SHA and recursive tree SHA. Each candidate contains Git blob SHA, path, source URL, classification and migration status in `registry/migration-manifest.json`.
 
 ## Candidate discovery
 
-The discovery pass found **703 candidate file paths**. These are not 703 confirmed journal entries; filename/path matching is only the first stage.
+The inventory contains **708 candidate source locations**. This count includes exact duplicate copies and contextual documents; it is not the number of unique journal entries.
 
 | Classification | Path entries |
 |---|---:|
@@ -27,17 +27,24 @@ The discovery pass found **703 candidate file paths**. These are not 703 confirm
 | MILESTONE | 34 |
 | ROADMAP | 32 |
 | STATUS_SNAPSHOT | 31 |
-| HISTORICAL_LOG | 22 |
-| **Total** | **703** |
+| HISTORICAL_LOG | 25 |
+| LEGACY_MIRROR | 1 |
+| YEARLY_REPORT | 1 |
+| **Total** | **708** |
 
 ## Exact Git blob deduplication
 
-- Unique Git blob SHAs: **222**
-- Exact duplicate blob groups: **144**
-- Candidate path occurrences within duplicate groups: **625**
-- Extra duplicate path copies beyond one per group: **481**
+- Unique Git blob SHAs: **224**
+- Exact duplicate blob groups: **145**
+- Candidate path occurrences in duplicate groups: **629**
+- Extra duplicate path copies beyond one per group: **484**
 
-Identical Git blob SHA means byte-identical Git blob content. It does **not** by itself prove that two paths have the same historical authority or should be deleted. All duplicate locations are retained in the manifest; no canonical source has been selected automatically.
+A matching Git blob SHA proves byte-identical Git object content. It does not determine source authority, canonical ownership, or whether a historical copy may be removed. All locations remain registered; no canonical duplicate is selected automatically.
+
+## Important supplemental sources
+
+- `genesis-engine/modules/atc-genesis-engine/VISION_EVOLUTION_LOG.md` is an explicit historical archive, not an implementation-status record. It has three byte-identical copies across the current source, central mirrors and a legacy mirror; all are retained in the duplicate register.
+- [PR #267](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/pull/267) contains `docs/reports/ENTWICKLER_TAGEBUCH_2026.md`. The PR is open and unmerged; the file's front matter labels it a non-normative draft report. It is inventoried as a PR-only source and is not represented as a file on `main`.
 
 ## High-volume repositories
 
@@ -59,12 +66,12 @@ Identical Git blob SHA means byte-identical Git blob content. It does **not** by
 1. Read each candidate's actual content and classify it as journal, changelog, sprint/closure, decision, milestone, status snapshot, roadmap, duplicate copy, or out of scope.
 2. Identify historical dates, author/actor, claimed status, commit/PR/issue references and exact source revision.
 3. Compare exact-blob duplicates and semantically similar but non-identical copies. Do not discard either without owner/source authority review.
-4. Calculate SHA-256 for content actually selected for migration; Git blob SHA is retained as a separate source identity.
+4. Calculate SHA-256 for content selected for migration; Git blob SHA remains a separate source identity.
 5. Produce explicit IMPORT / LINK_ONLY / EXCLUDE / BLOCKED decisions with rationale.
 6. Reconcile source counts against imported records with zero unexplained omissions.
 
 ## Limitations
 
-This pass inventories documentation-like files by path and extension. It does not yet read all 703 candidate contents, inspect all Git histories, enumerate all PR/issue timelines, or hash source payloads with SHA-256. Therefore G2 is **partially complete** and G3 migration is **not authorized**.
+This pass inventories documentation-like files by path and extension. It does not yet read all candidate contents, inspect all Git histories, enumerate all PR/issue timelines, or hash source payloads with SHA-256. Thus G2 is **partially complete** and G3 migration is **not authorized**.
 
 No source repository or historical file was modified.
