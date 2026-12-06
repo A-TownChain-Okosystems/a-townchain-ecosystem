@@ -1,0 +1,118 @@
+{
+  "review_batch_id": "KAI-DJ-G2-REVIEW-001",
+  "reviewed_at": "2026-12-06",
+  "review_scope": "Three historical development events identified during SPRINTS.md reconciliation",
+  "review_policy": {
+    "commit_evidence_does_not_equal_test_verification": true,
+    "workflow_results_are_bound_to_exact_head_sha": true,
+    "failed_runs_are_not_overwritten_by_later_successful_runs": true,
+    "unknown_timestamps_and_human_identity_are_not_inferred": true,
+    "sha256_content_hashing_deferred_until_final_import_payload": true
+  },
+  "events": [
+    {
+      "event_id": "KAI-DJ-EVT-A-TOWNCHAIN-OS-0001",
+      "repository": "A-TownChain-Okosystems/a-townchain-os",
+      "source_commit_sha": "4bb1c339c63fa76ca5a73b3a24dad5f33a579a2d",
+      "source_commit_url": "https://github.com/A-TownChain-Okosystems/a-townchain-os/commit/4bb1c339c63fa76ca5a73b3a24dad5f33a579a2d",
+      "commit_author": "Aurora (Base44 Superagent)",
+      "source_author_identity": "unknown; commit author label is not independently attributable to a human",
+      "event_date_claim": "2026-09-04",
+      "event_date_basis": "SPRINTS.md historical entry; exact commit timestamp must be retained from Git commit metadata during journal extraction",
+      "summary": "Unified Cargo Workspace, module registry and kernel CI-profile integration",
+      "disposition": "IMPORT",
+      "evidence": [
+        {
+          "type": "workflow_run",
+          "workflow": "CI Pipeline",
+          "run_id": "33848343492",
+          "head_sha": "4bb1c339c63fa76ca5a73b3a24dad5f33a579a2d",
+          "conclusion": "success"
+        },
+        {
+          "type": "workflow_run",
+          "workflow": ".github/workflows/codeql.yml",
+          "run_id": "33848342458",
+          "head_sha": "4bb1c339c63fa76ca5a73b3a24dad5f33a579a2d",
+          "conclusion": "failure"
+        }
+      ],
+      "claims_not_promoted": [
+        "731/731 workspace tests: present in commit message but not independently established by the workflow metadata retrieved",
+        "674/674 kernel tests: present in commit message but not independently established by the workflow metadata retrieved"
+      ],
+      "journal_status_ceiling": "CI_VERIFIED for the successful CI Pipeline only; CodeQL failure remains explicit; no blanket VERIFIED status"
+    },
+    {
+      "event_id": "KAI-DJ-EVT-A-TOWNCHAIN-OS-0002",
+      "repository": "A-TownChain-Okosystems/a-townchain-os",
+      "source_commit_sha": "6a162da71be4b91198a3450931ee153a2792a30e",
+      "source_commit_url": "https://github.com/A-TownChain-Okosystems/a-townchain-os/commit/6a162da71be4b91198a3450931ee153a2792a30e",
+      "commit_author": "Aurora (Base44 Superagent)",
+      "source_author_identity": "unknown; commit author label is not independently attributable to a human",
+      "event_date_claim": "2026-09-05",
+      "event_date_basis": "commit message consistency-check date; exact commit timestamp must be retained from Git commit metadata during journal extraction",
+      "summary": "Repair of the CodeQL workflow configuration and documentation alignment with the unified workspace",
+      "disposition": "IMPORT",
+      "evidence": [
+        {
+          "type": "workflow_run",
+          "workflow": "CI Pipeline",
+          "run_id": "33974672575",
+          "head_sha": "6a162da71be4b91198a3450931ee153a2792a30e",
+          "conclusion": "success"
+        },
+        {
+          "type": "workflow_run",
+          "workflow": "CodeQL Advanced",
+          "run_id": "33974672482",
+          "head_sha": "6a162da71be4b91198a3450931ee153a2792a30e",
+          "conclusion": "success"
+        }
+      ],
+      "claims_not_promoted": [
+        "731/731 workspace tests and 674/674 kernel tests: stated in commit message; separate test log/artifact evidence was not retrieved",
+        "Security approval: successful CodeQL workflow is not equivalent to a complete security sign-off"
+      ],
+      "journal_status_ceiling": "CI_VERIFIED for the two successful workflows on this exact commit"
+    },
+    {
+      "event_id": "KAI-DJ-EVT-A-TOWNCHAIN-OS-DOCS-0003",
+      "repository": "A-TownChain-Okosystems/a-townchain-os-docs",
+      "source_commit_sha": "a7fd8684fc359446f031d3dae1192362cdb7bb5a",
+      "source_commit_url": "https://github.com/A-TownChain-Okosystems/a-townchain-os-docs/commit/a7fd8684fc359446f031d3dae1192362cdb7bb5a",
+      "commit_author": "not yet re-fetched in this review batch",
+      "event_date_claim": "2026-09-07",
+      "event_date_basis": "SPRINTS.md historical entry; exact commit timestamp must be retained from Git commit metadata during journal extraction",
+      "summary": "AD-042 BIP44 coin-type decision and documentation update from 9000 to 658467",
+      "disposition": "IMPORT",
+      "evidence": [
+        {
+          "type": "workflow_run",
+          "workflow": "Repository Governance (ATC-STD-201/202/203)",
+          "run_id": "34137830092",
+          "head_sha": "a7fd8684fc359446f031d3dae1192362cdb7bb5a",
+          "conclusion": "success"
+        }
+      ],
+      "claims_not_promoted": [
+        "Wallet interoperability and downstream implementation compatibility were not independently tested in this review"
+      ],
+      "journal_status_ceiling": "CI_VERIFIED for the repository governance workflow only"
+    }
+  ],
+  "open_requirements": [
+    "Fetch and preserve exact author/committer timestamps for all three source commits.",
+    "Fetch workflow run details and job/step logs before claiming test-level verification.",
+    "Extend journal schema to distinguish source_author from commit_author and to support multiple workflow evidence records without flattening them into one result.",
+    "Add candidate-level migration disposition and decision rationale to a dedicated review register; do not overload journal event status.",
+    "Do not compute source_sha256 until the exact content snapshot to be imported is frozen."
+  ],
+  "reconciliation": {
+    "events_reviewed": 3,
+    "import_candidates": 3,
+    "blocked_events": 0,
+    "main_modified": false,
+    "historical_source_files_modified": false
+  }
+}
