@@ -49,20 +49,38 @@
     "repository": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["full_name", "default_branch"],
+      "required": [
+        "full_name",
+        "default_branch"
+      ],
       "properties": {
-        "full_name": { "type": "string", "minLength": 3 },
-        "default_branch": { "type": "string", "minLength": 1 },
+        "full_name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "default_branch": {
+          "type": "string",
+          "minLength": 1
+        },
         "lifecycle": {
           "type": "string",
-          "enum": ["active", "frozen", "archived", "unknown"]
+          "enum": [
+            "active",
+            "frozen",
+            "archived",
+            "unknown"
+          ]
         }
       }
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "id", "url"],
+      "required": [
+        "kind",
+        "id",
+        "url"
+      ],
       "properties": {
         "kind": {
           "type": "string",
@@ -79,9 +97,17 @@
             "external"
           ]
         },
-        "id": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "format": "uri" },
-        "ref": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "ref": {
+          "type": "string"
+        },
         "commit_sha": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}$"
@@ -93,11 +119,18 @@
       }
     },
     "actor": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "properties": {
-        "login": { "type": "string" },
-        "type": { "type": "string" }
+        "login": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
       }
     },
     "summary": {
@@ -127,19 +160,38 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "claim": { "type": "string" },
+        "claim": {
+          "type": "string"
+        },
         "tested_commit_sha": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}$"
         },
-        "workflow_run_id": { "type": "string" },
-        "workflow_run_url": { "type": "string", "format": "uri" },
-        "job_id": { "type": "string" },
-        "job_name": { "type": "string" },
-        "step_name": { "type": "string" },
-        "exit_code": { "type": "integer" },
-        "artifact_id": { "type": "string" },
-        "artifact_name": { "type": "string" },
+        "workflow_run_id": {
+          "type": "string"
+        },
+        "workflow_run_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "job_name": {
+          "type": "string"
+        },
+        "step_name": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "artifact_id": {
+          "type": "string"
+        },
+        "artifact_name": {
+          "type": "string"
+        },
         "artifact_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
@@ -149,13 +201,23 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["capture_mode", "source_reference"],
+      "required": [
+        "capture_mode",
+        "source_reference"
+      ],
       "properties": {
         "capture_mode": {
           "type": "string",
-          "enum": ["automatic", "manual", "migration"]
+          "enum": [
+            "automatic",
+            "manual",
+            "migration"
+          ]
         },
-        "source_reference": { "type": "string", "minLength": 1 },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        },
         "source_blob_sha": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}$"
@@ -164,9 +226,30 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
-        "migration_batch": { "type": "string" },
-        "original_timestamp": { "type": "string" },
-        "original_status": { "type": "string" }
+        "migration_batch": {
+          "type": "string"
+        },
+        "original_timestamp": {
+          "type": "string"
+        },
+        "original_status": {
+          "type": "string"
+        },
+        "source_author_reference": {
+          "type": "string",
+          "description": "Reference supporting attribution of the originating event actor."
+        },
+        "source_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "original_date_text": {
+          "type": "string"
+        }
       }
     },
     "supersedes": {
@@ -179,8 +262,190 @@
     },
     "tags": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
+    },
+    "source_author": {
+      "description": "Originating human or automation identity responsible for the event; do not infer from Git metadata.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity_status"
+          ],
+          "properties": {
+            "identity_status": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "unverified",
+                "unknown"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "login": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "User",
+                "Bot",
+                "Organization",
+                "unknown"
+              ]
+            },
+            "external_id": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit_author": {
+      "description": "Git commit author metadata, distinct from the originating event actor.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "login": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit_committer": {
+      "description": "Git committer metadata, distinct from author and source actor.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "login": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "original_date_text": {
+      "type": "string",
+      "description": "Verbatim date/time text from a historical source when the exact timestamp is not machine-verifiable."
+    },
+    "verification_evidence": {
+      "type": "array",
+      "description": "Independent, append-only evidence items; each result remains bound to its exact tested commit.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "result"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "workflow_run",
+              "job",
+              "step",
+              "check_run",
+              "test_report",
+              "artifact",
+              "manual_review"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "tested_commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure",
+              "cancelled",
+              "skipped",
+              "neutral",
+              "pending",
+              "unknown"
+            ]
+          },
+          "conclusion": {
+            "type": "string"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "job_name": {
+            "type": "string"
+          },
+          "step_name": {
+            "type": "string"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "artifact_id": {
+            "type": "string"
+          },
+          "artifact_name": {
+            "type": "string"
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
     }
   }
 }
