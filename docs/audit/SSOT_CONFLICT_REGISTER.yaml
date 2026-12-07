@@ -11,6 +11,11 @@ conflicts:
     source_b_claim: "L0 primary repositories include atc-shivacore"
     canonical_resolution_candidate: "globus-os/modules/atc-shivacore/kernel"
     status: "REQUIRES_ARCHITECTURE_AND_REGISTRY_CORRECTION"
+    additional_evidence:
+      - "atc-standards/registry/repositories.yaml blob 81cb6898001804d9a1c774e302cf39248d7860fc: capabilities.kernel.canonical_repo=atc-shivacore and repositories[].canonical=true"
+      - "atc-shivacore/README.md blob 61bef10493254d9c851f6d2afee33ab701b217fa: active kernel source-of-truth is globus-os/modules/atc-shivacore/kernel; this repo is support/specification/governance only"
+      - "globus-os/modules/atc-shivacore/README.md blob 95bf2a53d336d0557b1d43ef73ae791eb65fb69c: ShivaCore is the kernel within GlobusOS"
+    registry_status: "STALE_OR_CONTRADICTORY; update only through standards lifecycle"
   - id: "SSOT-002"
     domain: "ATC-VM"
     severity: "P0"
