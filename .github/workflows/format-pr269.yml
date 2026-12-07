@@ -1,8 +1,7 @@
 name: Temporary Rust formatting repair for PR 269
 on:
-  push:
-    branches:
-      - fix/main-ci-integration-gates-2026-12-06
+  pull_request:
+    branches: [main]
 permissions:
   contents: write
 jobs:
