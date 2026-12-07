@@ -3,7 +3,7 @@
 **Audit ID:** KAI-WEAKNESS-2026-12-07  
 **Observed:** 2026-12-07  
 **Repository:** a-townchain-ecosystem  
-**Status:** INITIAL TRIAGE — NOT A COMPLETE SECURITY AUDIT  
+**Status:** INITIAL TRIAGE — G0 MAIN-HEAD SNAPSHOT COMPLETE; NOT A COMPLETE SECURITY AUDIT  
 **Change policy:** Audit branch only; no implementation changes, no merge, no main-branch mutation.
 
 ## 1. Executive result
@@ -24,7 +24,7 @@ These are audit findings, not claims that the entire implementation is defective
 
 ## 2. Scope and method
 
-Live GitHub queries covered the organization's repository inventory, open P0/P1 issue searches, open PR search, and selected default-branch files in a-townchain-ecosystem, atc-shivacore and atc-standards.
+Live GitHub queries covered the organization's repository inventory, open P0/P1 issue searches, open PR search, selected default-branch files, branch-name resolution and authoritative main-ref comparison for all 33 repositories.
 
 Selected file evidence:
 - a-townchain-ecosystem/README.md blob: 85eff5532d5baec29b0b08c24eab24045fc21636
@@ -32,7 +32,7 @@ Selected file evidence:
 - atc-shivacore/README.md blob: 61bef10493254d9c851f6d2afee33ab701b217fa
 - atc-standards/standards/os/ATC-STD-600.md blob: 7f08b2f1a9047f8843fb977ca8bdf48b9438439d
 
-**Important evidence limitation:** The per-repository commit-search results are recorded as candidate latest commits in REPO_INVENTORY_2026-12-07.yaml. The search result does not by itself prove that each SHA equals refs/heads/main. All 33 branch HEADs, branch protection, workflow runs, artifacts and source-level symbols remain to be independently resolved. No repository is marked VERIFIED by this audit.
+**G0 result:** All 33 repositories' `main` refs were resolved using GitHub compare with `base=main` and `head=main`. Each response returned `status=identical` and matching full base/head commit SHA. Those SHAs are recorded as `main_head_sha` in REPO_INVENTORY_2026-12-07.yaml. This is a point-in-time main-ref snapshot only. Visibility/private-fleet completeness, branch protection, workflow runs, artifacts, source-level symbols and cross-repository tests remain open. No repository is marked CI_VERIFIED, E2E_VERIFIED or VERIFIED by this audit.
 
 ## 3. P0/P1 issue baseline
 
@@ -95,7 +95,7 @@ Open P0 issues identify incomplete evidence retrieval, private fleet token cover
 
 ## 5. Immediate remediation order
 
-1. **G0 — Evidence integrity:** resolve exact default-branch HEAD for all 33 repositories; capture full SHA, visibility, archive state, branch protection, latest workflow status and private-repository coverage.
+1. **G0 — Evidence integrity:** MAIN HEAD snapshot complete for 33/33; remaining G0 sub-gates are visibility/private-fleet coverage, branch protection, latest workflow status, artifact digests and complete pagination.
 2. **G1 — SSOT ratification:** resolve ShivaCore, VM, algorithm and wallet ownership conflicts across README, ARCHITECTURE, standards registry and source repositories.
 3. **G2 — Cryptographic contract:** ratify TX/Account, Identity and Consensus signing domains; define canonical serialization and conformance vectors.
 4. **G3 — L1 protocol:** verify deterministic execution, state-root binding, signed validator votes, finality, durable commit and restart recovery.
