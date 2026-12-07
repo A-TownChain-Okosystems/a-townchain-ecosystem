@@ -36,6 +36,11 @@ This is not merely an ecosystem README wording discrepancy. It is a conflict bet
 
 The repository registry was generated 2026-09-17, while the current GlobusOS main is 2026-12-07. The date difference alone does not prove a defect; the explicit ownership statements and live source-tree location establish the contradiction.
 
+### Evidence-freshness defect in the ecosystem README
+
+The current ecosystem README also embeds the abbreviated text `HEAD 9472b4c` beside its ShivaCore ownership statement. The live `globus-os` default-branch SHA resolved for this audit is `95bce804be58e6e7a471284a850a4f128b347d0c`. The embedded abbreviated SHA therefore does not identify the current observed default-branch HEAD and must not be used as current evidence. This does not invalidate the path/ownership statement, which is independently supported by the live kernel manifest and both repository READMEs; it does mean the README's inline SHA is stale or refers to an earlier snapshot and should be replaced with a generated full-SHA evidence reference or removed.
+
+
 ## Required normative correction
 
 Proposed target ownership, pending formal standards ratification:
