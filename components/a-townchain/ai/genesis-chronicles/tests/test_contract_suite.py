@@ -166,7 +166,7 @@ class TestMarketplaceContract:
         assert d["token_id"] == fx.tid
 
         # get_listings / get_listing / get_token_listing
-        assert any(l["listing_id"] == lid for l in m.get_listings())
+        assert any(listing["listing_id"] == lid for listing in m.get_listings())
         assert m.get_listing(lid)["listing_id"] == lid
         assert m.get_token_listing(fx.tid)["listing_id"] == lid
 
@@ -214,7 +214,7 @@ class TestBattleEngine:
         gc = _load("contracts/genesis_chronicles_contract.py")
         be = _load("engine/battle_engine.py")
         contract = gc.GenesisChroniclesContract()
-        a = contract.mint("alice", element="NEON")["genesis_chronicles"]
+        contract.mint("alice", element="NEON")
         b = contract.mint("bob", element="PYRO")["genesis_chronicles"]
 
         engine = be.BattleEngine(seed="deterministic-test")
