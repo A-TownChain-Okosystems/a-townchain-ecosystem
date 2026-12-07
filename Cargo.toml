@@ -18,6 +18,10 @@ exclude = [
   "components/aurora-ai/modules/atc-aurora-digest",
   "components/atc-sdk",
   "components/atc-indexer",
+  # Independently owned imported Rust packages: keep them outside the umbrella workspace.
+  "components/atc-interop/modules/atc-bridge",
+  "components/aurora-ai/modules/atc-aurora-memory",
+  "components/atc-launchpad",
   # integration haengt per Pfad an components/atc-sdk (kein Manifest) und macht
   # damit das Laden des gesamten Workspace unmoeglich.
   "integration",
