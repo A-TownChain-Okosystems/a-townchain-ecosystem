@@ -7,7 +7,7 @@
 
 ## Executive finding
 
-**G1 remains BLOCKED.** The current repository registry contains internal contradictions between capability-level canonical-owner mappings and the repository inventory records. The ecosystem architecture and legacy standalone repository READMEs also retain ownership statements that conflict with the migration records and the live monorepo component paths.
+**G1 remains BLOCKED, but the original finding is narrowed.** The current registry does not simply contradict itself: `vm_specification` and `vm_runtime` are distinct capabilities, and the registry explicitly places runtime implementation in `a-townchain/components/vm`. The unresolved issue is semantic ambiguity in the roles of `vm_specification` and `consensus_algorithm`, which is already tracked by `atc-standards/change-requests/SCR-0131.md` (PROPOSED; owner decision and §9 approval required). Architecture tables and legacy READMEs still need role-aware reconciliation.
 
 The evidence supports the following *candidate* implementation locations, but this audit does not ratify them or alter normative standards:
 
@@ -17,15 +17,17 @@ The evidence supports the following *candidate* implementation locations, but th
 
 ## Exact evidence
 
-### Normative registry internal contradictions
+### Normative registry semantics and existing SCR
 
-Source: `atc-standards/registry/repositories.yaml`, blob `81cb6898001804d9a1c774e302cf39248d7860fc`.
+Source: `atc-standards/registry/repositories.yaml`, blob `81cb6898001804d9a1c774e302cf39248d7860fc`; existing governance record: `atc-standards/change-requests/SCR-0131.md`, blob `cdf2ffb297357e1d3e14f733ccba82c779154020`.
 
-The same registry contains both:
-- capability-level mappings `vm_runtime.canonical_repo: atc-vm` and `consensus_algorithm.canonical_repo: atc-algorithm` (top-level capability declarations);
-- repository inventory entries declaring `atc-vm` and `atc-algorithm` `canonical: false`, `status: frozen`, and `migrated_to: a-townchain/components/vm` / `a-townchain/components/algorithm`.
+The registry explicitly distinguishes `vm_specification` (`atc-vm`) from `vm_runtime` (`a-townchain`, with the monorepo runtime path in its note). Therefore the earlier claim that `vm_runtime.canonical_repo: atc-vm` was incorrect and is withdrawn.
 
-This is an internal SSOT contradiction, independent of the ecosystem architecture document. The registry also records `wallet.canonical_repo: a-townchain` and `atc-wallet` as `canonical: false`, `status: archived`, migrated to `a-townchain/components/wallet`.
+For consensus, `consensus` points to `a-townchain` and names `components/algorithm` as the implementation location, while `consensus_algorithm` points to `atc-algorithm` without specifying whether that repository owns a normative specification, governance artifacts, or implementation. The repository inventory marks `atc-algorithm` frozen/non-canonical and migrated to `a-townchain/components/algorithm`. This is a semantic ownership ambiguity, not proof of duplicate implementation or a direct YAML contradiction.
+
+SCR-0131 already records these exact questions and defines the required owner-review sequence. This audit must reference and contribute evidence to that SCR rather than create a parallel ownership decision.
+
+The registry also records `wallet.canonical_repo: a-townchain` and `atc-wallet` as `canonical: false`, `status: archived`, migrated to `a-townchain/components/wallet`.
 
 ### ATC-VM
 
@@ -34,7 +36,7 @@ This is an internal SSOT contradiction, independent of the ecosystem architectur
 - `atc-vm` main: `21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0`; GitHub repository metadata reports `archived=false`.
 - `atc-vm/README.md`, blob `2c2994b8a1ee71f766cd54af320c83023c738b73`: still describes the standalone repository as the canonical VM implementation.
 
-Finding: the standards inventory says frozen/migrated, but the standalone repository remains unarchived and its README still claims canonical ownership. The monorepo component path exists. This creates a governance and automation hazard: unqualified references to `atc-vm` can route work to the legacy repository.
+Finding: the runtime implementation location is already specified as the monorepo path by `vm_runtime`; `atc-vm` is separately designated for `vm_specification`. The standalone repository remains unarchived despite its frozen inventory state, and its README's unqualified canonical-implementation claim is stale/ambiguous against the migrated runtime. SCR-0131 requires approved normative artifacts to be inspected before retaining `atc-vm` as a specification authority. Do not treat the repository name as proof of that role.
 
 ### Consensus algorithm
 
@@ -43,7 +45,7 @@ Finding: the standards inventory says frozen/migrated, but the standalone reposi
 - `atc-algorithm` main: `f25b43383433766c43df6c5c494ecb70cdb4a4b7`; GitHub repository metadata reports `archived=false`.
 - `atc-algorithm/README.md`, blob `ba10d755a88c4492336dae08c5adaf479d45f5a8`: still calls the standalone repository the canonical consensus repository.
 
-Finding: the same registry internal contradiction exists as for ATC-VM. The standalone repo is not archived, while the registry says frozen/migrated and the monorepo component exists. No conclusion is made here about behavioral equivalence or migration completeness; that requires source-history and test/conformance comparison.
+Finding: the registry has a semantic ambiguity between `consensus_algorithm` (`atc-algorithm`) and `consensus` (`a-townchain/components/algorithm`). The standalone repository is not archived, although its inventory says frozen/migrated, and its README's unqualified canonical-consensus claim does not distinguish specification from implementation. This is the issue already captured by SCR-0131. No conclusion is made here about behavioral equivalence or migration completeness; that requires source-history and test/conformance comparison.
 
 ### Wallet
 
@@ -69,8 +71,8 @@ These references must be reconciled to distinguish repository roles, canonical i
 
 ## Required governance corrections
 
-1. Ratify the canonical implementation repository *and path* for each capability in `atc-standards`.
-2. Replace the ambiguous capability `canonical_repo` values and repository-level booleans with one schema that distinguishes:
+1. Continue the existing SCR-0131 owner review; do not open a duplicate SCR. Ratify the semantic meaning and authoritative owner of each capability.
+2. If the owner approves a schema change, distinguish:
    - `implementation_repo` and `implementation_path`;
    - `support_specification_repo`;
    - `migration_state` and `legacy_repository_state`;
@@ -90,6 +92,6 @@ These references must be reconciled to distinguish repository roles, canonical i
 
 ## Status
 
-**G1: BLOCKED_PENDING_STANDARDS_RATIFICATION_AND_MIGRATION_EVIDENCE.**
+**G1: BLOCKED_PENDING_SCR-0131_OWNER_DECISION_AND_MIGRATION_EVIDENCE.**
 
-The registry's internal contradictions and stale architecture/README ownership statements are proven from current source files. Candidate implementation paths are evidence-supported, but formal ownership ratification and migration-completeness evidence remain outstanding.
+The VM runtime path and wallet successor path are explicitly recorded in the registry. The VM specification and consensus capability semantics require owner clarification under existing SCR-0131. Legacy README claims and architecture tables need role-aware reconciliation. Migration completeness remains unproven by path existence alone.
