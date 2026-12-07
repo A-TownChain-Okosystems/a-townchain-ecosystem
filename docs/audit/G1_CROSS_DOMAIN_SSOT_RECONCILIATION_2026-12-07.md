@@ -109,3 +109,27 @@ These references must be reconciled to distinguish repository roles, canonical i
 **G1: BLOCKED_PENDING_SCR-0131_OWNER_DECISION_AND_MIGRATION_EVIDENCE.**
 
 The VM runtime path and wallet successor path are explicitly recorded in the registry. The VM specification and consensus capability semantics require owner clarification under existing SCR-0131. Legacy README claims and architecture tables need role-aware reconciliation. Migration completeness remains unproven by path existence alone.
+
+### Direct source-parity sample (2026-12-07)
+
+Current default-branch file SHA comparison was performed for selected Rust source files in the frozen standalone repositories and the monorepo component paths. This is a sampled file-level comparison, not a complete tree/history parity proof:
+
+| Component file | Standalone blob SHA | Monorepo blob SHA | Result |
+|---|---|---|---|
+| VM `src/vm.rs` | `57a919d911ae7900f740bab739bb20fabf0d4313` | `54904bfda28eb8d0b81910ef1f9de0c4cc306e84` | different |
+| VM `src/ops.rs` | `f560bf61717a6a05963005c4a93bb0bc082fbd6c` | `43e1ab6869b083a23c130e927ee043b3f49170ba` | different |
+| VM `src/context.rs` | `0a4f4eba1d61b29ad2fb4693cbfa13b293159fb3` | `ef0a0cee2ff6a73adc19870a75fc1ed5e00ac7bc` | different |
+| Algorithm `src/economics.rs` | `f415428712ad99302ff54d6e090cb72e600570b6` | `f415428712ad99302ff54d6e090cb72e600570b6` | identical |
+| Algorithm `src/hash.rs` | `97d3bee54f95caf2439765383041b0e120d1ab46` | `97d3bee54f95caf2439765383041b0e120d1ab46` | identical |
+| Algorithm `src/poh.rs` | `a73c320cd2f6c2140f97928ebfa21d212f0fa550` | `75a62238e2a3e4083caa6e420c2de3f215e28450` | different |
+| Algorithm `src/selection.rs` | `b04c29ac55b8953d0ebb3a83cc002a758d181da5` | `eab1723f3a3652df84a6c676bd252c9880469d9c` | different |
+
+The VM `src/lib.rs` files also differ: the monorepo exports `artifact` and `envelope` modules in addition to `vm`, `ops`, and `context`. The standalone version does not expose those two modules. The algorithm `src/lib.rs` blob is identical in the two repositories.
+
+**Interpretation:** this proves selected source divergence and selected exact parity. It does not by itself prove a defect, because the standalone repositories were frozen at different points and the monorepo has received follow-up changes. Each differing file requires a semantic diff against the migration/import baseline and relevant tests before deciding whether the delta is an approved fix, an intentional extension, or regression.
+
+### Correction: PR #22 migration scope claim versus later evidence
+
+PR #22's body claims that all 13 components, including contracts, were imported on 2026-09-17. However, the subsequent `a-townchain` Issue #64 records that `components/contracts` was absent after the migration and that the 13th subtree was actually added on 2026-10-07 from `atc-contracts` SHA `a7c8b417f482665ef30e94fcacae6469c28b1125`. The current `MIGRATION_MANIFEST.yaml` records this later import separately. Therefore PR #22's 13-component statement is contradicted by the later issue evidence and must not be used as proof that all 13 targets existed on 2026-09-17.
+
+The current registry also distinguishes `vm_runtime` (monorepo path) from `vm_specification` (standalone repository), while `consensus` (monorepo path) and `consensus_algorithm` (standalone repository) remain separate capability keys. SCR-0131 correctly treats this as semantic ownership ambiguity and requires owner approval; the mere existence of frozen source repositories is not proof that they are normative specification authorities.
