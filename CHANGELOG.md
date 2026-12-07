@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (2026-12-05)
+
+- Jahresrueckblick ergaenzt: `docs/reports/ENTWICKLER_TAGEBUCH_2026.md` (ATC-REPORT-YEAR-2026-001). 30 Kalenderwochen und acht Monatskapitel, aus der GitHub-API der Organisation belegt (28.337 Commits, 670 gemergte PRs, 288 Issues, 537 Registry-Standards). Rein dokumentarisch, keine Codeaenderung.
+
 ## Unreleased (2026-11-14)
 - Vendorte Kernel-Kopie entfernt: `components/globus-os`, 504 Dateien. Snapshot von `globus-os@4fccb82` (11.11.2026), zuletzt 59 Commits hinter dem kanonischen HEAD `9472b4c`, 0 Dateien nur in der Kopie. Kanonisch ist allein das Repo `globus-os`. Commit `3759d78a`.
 - CI entkoppelt: `ecosystem-release-readiness.yml` schliesst `components/globus-os` aus der Build-Iteration aus (Commit `effc2e93`), toter Job `globus-browser` in `test-suite.yml` entfernt (`fc81fc37`).
