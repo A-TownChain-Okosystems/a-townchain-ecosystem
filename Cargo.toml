@@ -18,7 +18,9 @@ exclude = [
   "components/aurora-ai/modules/atc-aurora-digest",
   "components/atc-sdk",
   "components/atc-indexer",
-  # Independently owned imported Rust packages: keep them outside the umbrella workspace.
+  # Imported packages with their own lifecycle but no nested Cargo workspace root.
+  # Excluding them prevents Cargo from inheriting this umbrella workspace by directory ancestry.
+  # Their validation must use each package's own CI/manifest boundary, not umbrella membership.
   "components/atc-interop/modules/atc-bridge",
   "components/aurora-ai/modules/atc-aurora-memory",
   "components/atc-launchpad",
