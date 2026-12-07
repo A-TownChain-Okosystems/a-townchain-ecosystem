@@ -9,10 +9,16 @@ on:
     paths-ignore:
       - 'docs/knowledge-system/records/generated/**'
       - 'docs/knowledge-system/registry.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-indexer.yml'
+      - 'tools/knowledge_indexer.py'
+      - 'docs/knowledge-system/**'
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
   issues: read
 
 concurrency:
@@ -36,19 +42,32 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, pathlib, re
-          root=pathlib.Path("docs/knowledge-system")
-          reg=json.loads((root/"registry.json").read_text())
-          ids=set()
-          for p in (root/"records/generated").glob("*.json"):
-              r=json.loads(p.read_text()); assert re.fullmatch(r"ATC-KMS-[A-Z0-9-]+",r["id"]); assert r["id"] not in ids,r["id"]; ids.add(r["id"])
-          assert reg["indexer"]["generated_record_count"]==len(ids)
-          print("Validated",len(ids),"generated records.")
+          root = pathlib.Path("docs/knowledge-system")
+          reg = json.loads((root / "registry.json").read_text())
+          ids = set()
+          for path in (root / "records/generated").glob("*.json"):
+              record = json.loads(path.read_text())
+              assert re.fullmatch(r"ATC-KMS-[A-Z0-9-]+", record["id"])
+              assert record["id"] not in ids, record["id"]
+              ids.add(record["id"])
+          assert reg["indexer"]["generated_record_count"] == len(ids)
+          print("Validated", len(ids), "generated records.")
           PY
-      - name: Commit indexed knowledge
-        run: |
-          git config user.name "A-TownChain Knowledge Indexer"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/knowledge-system/records/generated docs/knowledge-system/registry.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(kms): update repository knowledge index"
-          git push
+      - name: Create or update knowledge-index PR
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/knowledge-indexer
+          delete-branch: false
+          add-paths: |
+            docs/knowledge-system/records/generated/
+            docs/knowledge-system/registry.json
+          commit-message: "chore(kms): update repository knowledge index"
+          title: "chore(kms): update repository knowledge index"
+          body: |
+            Automated knowledge-index refresh.
+
+            - Generated records and registry were rebuilt from the current repository evidence.
+            - Validation completed in the Knowledge Indexer workflow.
+            - Changes are proposed through a pull request; this workflow never pushes directly to main.

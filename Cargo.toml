@@ -27,6 +27,28 @@ exclude = [
   # Legacy duplicate snapshots; retained for history, not workspace members.
   "components/atc-algorithm",
   "components/atc-vm",
+  # Imported standalone snapshots are not members of this root workspace.
+  # Keep their independent package manifests outside this workspace so Cargo
+  # can validate them as standalone packages instead of reporting false
+  # "believes it's in a workspace" errors. Canonical L1 packages remain under
+  # components/a-townchain and own their declared workspace.
+  "components/atc-oracle",
+  "components/atc-compute",
+  "components/atc-launchpad",
+  "components/atc-interop/modules/atc-bridge",
+  "components/aurora-ai/modules/atc-aurora-memory",
+  "components/aurora-ai/modules/atc-aurora-agents",
+  "components/aurora-ai/modules/atc-aurora-train",
+  "components/aurora-ai/modules/atc-aurora-tensor",
+  "components/aurora-ai/modules/atc-aurora-core",
+  "components/aurora-ai/modules/atc-aurora-tokenizer",
+  "components/aurora-ai/modules/atc-aurora-localization",
+  "components/aurora-ai/modules/atc-aurora-model",
+  "components/aurora-ai/sdk",
+  "components/genesis-chronicles/modules/atc-game",
+  "components/atc-wallet/modules/atc-wallet",
+  "components/atc-storage",
+  "components/atc-standards/sdk",
   # Canonical crates own independent nested Cargo workspaces.
   "components/a-townchain/components/algorithm",
   "components/a-townchain/components/vm",

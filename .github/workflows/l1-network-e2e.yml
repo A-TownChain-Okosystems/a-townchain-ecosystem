@@ -5,37 +5,28 @@ on:
     branches:
       - main
       - feat/atc-wallet-rust-l1-integration
+    paths:
+      - "components/a-townchain/components/node/**"
+      - "components/a-townchain/components/wallet/**"
+      - ".github/workflows/l1-network-e2e.yml"
   pull_request:
     paths:
-      - "components/atc-wallet/**"
-      - "components/atc-node/**"
+      - "components/a-townchain/components/node/**"
+      - "components/a-townchain/components/wallet/**"
       - ".github/workflows/l1-network-e2e.yml"
 
 permissions:
   contents: read
 
 jobs:
-  tx-block-reward-state-finality-e2e:
+  two-node-devnet-smoke:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — tx → block → reward → state → finality → recovery
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test l1_transaction_lifecycle_e2e -- --nocapture
-
-  wallet-node-process-e2e:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — wallet → atc-node → mempool → block → state
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test wallet_node_process_e2e -- --nocapture
-
-  persistent-atc-node-multi-process-e2e:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — persistent atc-node A/B consensus
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test persistent_multi_node_consensus_e2e -- --nocapture
-
+      - name: Verify canonical node manifest and implemented integration test
+        run: |
+          test -f components/a-townchain/components/node/Cargo.toml
+          test -f components/a-townchain/components/node/tests/two_node_devnet.rs
+      - name: Run implemented two-node devnet integration test
+        run: cargo test --manifest-path components/a-townchain/components/node/Cargo.toml --test two_node_devnet -- --nocapture

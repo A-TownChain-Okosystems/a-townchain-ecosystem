@@ -37,7 +37,9 @@ fn main() -> std::io::Result<()> {
         peers.len(),
         addr
     );
-    let kette = std::sync::Arc::new(std::sync::Mutex::new(atc_node::chain::Chain::from_genesis(&genesis)));
+    let kette = std::sync::Arc::new(std::sync::Mutex::new(atc_node::chain::Chain::from_genesis(
+        &genesis,
+    )));
     {
         let k = kette.lock().expect("Chain-Lock vergiftet");
         eprintln!(
@@ -67,10 +69,7 @@ fn main() -> std::io::Result<()> {
             let mut st = konsens_status.lock().expect("Status-Lock vergiftet");
             st.validators = engine.validator_set().active_validators().len();
             st.quorum_power = engine.required_power();
-            st.height = konsens_kette
-                .lock()
-                .map(|k| k.height())
-                .unwrap_or_default();
+            st.height = konsens_kette.lock().map(|k| k.height()).unwrap_or_default();
         }
         loop {
             std::thread::sleep(Duration::from_secs(2));

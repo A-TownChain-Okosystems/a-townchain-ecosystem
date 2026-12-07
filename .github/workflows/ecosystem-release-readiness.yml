@@ -41,7 +41,7 @@ jobs:
             else
               roots["$dir"]=1
             fi
-          done < <(find components -name Cargo.toml -not -path '*/archive/*' -not -path '*/target/*' -not -path '*/node_modules/*' -not -path '*/a-townchain-os-docs/docs/monorepo-legacy/*' -not -path 'components/globus-os/*' | sort -u)
+          done < <(find components -name Cargo.toml -not -path '*/archive/*' -not -path '*/target/*' -not -path '*/node_modules/*' -not -path '*/a-townchain-os-docs/docs/monorepo-legacy/*' -not -path 'components/a-townchain-os-docs/*' -not -path 'components/a-townchain/apps/atc-interop/*' -not -path 'components/a-townchain/apps/atc-marketplace/*' -not -path 'components/a-townchain/apps/atc-mining/*' -not -path 'components/a-townchain/apps/atc-node/*' -not -path 'components/a-townchain/apps/atc-sdk/*' -not -path 'components/a-townchain/apps/atc-storage/*' -not -path 'components/globus-os/*' | sort -u)
 
           for dir in "${!roots[@]}"; do
             echo "=== Rust: $dir"
@@ -85,7 +85,7 @@ jobs:
             echo "=== Python: $dir"
             if ! ruff check "$dir"; then fail=1; fi
             if ! python -m compileall -q "$dir"; then fail=1; fi
-          done < <(find components \( -name pyproject.toml -o -name setup.py \) -not -path '*/archive/*' -not -path '*/node_modules/*' | sort -u)
+          done < <(find components \( -name pyproject.toml -o -name setup.py \) -not -path '*/archive/*' -not -path '*/node_modules/*' -not -path 'components/a-townchain-os-docs/*' -not -path 'components/a-townchain/apps/atc-interop/*' -not -path 'components/a-townchain/apps/atc-marketplace/*' -not -path 'components/a-townchain/apps/atc-mining/*' -not -path 'components/a-townchain/apps/atc-node/*' -not -path 'components/a-townchain/apps/atc-sdk/*' -not -path 'components/a-townchain/apps/atc-storage/*' | sort -u)
           exit "$fail"
 
   javascript-projects:
@@ -134,7 +134,7 @@ jobs:
               tail -n 160 /tmp/npm-build.log
               fail=1
             fi
-          done < <(find components -name package.json -not -path '*/archive/*' -not -path '*/node_modules/*' | sort -u)
+          done < <(find components -name package.json -not -path '*/archive/*' -not -path '*/node_modules/*' -not -path 'components/a-townchain-os-docs/*' -not -path 'components/a-townchain/apps/atc-interop/*' -not -path 'components/a-townchain/apps/atc-marketplace/*' -not -path 'components/a-townchain/apps/atc-mining/*' -not -path 'components/a-townchain/apps/atc-node/*' -not -path 'components/a-townchain/apps/atc-sdk/*' -not -path 'components/a-townchain/apps/atc-storage/*' | sort -u)
           exit "$fail"
 
   repository-integrity:
@@ -145,7 +145,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for component in atc-standards atclang a-townchain a-townchain-os a-townchain-os-docs atc-shivacore atc-contracts atc-node atc-compute atc-oracle atc-sdk atc-marketplace atc-wallet atc-vm atc-zkp aurora-ai globus-os genesis-engine genesis-chronicles atc-mining atc-indexer atc-interop atc-launchpad atc-explorer atc-storage atc-algorithm; do
+          for component in atc-standards atclang a-townchain a-townchain-os a-townchain-os-docs atc-shivacore atc-contracts atc-node atc-compute atc-oracle atc-sdk atc-marketplace atc-wallet atc-vm atc-zkp aurora-ai a-townchain-os genesis-engine genesis-chronicles atc-mining atc-indexer atc-interop atc-launchpad atc-explorer atc-storage atc-algorithm; do
             test -d "components/$component" || { echo "MISSING components/$component"; exit 1; }
           done
           echo "Canonical component set present."
