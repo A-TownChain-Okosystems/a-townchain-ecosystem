@@ -1,0 +1,44 @@
+schema_version: "1.0"
+audit_id: "KAI-WEAKNESS-2026-12-07"
+organization: "A-TownChain-Okosystems"
+observed_at: "2026-12-07"
+default_branch: "main"
+inventory_count: 33
+archived_count: 7
+active_count: 26
+head_verification: "PENDING"
+head_verification_note: "The commit SHAs below are the top results from per-repository GitHub commit search, not yet independently proven to equal refs/heads/main. Do not treat them as HEAD or release evidence until branch-ref resolution is completed."
+repositories:
+  - {name: "a-townchain-os", archived: false, candidate_latest_commit: "8dbbb5ddfad1c170b30f3307fd9a646426d05b97"}
+  - {name: "atclang", archived: false, candidate_latest_commit: "516482abbfa93196ed44ed4c718d63ca43654d5f"}
+  - {name: "a-townchain-os-docs", archived: false, candidate_latest_commit: "1096adcb9e52275a3ca6ee633e72df47bf5b4c67"}
+  - {name: "atc-shivacore", archived: false, candidate_latest_commit: "d817de2deccb348f7f3bc82eb13ec015992aa7b8"}
+  - {name: "a-townchain", archived: false, candidate_latest_commit: "bd79758a6045bef09472e2dc1fce98551f15fb04"}
+  - {name: "globus-os", archived: false, candidate_latest_commit: "95bce804be58e6e7a471284a850a4f128b347d0c"}
+  - {name: "aurora-ai", archived: false, candidate_latest_commit: "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6"}
+  - {name: "genesis-engine", archived: false, candidate_latest_commit: "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef"}
+  - {name: "atc-sdk", archived: false, candidate_latest_commit: "3604e9fa722564bb698988b0e67a3e9b73c6831f"}
+  - {name: "atc-node", archived: false, candidate_latest_commit: "821d049efc5b592e4728b36b64038d4ce5e7d2c6"}
+  - {name: "atc-contracts", archived: false, candidate_latest_commit: "72c4fa27427b02d1c55e1802978c59b78dc2d266"}
+  - {name: "atc-wallet", archived: true, candidate_latest_commit: "812a31d292364304c72cae8be6f448c130d7428e"}
+  - {name: "atc-explorer", archived: true, candidate_latest_commit: "c4da05304f214bb68bd942e7705c96c35d9a18ae"}
+  - {name: "atc-indexer", archived: true, candidate_latest_commit: "7f3da49f30464471c8c1597ed59f6223050e79e4"}
+  - {name: "atc-mining", archived: true, candidate_latest_commit: "227f2d700307191f59596c5a78ccfd3a4b657aa9"}
+  - {name: "atc-interop", archived: true, candidate_latest_commit: "5905fca02274704a00bdf708948180bc211a46d3"}
+  - {name: "genesis-chronicles", archived: false, candidate_latest_commit: "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9"}
+  - {name: "atc-oracle", archived: true, candidate_latest_commit: "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8"}
+  - {name: "atc-storage", archived: true, candidate_latest_commit: "230746c1dc5e4c1355c2707368de50d6c1008660"}
+  - {name: "atc-launchpad", archived: false, candidate_latest_commit: "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9"}
+  - {name: "atc-marketplace", archived: false, candidate_latest_commit: "bec2b5623c929fba8b2d1ea8fcb6cf433db2bed9"}
+  - {name: "atc-compute", archived: false, candidate_latest_commit: "89d833edf338085d6141b0c703ebf92a0db83a5e"}
+  - {name: "atc-standards", archived: false, candidate_latest_commit: "5ef28537b8d076dd9548b86ca53819d869a34d1a"}
+  - {name: "atc-vm", archived: false, candidate_latest_commit: "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0"}
+  - {name: "atc-algorithm", archived: false, candidate_latest_commit: "f25b43383433766c43df6c5c494ecb70cdb4a4b7"}
+  - {name: "atc-zkp", archived: false, candidate_latest_commit: "a284eeab3dfea29ad4fd56855541978e229e5dbc"}
+  - {name: ".github", archived: false, candidate_latest_commit: "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8"}
+  - {name: "demo-repository", archived: false, candidate_latest_commit: "58c6bf577cee26163f44ccb417f5411cfd79e937"}
+  - {name: "atc-ide", archived: false, candidate_latest_commit: "84a233b4fbe559b37e3db2e6633f6b30aa443380"}
+  - {name: "genesis-franchise-factory", archived: false, candidate_latest_commit: "673fa560322b1449e8f23cc38bf839de1b246361"}
+  - {name: "atc-engineering", archived: false, candidate_latest_commit: "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1"}
+  - {name: "a-townchain-ecosystem", archived: false, candidate_latest_commit: "19e1f4a7660bec84a97416258b96d3e85b0c49b8"}
+  - {name: "atc-toolchain", archived: false, candidate_latest_commit: "e42aed3ece0e84c8ff59bc7000720ff3a7cf549a"}
