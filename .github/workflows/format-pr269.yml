@@ -1,0 +1,46 @@
+name: Temporary Rust formatting repair for PR 269
+on:
+  push:
+    branches:
+      - fix/main-ci-integration-gates-2026-12-06
+permissions:
+  contents: write
+jobs:
+  format:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/main-ci-integration-gates-2026-12-06
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Format only the five canonical L1 Rust packages in PR 269
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifests=(
+            components/a-townchain/components/vm/Cargo.toml
+            components/a-townchain/components/node/Cargo.toml
+            components/a-townchain/components/mining/Cargo.toml
+            components/a-townchain/components/sdk/Cargo.toml
+            components/a-townchain/modules/atc-governance/Cargo.toml
+          )
+          for manifest in "${manifests[@]}"; do
+            test -f "$manifest"
+            cargo fmt --manifest-path "$manifest"
+          done
+      - name: Commit formatting-only changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "All selected packages are already rustfmt-clean."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add components/a-townchain/components/vm components/a-townchain/components/node components/a-townchain/components/mining components/a-townchain/components/sdk components/a-townchain/modules/atc-governance
+          git commit -m "style: rustfmt canonical L1 packages for PR269"
+          git push origin HEAD:fix/main-ci-integration-gates-2026-12-06
