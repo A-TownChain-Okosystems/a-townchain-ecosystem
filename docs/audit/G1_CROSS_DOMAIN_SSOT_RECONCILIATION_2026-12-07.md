@@ -29,6 +29,19 @@ SCR-0131 already records these exact questions and defines the required owner-re
 
 The registry also records `wallet.canonical_repo: a-townchain` and `atc-wallet` as `canonical: false`, `status: archived`, migrated to `a-townchain/components/wallet`.
 
+
+### Migration provenance and legacy ownership references
+
+A further provenance defect was found while validating SCR-0131:
+
+- `atc-standards/registry/repositories.yaml` describes the 2026-09-17 VM/consensus subtree migration as **SCR-0127**.
+- The actual merged migration is `a-townchain` PR #22, titled `feat(migration): A-TownChain Blockchain-Monorepo — 13 Komponenten via git subtree (SCR-0126)`. It merged on 2026-09-17 at merge commit `1056601ed8bf068077934d46d8da1229cbac8e04`; the PR body says 13 components were imported with `git subtree` and full history.
+- The current `atc-standards/change-requests/SCR-0127.md` is instead the Architecture Layer & Sublayer Acceptance Standard proposal dated 2026-10-15. It is not the September monorepo migration authorization.
+- `SCR-0080` still records `vm_runtime=atc-vm` and `consensus=atc-algorithm` as canonical; `SCR-0081` records consensus canonical as `atc-algorithm`. Those are pre-migration ownership statements and must be treated as historical until reconciled with the merged subtree PR and current registry.
+- The monorepo component READMEs retain the old canonical-implementation wording. For VM, the monorepo and standalone README blobs are identical (`2c2994b8a1ee71f766cd54af320c83023c738b73`); for algorithm, the same is true (`ba10d755a88c4492336dae08c5adaf479d45f5a8`). This establishes documentation drift, not source-code identity or migration completeness.
+
+**Disposition:** the registry's SCR reference is incorrect or at minimum unsubstantiated; SCR-0131 must cite the exact migration authorization and distinguish SCR-0126, SCR-0127, and PR #22. Do not edit the normative registry or SCRs until the standards owner approves the correction. The merged PR proves the subtree import operation, but not that current implementation behavior, tests, release ownership, or conformance were fully reconciled.
+
 ### ATC-VM
 
 - `a-townchain` main: `bd79758a6045bef09472e2dc1fce98551f15fb04`.
