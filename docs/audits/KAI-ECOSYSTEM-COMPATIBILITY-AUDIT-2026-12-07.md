@@ -303,3 +303,63 @@ Classification:
 6. Re-run all affected workflows on the resulting head SHA. A successful documentation check does not substitute for these component gates.
 
 **Merge status:** PR #271 remains Draft and unmerged. This addendum documents observed CI causes; it does not mark any remediation complete.
+
+
+## 14. Follow-up CI validation — updated PR head
+
+- **PR:** [#271](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/pull/271)
+- **Head SHA:** `02faf3e6ebad9e5eea74d63e419fda10bbddaf27`
+- **Validation date:** 2026-12-07
+- **Result:** still `BLOCKED`; this follow-up run is not a merge approval.
+
+### 14.1 Workflow results
+
+| Workflow | Run | Result | Verified failure |
+|---|---:|---|---|
+| CodeQL | [47825375773](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825375773) | success | — |
+| Security Assurance | [47825371071](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825371071) | success | — |
+| Repository Governance | [47825369910](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825369910) | success | — |
+| Blockchain Core Integration | [47825369865](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825369865) | failure | Rust format step and invalid manifest matrix paths |
+| Determinism Gate | [47825369990](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825369990) | failure | Rust/Python source scan findings |
+| ATC Test Suite | [47825369956](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825369956) | failure | Ruff F401 and Aurora Vitest |
+| Ecosystem Integration | [47825369834](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825369834) | failure | Cargo package selector `atc-ecosystem-integration` not found |
+| Ecosystem Release Readiness | [47825370140](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47825370140) | failure | canonical inventory, Cargo workspace boundaries, Python lint and npm dependency resolution |
+
+### 14.2 Newly isolated Release Readiness failures
+
+**Repository integrity**
+- The workflow's hard-coded canonical component list expects `components/globus-os`.
+- The job exits with `MISSING components/globus-os`.
+- This is a repository-layout/validation-manifest mismatch: GlobusOS is a separately owned repository in the documented architecture, not a component directory that should be fabricated inside the ecosystem control-plane repository.
+- Correct the validator to check the canonical repository inventory / explicit integration references, not require a duplicate implementation subtree.
+
+**Rust workspace validation**
+- Several nested Rust manifests report: `current package believes it's in a workspace when it's not`.
+- Confirmed examples include `components/aurora-ai/modules/atc-aurora-memory/Cargo.toml`, `components/atc-launchpad/Cargo.toml`, and `components/atc-interop/modules/atc-bridge/Cargo.toml`.
+- The validator is invoking Cargo from a context that resolves the root `Cargo.toml` as workspace root, while the nested package is not correctly included/excluded or given an independent workspace boundary.
+- Required action: map each manifest to its intended workspace owner, then correct workspace members/excludes or invocation directory. Do not blanket-add empty workspace tables without confirming dependency and lockfile ownership.
+
+**Python project validation**
+- The aggregate Python validation fails across multiple discovered project roots; one reported section contains 183 Ruff findings, and other sections report additional findings.
+- This is broader than the one F401 in the scoped ATC Test Suite. Treat each project root independently and preserve the TCB boundary: Python tools/research/AI only, never consensus-critical implementation.
+- Required action: publish a per-project finding inventory and fix imports/style separately from semantic determinism findings. Do not use global auto-fix across all projects without review.
+
+**JavaScript dependency validation**
+- Multiple Explorer package roots fail `npm install` with `ERESOLVE` dependency-tree conflicts.
+- Some SDK package roots fail `npm ci` and the validator's fallback `npm install` does not provide a clean, reproducible lockfile installation.
+- Required action: inspect each package's `package.json` and lockfile pair; identify the conflicting peer/dependency versions; update one canonical package root at a time and verify with clean `npm ci`. Do not use `--force` or `--legacy-peer-deps` as a substitute for dependency resolution.
+
+### 14.3 Merge decision and corrective sequence
+
+PR #271 remains open, Draft, and unmerged. The latest head has successful CodeQL, Security Assurance and Repository Governance checks, but multiple required workflows fail. GitHub's `mergeable: true` only indicates that Git can merge the branches; it is not evidence that required checks pass or that the PR is approved.
+
+Next remediation order:
+1. Fix the release-readiness validator's incorrect expectation that separately owned repositories must exist as nested component directories.
+2. Reconcile Rust workspace membership and manifest invocation against canonical repository/workspace ownership.
+3. Produce a bounded Python lint inventory, then correct the scoped Ruff error and review the wider failures.
+4. Resolve npm dependency conflicts at the canonical Explorer/SDK package roots and prove clean lockfile installs.
+5. Repair the existing Rust formatting and invalid Cargo matrix paths; restore check/test/clippy execution.
+6. Review determinism scan findings by execution boundary; retain fail-closed checks for consensus/TCB code.
+7. Re-run every required workflow on the final head SHA and record job-level evidence before changing the PR from Draft.
+
+No implementation, standard, configuration, or main-branch change is claimed by this addendum. All findings above are observations from the named run IDs and must be revalidated after remediation.
