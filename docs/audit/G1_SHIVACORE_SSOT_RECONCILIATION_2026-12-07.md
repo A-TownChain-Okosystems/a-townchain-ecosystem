@@ -7,7 +7,7 @@
 
 ## Executive finding
 
-**P0 — normative registry conflicts with the active source tree and the supporting repository's own ownership declaration.**
+**P0 — normative capability ownership is semantically ambiguous against the active source tree and the supporting repository's own role declaration.**
 
 The current `atc-standards/registry/repositories.yaml` declares:
 - `capabilities.kernel.canonical_repo: atc-shivacore`
@@ -20,7 +20,7 @@ However, the current `atc-shivacore/README.md` explicitly states that:
 
 The current `globus-os` tree contains the active kernel crate at `modules/atc-shivacore/kernel/`, including `Cargo.toml` and the kernel source tree. Its component README describes ShivaCore as the kernel inside GlobusOS.
 
-This is not merely an ecosystem README wording discrepancy. It is a conflict between the normative registry and the repository's current implementation ownership declarations.
+This is not merely an ecosystem README wording discrepancy. The registry uses `kernel.canonical_repo: atc-shivacore` and marks that repository canonical, while the repository's own README limits it to support/specification/governance and identifies the kernel implementation under GlobusOS. The likely defect is an overloaded `canonical`/capability meaning (specification authority versus implementation ownership); it must not be described as proof that the kernel implementation is duplicated.
 
 ## Exact live evidence
 
@@ -43,7 +43,7 @@ The current ecosystem README also embeds the abbreviated text `HEAD 9472b4c` bes
 
 ## Required normative correction
 
-Proposed target ownership, pending formal standards ratification:
+Proposed target ownership, pending formal standards ratification. The current review did not identify an existing dedicated SCR for this ShivaCore ownership distinction; do not reuse SCR-0131, whose scope is the post-SCR-0127 VM/consensus capability ambiguity. The atc-standards owner must allocate the next valid SCR ID through the normative change-control process.
 
 | Capability / repository role | Target |
 |---|---|
@@ -79,4 +79,4 @@ The exact schema must be agreed by the registry owner before implementation. Do 
 
 ## Status
 
-**G1: BLOCKED_PENDING_STANDARDS_RATIFICATION.** The ownership contradiction is proven from current repository content. The proposed mapping is evidence-supported but remains a candidate until the normative standards owner ratifies it.
+**G1: BLOCKED_PENDING_SHIVACORE_SCR_AND_STANDARDS_RATIFICATION.** The mismatch between registry role labels and implementation ownership declarations is proven from current repository content. The proposed implementation/support split is evidence-supported but remains a candidate until the normative standards owner ratifies it.
