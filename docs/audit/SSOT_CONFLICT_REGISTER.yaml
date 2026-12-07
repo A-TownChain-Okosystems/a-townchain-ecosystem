@@ -79,3 +79,18 @@ conflicts:
       - "Registry blob 81cb6898001804d9a1c774e302cf39248d7860fc: vm_runtime points to a-townchain; vm_specification separately points to atc-vm"
       - "atc-standards/change-requests/SCR-0131.md blob cdf2ffb297357e1d3e14f733ccba82c779154020: explicitly defines this as semantic ownership ambiguity and requires owner decision plus §9 approval"
       - "Earlier audit statement that vm_runtime.canonical_repo=atc-vm is withdrawn as factually incorrect"
+
+  - id: "SSOT-007"
+    domain: "VM/consensus monorepo migration provenance and legacy ownership references"
+    severity: "P1"
+    source_a: "atc-standards/registry/repositories.yaml migration notes"
+    source_a_claim: "2026-09-17 VM and consensus subtree migration attributed to SCR-0127"
+    source_b: "a-townchain PR #22 and atc-standards/change-requests/SCR-0127.md"
+    source_b_claim: "Merged PR #22 title references SCR-0126; current SCR-0127 is an Architecture Layer & Sublayer Acceptance Standard proposal dated 2026-10-15, not the migration authorization"
+    canonical_resolution_candidate: "Standards owner must identify the valid migration authorization, correct provenance references through governance, and reconcile pre-migration SCR-0080/SCR-0081 claims with post-migration registry roles"
+    status: "BLOCKED_PENDING_STANDARDS_OWNER_PROVENANCE_DECISION"
+    additional_evidence:
+      - "a-townchain PR #22 merged 2026-09-17 at 1056601ed8bf068077934d46d8da1229cbac8e04; PR body documents 13 git-subtree imports and full history"
+      - "atc-standards/change-requests/SCR-0126.md blob 0986b4b001b0680d62201b3187c08c6e8097a7fa is Determinism-Gate-Remediation, not monorepo migration approval"
+      - "atc-standards/change-requests/SCR-0127.md blob bfa77cfed647b99373729877de3cfb598364564d is Architecture Layer & Sublayer Acceptance proposal"
+      - "SCR-0080 blob 04af848cee842e934f701b7822f0c7044465ba17 and SCR-0081 blob d22ce3b65f334a707ae463f21410f70a5ce0cf88 preserve pre-migration ownership statements"
