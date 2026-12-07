@@ -363,3 +363,36 @@ Next remediation order:
 7. Re-run every required workflow on the final head SHA and record job-level evidence before changing the PR from Draft.
 
 No implementation, standard, configuration, or main-branch change is claimed by this addendum. All findings above are observations from the named run IDs and must be revalidated after remediation.
+
+
+## 15. Follow-up root-cause refinement — integration target and current-head CI
+
+### 15.1 Ecosystem integration crate is present but intentionally non-buildable
+
+The earlier wording "package selector does not match any packages" is accurate for the workflow command, but incomplete as a root-cause statement.
+
+Evidence from the current audit branch:
+- Root `Cargo.toml` explicitly excludes `integration` from the root workspace.
+- `components/a-townchain/ecosystem/integration/Cargo.toml` declares package `atc-ecosystem-integration`.
+- That manifest contains a path dependency on `../../modules/atc-blockchain/kernel` and explicitly documents that this target was deleted on 2026-11-14.
+- The integration crate also describes its node and SDK path dependencies.
+
+Therefore, merely changing `cargo test -p atc-ecosystem-integration` to `cargo test --manifest-path ...` would not repair the crate: Cargo would then reach a known missing path dependency. The proper remediation is to reconcile the integration contract with canonical node/SDK ownership and the actual supported execution path, then either restore a valid integration test using canonical dependencies or keep the test target explicitly BLOCKED with a non-misleading gate. Do not recreate the deleted duplicate blockchain crate.
+
+### 15.2 Current PR head checks
+
+After this audit update, GitHub started a new workflow set on head `92682c6da142ec4c2ae636bf6a1d39076860cfb0`:
+- Repository Governance run `47831157952`: success
+- Security Assurance run `47831157956`: success
+- Blockchain Core Integration run `47831157819`: failure
+- Determinism Gate run `47831157829`: failure
+- ATC Test Suite run `47831157965`: failure
+- Ecosystem Integration run `47831157806`: failure
+- Ecosystem Release Readiness run `47831158021`: in progress at observation time
+- CodeQL run `47831158193`: in progress at observation time
+
+These are the first checks observed on the updated audit head. Do not transfer conclusions from the previous head's completed runs to this head; collect final job results before any merge decision.
+
+### 15.3 Corrective boundary
+
+This is a documentation/control-plane repository. Its validators must verify canonical repositories and integration contracts without requiring duplicate implementation directories or manufacturing packages to satisfy hard-coded lists. The integration crate remains a real source artifact, but its declared deleted dependency means it is not presently a valid executable integration test.
