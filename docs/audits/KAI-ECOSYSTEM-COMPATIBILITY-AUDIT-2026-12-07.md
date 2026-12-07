@@ -1,0 +1,247 @@
+# KAI / A-TownChain Ecosystem Compatibility Audit
+
+- **Audit date:** 2026-12-07
+- **Status:** `BLOCKED` — architecture is a viable target model, but end-to-end compatibility is not demonstrated.
+- **Scope:** architecture, normative specifications, implementation logic, configuration, repository ownership, CI and integration evidence.
+- **Evidence policy:** findings below are tied to the repository HEADs and workflow runs listed in this document. They are an audit snapshot, not a claim that those refs remain current after this audit.
+- **Change policy:** this audit documents findings only. No component implementation, standard, configuration, or main branch was changed as part of the audit.
+
+## 1. Executive decision
+
+The KAI architecture is structurally coherent as a target architecture: ShivaCore is the kernel/TCB, GlobusOS provides operating-system services, A-TownChain owns L1, ATC-VM is the canonical execution engine, ATCLang is the language/compiler layer, Aurora-AI provides AI capabilities, and Genesis Engine owns the creation/simulation domain. `atc-standards` is the normative standards source of truth; `a-townchain-ecosystem` is the integration, governance and evidence control plane.
+
+However, the live repository evidence reviewed on 2026-12-07 does **not** establish a fully interoperable, bootable, end-to-end ecosystem. Material blockers exist in normative protocol agreement, Genesis/configuration consistency, node-to-VM execution, repository ownership, and integration CI.
+
+**Release decision: BLOCKED.** Do not describe the whole ecosystem as integrated, E2E verified, or production-ready until the acceptance gates in section 9 pass with exact commit, test and artifact evidence.
+
+## 2. Repository inventory and source-of-truth boundaries
+
+The GitHub organization inventory returned 33 repositories: 26 non-archived and 7 archived. All listed repositories use `main` as their default branch at inventory time.
+
+| Domain | Intended canonical owner / boundary |
+|---|---|
+| Normative standards | `atc-standards` |
+| Integration, governance and evidence | `a-townchain-ecosystem` |
+| ShivaCore kernel implementation | `globus-os/modules/atc-shivacore/kernel/` |
+| GlobusOS | `globus-os` |
+| A-TownChain L1 / node / state | `a-townchain` |
+| ATC-VM | `a-townchain/components/vm` |
+| ATCLang | `atclang` |
+| Aurora-AI | `aurora-ai` |
+| Genesis Engine | `genesis-engine` |
+| OS installer/build/deployment output | `a-townchain-os` |
+
+The repository inventory also contains separate repositories named `atc-shivacore`, `atc-vm` and `atc-node`. Their existence must not be interpreted as proof that they are canonical. Their status must be reconciled against the normative ownership registry and actual import/dependency paths. In particular, the audit found a conflicting `atc-node` canonical-source statement in the in-repository node README (see section 6).
+
+## 3. Evidence baseline: repository HEADs
+
+The following latest commit search results were obtained for the repositories central to this audit. These are the evidence anchors used for this snapshot.
+
+| Repository | HEAD SHA |
+|---|---|
+| `atc-standards` | `5ef28537b8d076dd9548b86ca53819d869a34d1a` |
+| `globus-os` | `95bce804be58e6e7a471284a850a4f128b347d0c` |
+| `a-townchain` | `bd79758a6045bef09472e2dc1fce98551f15fb04` |
+| `atc-vm` | `21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0` |
+| `atclang` | `516482abbfa93196ed44ed4c718d63ca43654d5f` |
+| `aurora-ai` | `e05b172b9fe65a5fd7b5e27f8c77558422e67cf6` |
+| `genesis-engine` | `3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef` |
+| `a-townchain-os` | `8dbbb5ddfad1c170b30f3307fd9a646426d05b97` |
+| `atc-node` | `821d049efc5b592e4728b36b64038d4ce5e7d2c6` |
+| `a-townchain-ecosystem` | `19e1f4a7660bec84a97416258b96d3e85b0c49b8` |
+
+Repository commit references:
+- [atc-standards](https://github.com/A-TownChain-Okosystems/atc-standards/commit/5ef28537b8d076dd9548b86ca53819d869a34d1a)
+- [globus-os](https://github.com/A-TownChain-Okosystems/globus-os/commit/95bce804be58e6e7a471284a850a4f128b347d0c)
+- [a-townchain](https://github.com/A-TownChain-Okosystems/a-townchain/commit/bd79758a6045bef09472e2dc1fce98551f15fb04)
+- [atc-vm](https://github.com/A-TownChain-Okosystems/atc-vm/commit/21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0)
+- [atclang](https://github.com/A-TownChain-Okosystems/atclang/commit/516482abbfa93196ed44ed4c718d63ca43654d5f)
+- [aurora-ai](https://github.com/A-TownChain-Okosystems/aurora-ai/commit/e05b172b9fe65a5fd7b5e27f8c77558422e67cf6)
+- [genesis-engine](https://github.com/A-TownChain-Okosystems/genesis-engine/commit/3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef)
+- [a-townchain-os](https://github.com/A-TownChain-Okosystems/a-townchain-os/commit/8dbbb5ddfad1c170b30f3307fd9a646426d05b97)
+- [atc-node](https://github.com/A-TownChain-Okosystems/atc-node/commit/821d049efc5b592e4728b36b64038d4ce5e7d2c6)
+- [a-townchain-ecosystem](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/commit/19e1f4a7660bec84a97416258b96d3e85b0c49b8)
+
+## 4. P0 — normative transaction and cryptography conflict
+
+The reviewed standards contain a material conflict:
+
+| Property | Frozen ATC-STD-600 v1.3.0 | ATC-PROTO-TX-001 v1.0.0 |
+|---|---|---|
+| Status | Approved / Frozen | Draft |
+| Signature scheme | Ed25519 | secp256k1 ECDSA |
+| Amount width | u64 | u128 |
+| Public-key representation | Ed25519 key | 33-byte SEC1 key |
+| Signature representation | Ed25519 signature | 64-byte ECDSA signature |
+| Hash/domain details | Legacy contract | SHA-256 / TX-DOMAIN-V2 |
+
+The newer transaction direction cannot silently supersede a frozen approved standard while the registry still declares the frozen standard normative. This affects transaction serialization, wallet signing, SDK encoding, node validation, replay protection, amount range and cross-client consensus.
+
+The wallet protocol `ATC-PROTO-WALLET-001` is also still marked Draft in the reviewed specification set. Therefore, a single ratified wallet-to-node transaction contract is not established by this evidence.
+
+**Required resolution:**
+1. Record a formal standards decision identifying the one normative L1 transaction profile.
+2. Explicitly supersede or amend conflicting frozen standards through the standards governance process; do not leave two active interpretations.
+3. Define exact canonical byte encoding, chain/domain separation, key/signature lengths, low-S rule, amount width, endianness, nonce/replay semantics and error behavior.
+4. Publish language-independent positive and negative conformance vectors.
+5. Demonstrate identical accept/reject and decoded transaction results in Rust node, wallet, SDK and any reference implementation.
+6. Only then mark the selected contract ratified and update the protocol registry.
+
+## 5. P0 — Genesis and economic configuration divergence
+
+The reviewed ShivaCore service-space Genesis implementation contains values that do not match the current target chain configuration:
+
+| Parameter | Reviewed implementation | Current target contract |
+|---|---:|---:|
+| Chain ID | 658467 | 658467 |
+| Block time | 3 seconds | 360 seconds |
+| Amount representation | u64 | u128 |
+| Decimal places | 8 | 18 |
+| Genesis digest | FNV-based test/helper approach | Cryptographic, canonical digest required |
+| Quorum representation | floating-point 0.667 | Deterministic integer/fraction rule required |
+
+Additional reviewed implementation details:
+- `GenesisAllocation.amount` is u64.
+- The implementation comments describe 1 ATC as 10^8 base units.
+- The current target uses 10^18 base units.
+- `BridgeBlock.total_fees` is u64.
+
+These are consensus-sensitive configuration values. If separate nodes derive different genesis bytes, amounts, parameters or genesis hashes, they can initialize incompatible chains.
+
+**Required resolution:**
+- Define one versioned, canonical chain/genesis configuration in the normative source of truth.
+- Use explicit integer widths and units in every consensus-facing structure.
+- Define canonical serialization and cryptographic genesis/state digest algorithms.
+- Eliminate floating-point consensus parameters.
+- Add a genesis fingerprint test that compares all node/client implementations byte-for-byte.
+- Reject startup when the configured chain fingerprint differs from the expected network fingerprint.
+
+Source reviewed: `globus-os/modules/atc-shivacore/service_space/src/genesis.rs` at the GlobusOS HEAD listed in section 3.
+
+## 6. P0/P1 — Node, VM and repository ownership boundaries
+
+### 6.1 Node execution path
+
+The reviewed node architecture and source evidence indicate a devnet-oriented consensus loop, but do not establish the complete production execution path. The reviewed implementation evidence includes:
+- consensus loop operating with an empty transaction list in the relevant path;
+- no demonstrated complete transaction RPC → mempool → block execution → state commit → persistent finality path;
+- no demonstrated direct linkage of the canonical `a-townchain/components/vm` into the node execution path;
+- no demonstrated persistent, independently verifiable finality proof in the complete E2E flow.
+
+This is an integration gap, not proof that every individual subsystem is absent.
+
+**Required resolution:** prove a single deterministic path from signed wallet transaction through node admission, mempool, block construction, VM execution, state-root calculation, durable commit, consensus finality and restart recovery.
+
+### 6.2 Node ownership contradiction
+
+The governance registry identifies `a-townchain/components/node` as the intended canonical location and `atc-node` as migrated. However, the reviewed README under `a-townchain/components/node` still describes `atc-node` as canonical. The repository inventory also shows `atc-node` as a non-archived repository.
+
+**Required resolution:**
+- Make the standards ownership registry authoritative.
+- Correct the README and any Cargo/workspace/import references.
+- Decide whether `atc-node` is frozen, archived, or retained only as a migration source.
+- Add an automated ownership check preventing new canonical code from being added to a retired location.
+
+### 6.3 VM ownership
+
+The intended canonical VM is `a-townchain/components/vm`; the separate `atc-vm` repository is not to become a competing implementation. The compatibility gate must prove the canonical VM is the runtime actually invoked by the node, rather than relying on matching names, documentation or standalone unit tests.
+
+## 7. P1 — Recovery specification drift
+
+The reviewed `globus-os/docs/identity/SPEC-RECOVERY-001.md` still describes legacy Ed25519 transaction signing and u64 amount fields. Those statements conflict with the newer secp256k1/u128 transaction direction.
+
+**Required resolution:** classify every cryptographic field in the recovery document as either (a) account/key recovery, (b) wallet authentication, or (c) L1 transaction signing. Do not conflate these roles. Update the recovery contract only after the normative transaction profile is decided. Add schema/version and migration compatibility tests.
+
+## 8. CI and integration evidence observed
+
+Workflow results are evidence about the exact run/commit, not a blanket statement about the current state of a repository.
+
+### 8.1 Ecosystem integration workflow — 2026-12-07
+
+Repository: `a-townchain-ecosystem`
+
+| Workflow run | Failed job / step | Observed error |
+|---|---|---|
+| [47769497901](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497901) | Ecosystem contract tests / Run integration crate | `package ID specification atc-ecosystem-integration did not match any packages` |
+| [47769497885](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497885) | persistent-atc-node-multi-process-e2e | `no test target named persistent_multi_node_consensus_e2e` |
+| [47769497885](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497885) | wallet-node-process-e2e | `no test target named wallet_node_process_e2e` |
+| [47769497885](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497885) | tx-block-reward-state-finality-e2e | `no test target named l1_transaction_lifecycle_e2e` |
+| [47769497928](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497928) | aurora-tests | npm test/build failed |
+| [47769497928](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47769497928) | a-townchain-python | scoped Ruff check failed |
+
+The first four failures are concrete workflow-to-workspace/test-target mismatches. They mean the intended integration tests were not run successfully; they do not prove that the underlying feature logic itself failed.
+
+### 8.2 A-TownChain CI
+
+Observed workflow runs:
+- [44741687171](https://github.com/A-TownChain-Okosystems/a-townchain/actions/runs/44741687171): locked Cargo checks failed in `atc-mining` and `atc-node` algorithm integration jobs.
+- [44741687199](https://github.com/A-TownChain-Okosystems/a-townchain/actions/runs/44741687199): npm test/build and pytest failed; wallet Cargo job succeeded; consensus-boundary and evidence-binding jobs were skipped.
+
+### 8.3 Aurora-AI CI
+
+Observed workflow runs:
+- [45129307422](https://github.com/A-TownChain-Okosystems/aurora-ai/actions/runs/45129307422): Rust and Python jobs succeeded; Node job failed. The log shows Vitest worker startup errors, including `TypeError: Cannot read properties of undefined (reading 'bind')` and seven unhandled errors.
+- [45129307501](https://github.com/A-TownChain-Okosystems/aurora-ai/actions/runs/45129307501): npm test/build and the evidence-binding pytest job failed; Rust job succeeded.
+
+The Vitest failure is currently classified as a test-runner/environment failure until the root cause is isolated. It must not be reported as a proven Aurora inference/runtime defect.
+
+### 8.4 Other component workflows
+
+The sampled ecosystem workflow showed successful jobs for ATCLang quality, ShivaCore tests and Genesis Engine checks, while Aurora tests and the scoped A-TownChain Python check failed. A successful component job is not an E2E integration proof.
+
+No matching push workflow run was returned for the sampled Genesis Engine HEAD in the query used for this audit. This is **missing evidence**, not proof that Genesis has no CI.
+
+## 9. Required integration gates and acceptance criteria
+
+| Gate | Required evidence | Acceptance condition |
+|---|---|---|
+| G0 — Ownership / SSOT | Registry, repository inventory, import/workspace graph | One canonical owner per implementation; no active contradictory ownership |
+| G1 — Protocol contract | Ratified specs, canonical encoders, conformance vectors | Wallet, SDK, node and reference decoder agree byte-for-byte |
+| G2 — Genesis / configuration | Versioned config, canonical digest, startup validation | All nodes derive identical genesis and chain fingerprint |
+| G3 — VM integration | Node dependency graph and execution tests | Node invokes canonical VM; no alternate runtime implementation |
+| G4 — L1 lifecycle | RPC, mempool, block, execution, state-root, durable commit | Signed transaction changes persisted state deterministically |
+| G5 — Consensus / recovery | Multi-process or multi-host tests, signed votes, finality proof, restart | Nodes agree on finalized state and recover without divergence |
+| G6 — Ecosystem E2E | Reproducible integrated environment and artifact provenance | Required cross-component flows pass on pinned SHAs |
+| G7 — Release | Security, determinism, E2E, provenance and release review | All mandatory gates pass; no unresolved P0 |
+
+Status vocabulary must remain precise:
+- `IMPLEMENTED`: source implementation exists.
+- `TESTED`: named tests pass on a stated SHA.
+- `CI_VERIFIED`: required CI jobs pass on a stated SHA.
+- `E2E_VERIFIED`: complete integration scenario passes on pinned SHAs.
+- `VERIFIED`: all applicable acceptance evidence is complete and reviewed.
+- `RESIDUAL`: known limitation with owner and mitigation.
+- `BLOCKED`: acceptance criteria are not met.
+- `EXCLUDED`: explicitly out of scope with rationale.
+
+Green CI alone must never promote a capability to `E2E_VERIFIED` or `VERIFIED`.
+
+## 10. Remediation sequence
+
+1. **Freeze scope, not development forever:** no new duplicate protocol/runtime implementation while the contracts are reconciled.
+2. **Resolve G0 ownership:** settle `atc-node`, `atc-vm` and ShivaCore repository status; update registry and stale README references.
+3. **Resolve G1 transaction standard:** formally decide Ed25519/u64 versus secp256k1/u128; update all dependent specifications only after ratification.
+4. **Resolve G2 genesis contract:** align block time, decimal scale, amount types, digest and deterministic quorum parameters.
+5. **Resolve G3/G4 node execution:** link the canonical VM and complete transaction-to-persistent-state lifecycle.
+6. **Repair CI invocation:** make Cargo package selectors and named test targets match actual workspace manifests and test declarations. Do not weaken or remove intended gates merely to turn CI green.
+7. **Repair Aurora test environment:** isolate the Vitest worker startup root cause and restore meaningful test execution; separately repair evidence-binding tests.
+8. **Run G5/G6:** multi-node consensus, finality, restart/recovery and full ecosystem E2E on exact pinned SHAs.
+9. **Publish a new audit snapshot:** record source SHA, changed paths, test run/job/step, logs, artifacts and SHA-256 digests.
+
+## 11. Risks and non-claims
+
+- This document does not claim that every repository, file or workflow in all 33 repositories has been exhaustively audited. The deep technical review focused on the core repositories and concrete integration evidence described above.
+- This document does not claim that a missing workflow result means no workflow exists.
+- This document does not claim that a failing test invocation proves the feature implementation is defective; some failures are invalid package/test-target selectors.
+- No production readiness, full hardware compatibility, complete security assurance, or E2E verification is claimed.
+- All findings must be revalidated against current default-branch HEADs before implementation changes or release decisions.
+
+## 12. Audit change record
+
+- Central documentation location: `a-townchain-ecosystem/docs/audits/`.
+- This audit is governance/evidence documentation only.
+- Component implementations and normative standards were not modified by this audit.
+- The audit branch is intended for review; merge only after documentation review and any required evidence corrections.
+
+---
+**Final assessment:** KAI has a coherent architectural direction, but the ecosystem is not yet demonstrated as one interoperable system. The highest-value work is to resolve normative transaction and Genesis conflicts, enforce single ownership, complete the canonical node-to-VM-to-state path, and make the integration gates execute real tests rather than invalid package/test selectors.
