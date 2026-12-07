@@ -166,7 +166,7 @@ class TestMarketplaceContract:
         assert d["token_id"] == fx.tid
 
         # get_listings / get_listing / get_token_listing
-        assert any(listing["listing_id"] == lid for listing in m.get_listings())
+        assert any(l["listing_id"] == lid for l in m.get_listings())
         assert m.get_listing(lid)["listing_id"] == lid
         assert m.get_token_listing(fx.tid)["listing_id"] == lid
 
@@ -214,8 +214,8 @@ class TestBattleEngine:
         gc = _load("contracts/genesis_chronicles_contract.py")
         be = _load("engine/battle_engine.py")
         contract = gc.GenesisChroniclesContract()
-        contract.mint("alice", element="NEON")
-        contract.mint("bob", element="PYRO")["genesis_chronicles"]
+        a = contract.mint("alice", element="NEON")["genesis_chronicles"]
+        b = contract.mint("bob", element="PYRO")["genesis_chronicles"]
 
         engine = be.BattleEngine(seed="deterministic-test")
         move = be.Move(name="Neon-Blast", element=be.Element.NEON, power=60, accuracy=0.9, pp=10)
@@ -297,7 +297,7 @@ class TestMarketplaceRoutes:
         lid = res["listing"]["listing_id"]
 
         listings = routes.listings()
-        assert any(listing["listing_id"] == lid for listing in listings["listings"])
+        assert any(l["listing_id"] == lid for l in listings["listings"])
         assert routes.get_listing(lid)["listing_id"] == lid
         assert routes.token_listing(fx.tid)["listing_id"] == lid
 
