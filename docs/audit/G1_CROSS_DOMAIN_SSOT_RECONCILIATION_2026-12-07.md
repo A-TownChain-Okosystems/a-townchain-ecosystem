@@ -30,18 +30,19 @@ SCR-0131 already records these exact questions and defines the required owner-re
 The registry also records `wallet.canonical_repo: a-townchain` and `atc-wallet` as `canonical: false`, `status: archived`, migrated to `a-townchain/components/wallet`.
 
 
-### Migration provenance and legacy ownership references
+### Migration provenance and SCR-ID collision
 
-A further provenance defect was found while validating SCR-0131:
+A further provenance defect was found while validating SCR-0131. The identifiers used by the migration records do not resolve consistently in the normative standards repository:
 
-- `atc-standards/registry/repositories.yaml` describes the 2026-09-17 VM/consensus subtree migration as **SCR-0127**.
-- The actual merged migration is `a-townchain` PR #22, titled `feat(migration): A-TownChain Blockchain-Monorepo — 13 Komponenten via git subtree (SCR-0126)`. It merged on 2026-09-17 at merge commit `1056601ed8bf068077934d46d8da1229cbac8e04`; the PR body says 13 components were imported with `git subtree` and full history.
-- The current `atc-standards/change-requests/SCR-0127.md` is instead the Architecture Layer & Sublayer Acceptance Standard proposal dated 2026-10-15. It is not the September monorepo migration authorization.
-- `SCR-0080` still records `vm_runtime=atc-vm` and `consensus=atc-algorithm` as canonical; `SCR-0081` records consensus canonical as `atc-algorithm`. Those are pre-migration ownership statements and must be treated as historical until reconciled with the merged subtree PR and current registry.
-- The monorepo component READMEs retain the old canonical-implementation wording. For VM, the monorepo and standalone README blobs are identical (`2c2994b8a1ee71f766cd54af320c83023c738b73`); for algorithm, the same is true (`ba10d755a88c4492336dae08c5adaf479d45f5a8`). This establishes documentation drift, not source-code identity or migration completeness.
+- `a-townchain` PR #22 merged on 2026-09-17 at `1056601ed8bf068077934d46d8da1229cbac8e04`. Its title labels the migration `(SCR-0126)` and its body describes the initial import of 13 components using history-preserving `git subtree`.
+- The current `atc-standards/change-requests/SCR-0126.md` is a Determinism-Gate-Remediation proposal dated 2026-09-15. It is not the blockchain monorepo migration authorization.
+- The subsequent `a-townchain` Issue #64 is titled `SCR-0127: Resolve missing canonical components/contracts migration`. Its comments document the 2026-10-07 contracts subtree import, the component reconciliation, and the 7 ARCHIVE / 6 FREEZE / 0 DELETE disposition.
+- The current `atc-standards/change-requests/SCR-0127.md` is instead the Architecture Layer & Sublayer Acceptance Standard proposal dated 2026-10-15. It is not the migration/decommission SCR described by Issue #64.
+- The current `a-townchain/MIGRATION_MANIFEST.yaml` records the 2026-09-17 import, the 2026-10-07 contracts follow-up, and references SCR-0127 for decommission. Thus `SCR-0127` resolves to different subjects in `a-townchain` migration records and `atc-standards` normative change control. This is an identifier collision / cross-repository governance provenance failure, not merely a typo.
+- `SCR-0080` and `SCR-0081` preserve pre-migration ownership statements (`vm_runtime=atc-vm`, `consensus=atc-algorithm`). These must be treated as historical inputs, not silently override the later migration records and registry.
+- The monorepo component READMEs retain old canonical-implementation wording. VM monorepo and standalone README blobs are identical (`2c2994b8a1ee71f766cd54af320c83023c738b73`); algorithm README blobs are identical (`ba10d755a88c4492336dae08c5adaf479d45f5a8`). This establishes documentation drift, not source-code identity or migration completeness.
 
-**Disposition:** the registry's SCR reference is incorrect or at minimum unsubstantiated; SCR-0131 must cite the exact migration authorization and distinguish SCR-0126, SCR-0127, and PR #22. Do not edit the normative registry or SCRs until the standards owner approves the correction. The merged PR proves the subtree import operation, but not that current implementation behavior, tests, release ownership, or conformance were fully reconciled.
-
+**Disposition:** block SCR-0131 closure and any registry edit until the standards owner resolves the SCR-ID collision, identifies the authoritative migration/decommission decision record, and records the cross-repository reference mapping. Do not silently rename either SCR. The merged PR and Issue #64 provide migration execution evidence, but do not by themselves prove that all current runtime behavior, tests, release ownership, and conformance are reconciled.
 ### ATC-VM
 
 - `a-townchain` main: `bd79758a6045bef09472e2dc1fce98551f15fb04`.
