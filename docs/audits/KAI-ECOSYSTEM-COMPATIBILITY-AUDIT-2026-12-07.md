@@ -245,3 +245,61 @@ Green CI alone must never promote a capability to `E2E_VERIFIED` or `VERIFIED`.
 
 ---
 **Final assessment:** KAI has a coherent architectural direction, but the ecosystem is not yet demonstrated as one interoperable system. The highest-value work is to resolve normative transaction and Genesis conflicts, enforce single ownership, complete the canonical node-to-VM-to-state path, and make the integration gates execute real tests rather than invalid package/test selectors.
+
+
+## 13. CI failure root-cause addendum — PR #271 validation snapshot
+
+The audit PR itself triggered new workflow runs on head `453bf0db4e661bdf8077170d4b3042dc74e1532b`. The results below were inspected directly from the failed job logs on 2026-12-07. They are distinct from the earlier baseline runs in section 8.
+
+### 13.1 Blockchain Core Integration — run 47824509572
+
+Run: [47824509572](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47824509572)
+
+Observed failures:
+- `atc-sdk`: workflow manifest `components/atc-sdk/Cargo.toml` does not exist. The repository tree contains SDK manifests under `components/a-townchain/components/sdk/Cargo.toml` and nested modules; the workflow path is not a valid root manifest.
+- `atc-indexer`: workflow manifest `components/atc-indexer/Cargo.toml` does not exist; no matching canonical indexer Cargo manifest was found in the audited tree.
+- Canonical VM, governance, node and mining jobs fail at `cargo fmt -- --check` because tracked Rust files are not rustfmt-clean. Examples include VM tests under `components/a-townchain/components/vm/tests/`, governance files under `components/a-townchain/modules/atc-governance/src/`, node files under `components/atc-node/src/`, and mining files under `components/atc-mining/src/`.
+- Because the Format step fails, Check, Test and Clippy are skipped in those matrix jobs. Therefore this run does not provide compile, test or lint evidence for those crates.
+
+Classification:
+- Invalid SDK/indexer manifest selectors: workflow configuration / repository inventory mismatch.
+- Rustfmt differences: source formatting failures, not demonstrated semantic defects.
+- No implementation behavior should be changed solely to satisfy rustfmt.
+
+### 13.2 Determinism Gate — run 47824510153
+
+Run: [47824510153](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47824510153)
+
+- Python scan reports 43 unallowlisted wall-clock/randomness findings across the scanned `components/a-townchain` tree. Locations include general tooling, knowledge-indexing/CI-triage scripts, Genesis franchise-factory and Genesis Chronicles contract/game modules.
+- Rust scan reports five findings: `tooling/atc-engineering/crates/atc-atclang/src/lib.rs:160`, `atc-maintenance/src/engineering.rs:347`, `atc-maintenance/src/repair.rs:156`, `ai/genesis-engine/modules/atc-genesis-tools/src/lib.rs:20`, and `kernel/atc-shivacore/modules/atc-security/src/rate_limit.rs:22`.
+- The same workflow reports successful byte-identical repeated test output for the Python scan; the source scan alone causes the gate failure.
+
+Classification:
+- The scanner currently traverses broad application/tooling trees, not a precisely defined consensus/TCB scope.
+- Wall-clock use in governance tooling, build/maintenance utilities, game simulation or security rate limiting is not automatically a consensus nondeterminism defect. Each finding requires call-site and execution-boundary review.
+- Do not bulk-allowlist or remove time/randomness APIs. Define deterministic execution boundaries first; then either replace nondeterministic inputs at consensus boundaries with explicit deterministic inputs, or document reviewed non-consensus exclusions with owner, rationale and test evidence.
+
+### 13.3 ATC Test Suite — run 47824509582
+
+Run: [47824509582](https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/actions/runs/47824509582)
+
+- Scoped Ruff check reports one fixable F401 finding: unused `pytest` import in `components/a-townchain/tools/atc-sc-validator/tests/test_contract_registry_gate.py:14`.
+- Aurora AI Studio tests fail before test collection: Vitest cannot start worker processes because Undici throws `TypeError: Cannot read properties of undefined (reading 'bind')`.
+- The Aurora workflow pins Node.js 20, while the locked `undici@8.12.2` package declares `engines.node >=22.19.0`. This is a verified runtime-version mismatch and the leading root cause for the worker startup failure.
+- Aurora production build completes successfully in this run. The build emits chunk-size warnings; those are not the test failure.
+
+Classification:
+- Ruff: simple unused-import cleanup.
+- Aurora: CI runtime configuration is incompatible with the locked dependency engine requirement. Align the workflow Node version with the lockfile (at least 22.19.0) and rerun tests; do not mask the Vitest error or skip the tests.
+- Build chunk-size warnings are optimization follow-up, not a release blocker by themselves.
+
+### 13.4 Required remediation before merge
+
+1. Correct or remove the invalid Cargo matrix entries only after the canonical SDK and indexer ownership/manifests are confirmed. Do not invent a manifest for an unimplemented indexer.
+2. Run rustfmt on the identified canonical crates and commit formatting-only changes separately from semantic changes; then rerun fmt, check, test and clippy.
+3. Fix the unused Ruff import and rerun the scoped Ruff gate.
+4. Align the Aurora CI Node runtime with the lockfile's `undici@8.12.2` engine requirement and rerun Vitest plus build.
+5. Refine the determinism gate scope around explicitly deterministic consensus/TCB code. Review every reported call site and preserve fail-closed behavior for actual consensus execution.
+6. Re-run all affected workflows on the resulting head SHA. A successful documentation check does not substitute for these component gates.
+
+**Merge status:** PR #271 remains Draft and unmerged. This addendum documents observed CI causes; it does not mark any remediation complete.
