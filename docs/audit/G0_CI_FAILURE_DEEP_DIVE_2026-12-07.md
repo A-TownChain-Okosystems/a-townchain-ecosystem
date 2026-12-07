@@ -59,9 +59,10 @@ atc-contracts run 44741931581, job 136307480961, runs markdownlint against all M
 ### 4. Genuine Ruff defects
 
 genesis-chronicles run 44054234516, job 133939326685, reports four Ruff findings in tests/test_contract_suite.py:
-- F841: unused local variables a and b (around lines 217–218)
-- E741: ambiguous variable name l (around line 300)
-- One additional Ruff finding in the same file is present in the full diagnostic output and must be retained when preparing the patch.
+- E741: ambiguous variable name l at approximately lines 169 and 300
+- F841: unused local variables a and b at approximately lines 217–218
+
+These four diagnostics account for the complete Ruff failure reported by the job.
 
 The ecosystem mirror's Python gate reports F401 for an unused pytest import in tools/atc-sc-validator/tests/test_contract_registry_gate.py.
 
