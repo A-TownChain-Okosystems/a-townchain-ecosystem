@@ -14,9 +14,9 @@ The initial pass identifies concrete, evidence-backed blockers:
 
 1. Transaction-signature contract contradiction: frozen ATC-STD-600 v1.3.0 §5.2 explicitly specifies Ed25519; open P0 issues request a governed TX/Account secp256k1 contract.
 2. ShivaCore ownership mismatch: the ecosystem README identifies globus-os as the canonical kernel implementation, while ARCHITECTURE.md still lists atc-shivacore as a primary L0 repository.
-3. ATC-VM ownership mismatch: README identifies a-townchain/components/vm, while ARCHITECTURE.md lists atc-vm.
-4. Algorithm ownership mismatch: README identifies a-townchain/components/algorithm, while ARCHITECTURE.md lists atc-algorithm.
-5. Archived wallet remains in architecture mapping without a resolved successor statement.
+3. VM role ambiguity: the standards registry separates `vm_specification` (`atc-vm`) from `vm_runtime` (`a-townchain/components/vm`), while architecture/legacy README references do not consistently label those distinct roles.
+4. Consensus role ambiguity: `consensus_algorithm` (`atc-algorithm`) and `consensus` (`a-townchain/components/algorithm`) require the specification/governance versus implementation distinction already tracked by `atc-standards` SCR-0131.
+5. Archived wallet remains in architecture mapping although the standards registry identifies `a-townchain/components/wallet` as its migration successor; legacy documentation still needs correction.
 6. L1 deterministic runtime, multi-node consensus, persistence and restart recovery remain open verification work.
 7. TCB completion, evidence retrieval completeness, org-wide component census and CI-first gates remain open P0 work.
 
@@ -79,7 +79,7 @@ The ecosystem README and atc-shivacore README state that the active kernel sourc
 
 ### 4.3 VM and algorithm ownership
 
-README and ARCHITECTURE.md disagree on the canonical VM and algorithm repositories. Ratify one source for each domain and align registry, build/test ownership, subtree mirrors and decommission policy. Do not archive repositories or migrate code as part of this audit.
+The standards registry already distinguishes VM specification (`atc-vm`) from VM runtime (`a-townchain/components/vm`). The consensus capability pair remains semantically ambiguous: `consensus_algorithm` points to `atc-algorithm`, while `consensus` identifies the monorepo implementation path. Existing `atc-standards` SCR-0131 explicitly tracks this as a specification/governance-versus-implementation clarification requiring owner decision and §9 approval. Architecture tables and legacy READMEs must label these roles rather than flatten them into one canonical-repository claim. Do not archive repositories, change standards, or migrate code as part of this audit.
 
 ### 4.4 Blockchain runtime
 
