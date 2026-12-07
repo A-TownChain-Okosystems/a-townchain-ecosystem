@@ -5,7 +5,7 @@
 
 | Gate | Work package | Blocking evidence | Exit criterion |
 |---|---|---|---|
-| G0 | 33-repository evidence integrity | Exact refs/heads/main SHA, visibility, archive status, complete pagination, private fleet coverage | All 33 repositories accounted for; inaccessible or partial results explicitly blocked |
+| G0 | 33-repository evidence integrity | Main-ref SHAs captured for 33/33; visibility, archive state, branch protection, workflow/artifact evidence, pagination and private fleet coverage still open | All 33 repositories accounted for with full main SHA; remaining fleet and CI evidence explicit, complete and fail-closed |
 | G1 | SSOT ownership reconciliation | ShivaCore, ATC-VM, ATC-Algorithm, wallet ownership | One ratified implementation SSOT per domain; README, architecture, registry and build ownership agree |
 | G2 | Cryptographic contract | ATC-STD-600 §5.2 vs P0 #53/#31 | Separate TX/Account, Identity and Consensus contracts; deterministic vectors; governed standard lifecycle |
 | G3 | L1 deterministic protocol | P1 a-townchain#70 and ecosystem L1 integration contract | Multi-node deterministic state transition, state-root binding, signed votes, finality, durable persistence and restart recovery |
@@ -23,6 +23,6 @@
 6. Do not close an issue until its acceptance evidence is attached and reviewed.
 7. Do not claim VERIFIED without exact source SHA, workflow evidence, artifact digests and required cross-component tests.
 
-## First execution task
+## First execution task — G0 main-ref snapshot complete
 
-Resolve G0. For every repository, capture refs/heads/main's full SHA using an authoritative ref/commit endpoint; record fetch time, visibility, archived state, branch protection and latest workflow result. The current inventory's candidate commit-search results are explicitly not a substitute for this step.
+All 33 `main` refs were resolved by GitHub compare (`base=main`, `head=main`); each returned `status=identical` and a matching full SHA. The inventory records these as `main_head_sha`. This closes only the main-ref SHA sub-gate. Continue G0 with visibility/private-repository coverage, branch protection, latest workflow runs, artifact digests and pagination completeness. Do not mark the ecosystem VERIFIED.
