@@ -1,0 +1,33 @@
+name: KAI Developer Journal Schema
+on:
+  pull_request:
+    paths:
+      - "docs/development-journal/**"
+      - "scripts/validate_journal_schemas.py"
+      - ".github/workflows/journal-schema.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/development-journal/**"
+      - "scripts/validate_journal_schemas.py"
+      - ".github/workflows/journal-schema.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-migration-registers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Validate migration review batches
+        run: python scripts/validate_journal_schemas.py

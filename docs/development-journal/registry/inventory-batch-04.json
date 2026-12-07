@@ -1,0 +1,265 @@
+{
+  "inventory_version": "KAI-DJ-G2-1",
+  "batch": 4,
+  "repository_count": 7,
+  "generated_at": "2026-12-06",
+  "repositories": [
+    {
+      "repository": "atc-marketplace",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "2e2bc090c982f189566b67af9847043c59f7c103",
+      "tree_sha": "f6b78f7715e77cce90c484390f87b71113991553",
+      "tree_truncated": false,
+      "tree_entries": 121,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "eaf4349c8a254761e1e091baf8b744ddb29a30f4",
+          "size": 324,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "c73e1e7e5c801acbbe417ec90664c4491e7eb7fc",
+          "size": 580,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "ebd23d588c556c2a7d76094270db4ef4ea483037",
+          "size": 1115,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-assets/CHANGELOG.md",
+          "blob_sha": "8651bfd0a19dbb012852b7057248bd2fd080f846",
+          "size": 611,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-dex/CHANGELOG.md",
+          "blob_sha": "bece9b52fc8261f5e33aa503cab800cebfb45e6a",
+          "size": 571,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-compute",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+      "tree_sha": "e140d5a5bc884bd56d037296397c0de879adea94",
+      "tree_truncated": false,
+      "tree_entries": 55,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "fb118fa4f8f1f08d6fb342580c5a3fbf223709be",
+          "size": 320,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "737aa0b1a503b570abbf5a7fcb5f64beb44e5f3a",
+          "size": 547,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "2e66a2c25f8d37b65d4eaf7f6524af7f3c62e09f",
+          "size": 1499,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-standards",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "5ef28537b8d076dd9548b86ca53819d869a34d1a",
+      "tree_sha": "dd208089cf1fccac42d4193647f4e4742eada346",
+      "tree_truncated": false,
+      "tree_entries": 2329,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "dc433673a9adac71ac07a4a51f57e86291aef02e",
+          "size": 93554,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "4715fd8c98b450121511c65baa0c3ab8eb049cbc",
+          "size": 1982,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "97f6f3f972fcae164ec5cd3624c22da031b47dc2",
+          "size": 29590,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "approval/CHANGELOG.md",
+          "blob_sha": "90d49f4c9fef2d86b9455c8a67a2664ddb1b8b30",
+          "size": 2429,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "atc/ATC-81-PROOF_OF_HISTORY.md",
+          "blob_sha": "c6dc010276ecaa224370740c1f199d7de3f1f702",
+          "size": 3004,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "registry/milestones.yaml",
+          "blob_sha": "ae78ba407a9d91bca648c592a3b1ac6d6fec3d6b",
+          "size": 25383,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "registry/standards/ATC-STD-MILESTONE-001.yaml",
+          "blob_sha": "80f6602f37f25e346d9889e406074f25202f5136",
+          "size": 1035,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "schemas/milestone.schema.json",
+          "blob_sha": "acb144c5c90706963dc64edbe517ee4ef1635345",
+          "size": 8441,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/milestone/ATC-STD-MILESTONE-001.md",
+          "blob_sha": "e9f52471d9d2de83da916676e81b656727e29d66",
+          "size": 16982,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/milestone/ATC-STD-MILESTONE-001.metadata.yaml",
+          "blob_sha": "e77988c5dca9a32cc85f2b54447bbe2f841d5234",
+          "size": 677,
+          "classification": "MILESTONE"
+        }
+      ]
+    },
+    {
+      "repository": "atc-vm",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+      "tree_sha": "d60af19553baf4ff88a3098c81a683d77ba7096e",
+      "tree_truncated": false,
+      "tree_entries": 60,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "7bd0bb03034b5fca6ed51ca92d6b30b9a0b4bf8f",
+          "size": 614,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "9c9bd0e787c981c96067a78de77346a9e4a8360e",
+          "size": 581,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "60c6a306175edbd10ac3ad7de1e3ad872cd4a3dc",
+          "size": 395,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-algorithm",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+      "tree_sha": "bce31cbd81b9c4a9dfc65b0b77fcd29727ea4c13",
+      "tree_truncated": false,
+      "tree_entries": 68,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "0be365d9a5600a4d3155d4a5ff6e5dc8c41b52c0",
+          "size": 847,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "f1e31d304692b09b83cfbe4ab43ccad536a1ae6a",
+          "size": 1046,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "2969db041a7f1ae086e8f6ded029d9454aa0056d",
+          "size": 1589,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-zkp",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "a284eeab3dfea29ad4fd56855541978e229e5dbc",
+      "tree_sha": "bdf2db3221ec9cb3b3ebf2a0e04a08333d180d73",
+      "tree_truncated": false,
+      "tree_entries": 91,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "aa92deea2e276afad0c94391a57ba93a193014bc",
+          "size": 405,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "6a0cb01f130ffd5df41e980cf90a478c5aff6173",
+          "size": 421,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "997984850bb4e6d139b181e1f14156219935e5d9",
+          "size": 539,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": ".github",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8",
+      "tree_sha": "9f386bba6f44223612bd992e2d00531ac4747586",
+      "tree_truncated": false,
+      "tree_entries": 182,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "0d37175305ed32bbd887e13696ac36413e1f760b",
+          "size": 3948,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "6f666ed2f37c0010114a66c1ea0655558626af79",
+          "size": 818,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "f20119aa2e0ba4d10835c05acc3c29fa1ab2b228",
+          "size": 650,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    }
+  ]
+}

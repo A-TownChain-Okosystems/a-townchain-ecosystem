@@ -1,0 +1,2276 @@
+{
+  "inventory_version": "KAI-DJ-G2-1",
+  "batch": 1,
+  "repository_count": 6,
+  "generated_at": "2026-12-06",
+  "repositories": [
+    {
+      "repository": "a-townchain-os",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+      "tree_sha": "99fae8f2468c5654309119056c41e50f1a976016",
+      "tree_truncated": false,
+      "tree_entries": 182,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "a9bfdce521cc5edbad9c622053b8c05652dd282e",
+          "size": 704,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "f5fdca03a1308ab0d392114d8381d5b461497ce6",
+          "size": 3079,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "a6f5b583e175f3631306785d53fc0d1b63e3e84a",
+          "size": 3479,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atclang",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "516482abbfa93196ed44ed4c718d63ca43654d5f",
+      "tree_sha": "790d30e9bae6f2e9a4b30ed8bd97bf54f854c055",
+      "tree_truncated": false,
+      "tree_entries": 176,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "567ca5bb08ad2523dfbdd2b3a80f0cb4c78d506c",
+          "size": 4137,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "905f2d403227380819f3688f15a0b1eb09effa78",
+          "size": 2467,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "7976023551fee254449f35fd04c77429685f7b28",
+          "size": 3680,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "docs/history/CLOSURE-REGISTER-2026-09-16.md",
+          "blob_sha": "7ce86e91398e287b3c7de113f5506066326fa40f",
+          "size": 3817,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/history/SPRINTS-2026-09-16.md",
+          "blob_sha": "4694370925a27ee2d60f54d51ab9da2e60321e8e",
+          "size": 2491,
+          "classification": "SPRINT_CLOSURE"
+        }
+      ]
+    },
+    {
+      "repository": "a-townchain-os-docs",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "35aa1492f947249ff680b4e0a42f6c1105c7467e",
+      "tree_sha": "614fc529f6ad7dd4d3640c9d5389dd2a92925d71",
+      "tree_truncated": false,
+      "tree_entries": 6701,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "840a611b582670e768ae8440e8515227d7ca907f",
+          "size": 5328,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "MILESTONES.md",
+          "blob_sha": "45ef37ad08f60bc455e8562710fcde86f6616908",
+          "size": 1853,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "12e0ca02f2253ff53dcf00e6ed58b75cc92c4296",
+          "size": 251,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "SPRINT_ROADMAP.md",
+          "blob_sha": "09bf7fc370f4efd1dbbcb9af8f6f1f8f4a2a72fd",
+          "size": 3335,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "0b21f2a7c79b7e21f651c7c427dc891af8028cca",
+          "size": 1103,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "aistudio/ROADMAP.md",
+          "blob_sha": "cd8f70bba5403c6fda5bc6ba6051e73f7136b705",
+          "size": 8522,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "docs/AGENT_COORDINATION.md",
+          "blob_sha": "dcaf8e654cb50c5833da987ea52eb0749050d573",
+          "size": 35818,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "blob_sha": "844801f9497a541197d5c585e8ee61bc78160d81",
+          "size": 7857,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "docs/STATUS.md",
+          "blob_sha": "ef8501d5da66aa0c00877917e80c7bc243105e5c",
+          "size": 1363,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "docs/archive/kai-os-legacy/MILESTONES.md",
+          "blob_sha": "5d594c5a531ae76e130d7452377b2477e956a6b8",
+          "size": 1051,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/archive/kai-os-legacy/SPRINT_ROADMAP.md",
+          "blob_sha": "f06f6488d6c861340a8c8920252393a92b774878",
+          "size": 21191,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/archive/kai-os-legacy/docs/AGENT_COORDINATION.md",
+          "blob_sha": "52f4d7043d17df3d7792986b8cc5f8c20cf39a4e",
+          "size": 26573,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/.github/changelog-config.json",
+          "blob_sha": "a69663c7042203320a463e068675a45f1d606f8c",
+          "size": 784,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/CHANGELOG.md",
+          "blob_sha": "539b2592e55fc06154e034488db5a6c3d0838bb3",
+          "size": 5606,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-aurora-core/CHANGELOG.md",
+          "blob_sha": "a8ad8d40aa613e5cc0d9b244681282effdd75ff1",
+          "size": 257,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-backend/CHANGELOG.md",
+          "blob_sha": "a17652d474addc83080f64de6943d22e9a46cb4f",
+          "size": 425,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-franchise/CHANGELOG.md",
+          "blob_sha": "bccc8526062bca41db38386888e1fffcec946e9c",
+          "size": 182,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-frontend/CHANGELOG.md",
+          "blob_sha": "b1eaf8113561e4b007e72f238115a361c2bdec35",
+          "size": 426,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-gateway/CHANGELOG.md",
+          "blob_sha": "255473ba03c15af84d507c037dacee140df1b11d",
+          "size": 328,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-gateway/atclang/CHANGELOG.md",
+          "blob_sha": "5d8e5d5c31966dee58ba6e701ec2ff840508d157",
+          "size": 274,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-kernel/CHANGELOG.md",
+          "blob_sha": "4bd49d21afd69b2ce226fbcee43b8593a606a26f",
+          "size": 276,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-shivamon/CHANGELOG.md",
+          "blob_sha": "61a865dfb41981d4a70b248fd7aaa91c1afb9954",
+          "size": 243,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-standards/CHANGELOG.md",
+          "blob_sha": "1f1d23831f342cb68b95399bf035c09ef4ad0f4f",
+          "size": 218,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-stdlib/CHANGELOG.md",
+          "blob_sha": "1a69899310721b001cbf198cff477eb7de8b2d04",
+          "size": 219,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-vm/CHANGELOG.md",
+          "blob_sha": "95ebdebeb7e63362798363c8b085ac540930cd85",
+          "size": 215,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-wallet/CHANGELOG.md",
+          "blob_sha": "b0b307a7a30e557e863af944ec3b82a96af5490b",
+          "size": 219,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atc-whitepaper/CHANGELOG.md",
+          "blob_sha": "23222e7590653192854e09f552fc3305ac1ff19e",
+          "size": 1659,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/monorepo-full/src/modules/atclang/CHANGELOG.md",
+          "blob_sha": "79e7016b2a6fc30d623869b7b9e4fc4850911b4d",
+          "size": 242,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/repos-rescue/archiviert-kai-os-wiki/SPRINT_ROADMAP.md",
+          "blob_sha": "5fca6b895c582d6d4f5fb02f0e5695a2331fea07",
+          "size": 21167,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/archive/repos-rescue/archiviert-kai-os-wiki/docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "ab54bfd9f0da0e5ea0f27af2bd72e52067f65bd8",
+          "size": 3357,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_69_SPRINT_3.3_SECURITY-AUDIT__.md",
+          "blob_sha": "3dd4ae35529c6452382ec5fff25d0b2cd661e1c0",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_70_SPRINT_4.0_VALIDATOR-NODES_.md",
+          "blob_sha": "0517aff67f8dc90330f56a59d5231f2c9c8d8305",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_71_SPRINT_4.0_GENESIS_BLOCK__K.md",
+          "blob_sha": "4db951cddc7643de7b732aeb58021c7000b910e7",
+          "size": 1037,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_72_SPRINT_2.1_ATCLANG_LANGUAGE_.md",
+          "blob_sha": "494db3cce752595a98ade230ff7fad93ad321e4d",
+          "size": 1032,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_73_SPRINT_2.1_ATCLANG_VM_BYTECO.md",
+          "blob_sha": "c6cfacaba0e0adaff5b881e7733191ac83e86a57",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_74_SPRINT_2.1_KONSENS-MODULE__.md",
+          "blob_sha": "9d0cb00f39b21ecc275fe0958711583fa14315f1",
+          "size": 1034,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_75_SPRINT_2.2_TESTNET_HEALTH-CH.md",
+          "blob_sha": "f3910d6b9d180fb60e168b4d878e7e1a4de1b7f5",
+          "size": 1018,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_76_SPRINT_2.3_SMART_CONTRACT_EN.md",
+          "blob_sha": "43e344fed8dfdbd4a958a3426b786b52d1137b7d",
+          "size": 1053,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_77_SPRINT_2.4_EVENTBUS_VS_IPCBU.md",
+          "blob_sha": "c63135a5c2961d05118af8d4dbc21de4b680ac68",
+          "size": 1046,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_78_SPRINT_2.6_VOTING-POWER_SNAP.md",
+          "blob_sha": "dd7c0801ce4bcc0ddead4d60f51fe65f426ec920",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_79_SPRINT_2.7_CI-CD_PIPELINE_RE.md",
+          "blob_sha": "dd66f8a2bd607908e7e38f47c5c1ee6c38cf2e22",
+          "size": 1075,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_80_SPRINT_3.0_AIP-001_AGENT_INT.md",
+          "blob_sha": "0d9e9676bb8307a203d867186a568d12951ed2f6",
+          "size": 1044,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_81_SPRINT_2.1_ATCLANG_STANDARD_.md",
+          "blob_sha": "83584e5ae866ff0edfd0e03c2906060a3571e234",
+          "size": 1038,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_82_SPRINT_2.2_CORE_NODE_PROTOCO.md",
+          "blob_sha": "d0b0ef9d53ed866fd6fa442ee73c6f246e1357b0",
+          "size": 1040,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_83_SPRINT_2.2_INTER-NODE_LATENC.md",
+          "blob_sha": "a7f5ee1a3c48ed873e97393f968bf1ffb51ea976",
+          "size": 1056,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/issues/ISSUE_84_SPRINT_2.2_NETWORK-LEVEL_SHA.md",
+          "blob_sha": "29f2ccc37aae84869346eb9e8428908f9b3b15e9",
+          "size": 1067,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/monorepo-legacy/docs/AGENT_COORDINATION.md",
+          "blob_sha": "f04d4f4ce7e69ae30a950cfa27e44a449d78a125",
+          "size": 27653,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/docs/CLEANUP_LOG.md",
+          "blob_sha": "913d60d7b4f1c620140adaf3cba1f4f7bbaf57c2",
+          "size": 8557,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/atcnet/CHANGELOG.md",
+          "blob_sha": "fe147398cada21cd68632d00e40aabee29658eac",
+          "size": 294,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/contracts/CHANGELOG.md",
+          "blob_sha": "ca1dec05309adc815d8f4246b2e3f3c250ea117c",
+          "size": 293,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/franchise/CHANGELOG.md",
+          "blob_sha": "a5a5f6ee34001ec0464c340c4b626400a8711e1f",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/kernel/CHANGELOG.md",
+          "blob_sha": "fa7cbc905e4d154394bff59a514aca327eaa7075",
+          "size": 310,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/shivamon/CHANGELOG.md",
+          "blob_sha": "1255c07df10456ef86c954c692265448beee6fe1",
+          "size": 272,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/src-legacy/modules/ui/CHANGELOG.md",
+          "blob_sha": "a0a5a14f3c554c5a26f8ac1c7b7285fcbebc2155",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/monorepo-legacy/standards/CHANGELOG.md",
+          "blob_sha": "1f1d23831f342cb68b95399bf035c09ef4ad0f4f",
+          "size": 218,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/project/MILESTONES.md",
+          "blob_sha": "92b32bbd6204a63642495eba52c8b46a90fd21a1",
+          "size": 3863,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/project/SPRINTS.md",
+          "blob_sha": "dbd0513f9784ec1bd0c7251cea691db5b7b66b24",
+          "size": 4565,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "568e4e3bebf399a2b90ef7ad3f69e031343896c9",
+          "size": 3358,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/sprints/SPRINT_3.3_SECURITY_AUDIT.md",
+          "blob_sha": "9575c440646c4213ebc0855f476dab1bc1e2a534",
+          "size": 3321,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/sprints/SPRINT_4.0_MAINNET_LAUNCH.md",
+          "blob_sha": "a8984ea15a08ae3fe962859da9dd29d870e8f92c",
+          "size": 3695,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/standards/ATC-81-PROOF_OF_HISTORY.md",
+          "blob_sha": "c6dc010276ecaa224370740c1f199d7de3f1f702",
+          "size": 3004,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/whitepaper/CHANGELOG.md",
+          "blob_sha": "e5ad94cd790b51cd2c37340ba1efcadc7870c9ce",
+          "size": 706,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/wiki/chapter-71-sprint-audit.md",
+          "blob_sha": "088094a5023537deae4157b6544aff1ac55b1b90",
+          "size": 2668,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/chapter-72-sprint-2-7-testing-cicd.md",
+          "blob_sha": "09341f4b99e836ba0ec7bf84eb3ce5809f25c128",
+          "size": 2099,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/chapter-73-sprint-2-8-testnet.md",
+          "blob_sha": "f3c8607f15c742f78708e3f51e54bab676c89eb3",
+          "size": 1593,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/chapter-74-sprint-3-1-ux-privacy.md",
+          "blob_sha": "6b9bf67fcbeb13702150323d678b1ca1546b7462",
+          "size": 1380,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/chapter-76-sprint-3-3-3-6-alpha-release.md",
+          "blob_sha": "72fe8d4ba2978b545bf725c67ca2407333fab304",
+          "size": 1230,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/chapter-77-sprint-4-0-4-1-mainnet.md",
+          "blob_sha": "82af1e2be50f067e4e0191e06d8a0bf391377f24",
+          "size": 1411,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/atcnet/CHANGELOG.md",
+          "blob_sha": "fe147398cada21cd68632d00e40aabee29658eac",
+          "size": 294,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/contracts/CHANGELOG.md",
+          "blob_sha": "ca1dec05309adc815d8f4246b2e3f3c250ea117c",
+          "size": 293,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/franchise/CHANGELOG.md",
+          "blob_sha": "a5a5f6ee34001ec0464c340c4b626400a8711e1f",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/gateway/CHANGELOG.md",
+          "blob_sha": "5d8e5d5c31966dee58ba6e701ec2ff840508d157",
+          "size": 274,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/kernel/CHANGELOG.md",
+          "blob_sha": "fa7cbc905e4d154394bff59a514aca327eaa7075",
+          "size": 310,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/shivamon/CHANGELOG.md",
+          "blob_sha": "1255c07df10456ef86c954c692265448beee6fe1",
+          "size": 272,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "module-docs/ui/CHANGELOG.md",
+          "blob_sha": "a0a5a14f3c554c5a26f8ac1c7b7285fcbebc2155",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "reports/SPRINT_2.3_2.4_2.7_REPORT.md",
+          "blob_sha": "1d27c6cc99b92318fa8c66a84cb9a53e904efd26",
+          "size": 3339,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "wiki/kai-os/CHANGELOG.md",
+          "blob_sha": "fd44f5af5f64363c7d8e50bcdc34febc6865c567",
+          "size": 6916,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "wiki/kai-os/MILESTONES.md",
+          "blob_sha": "5d594c5a531ae76e130d7452377b2477e956a6b8",
+          "size": 1051,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "wiki/kai-os/SPRINT_ROADMAP.md",
+          "blob_sha": "b9d8a6dceb68039d145ee70c7a43b81b0051877b",
+          "size": 21168,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/AGENT_COORDINATION.md",
+          "blob_sha": "52f4d7043d17df3d7792986b8cc5f8c20cf39a4e",
+          "size": 26573,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_69_SPRINT_3.3_SECURITY-AUDIT__.md",
+          "blob_sha": "3dd4ae35529c6452382ec5fff25d0b2cd661e1c0",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_70_SPRINT_4.0_VALIDATOR-NODES_.md",
+          "blob_sha": "0517aff67f8dc90330f56a59d5231f2c9c8d8305",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_71_SPRINT_4.0_GENESIS_BLOCK__K.md",
+          "blob_sha": "569534a913bbcd2d356d625e756fe5abfbe7d2bb",
+          "size": 1031,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_72_SPRINT_2.1_ATCLANG_LANGUAGE_.md",
+          "blob_sha": "494db3cce752595a98ade230ff7fad93ad321e4d",
+          "size": 1032,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_73_SPRINT_2.1_ATCLANG_VM_BYTECO.md",
+          "blob_sha": "c6cfacaba0e0adaff5b881e7733191ac83e86a57",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_74_SPRINT_2.1_KONSENS-MODULE__.md",
+          "blob_sha": "9d0cb00f39b21ecc275fe0958711583fa14315f1",
+          "size": 1034,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_75_SPRINT_2.2_TESTNET_HEALTH-CH.md",
+          "blob_sha": "f3910d6b9d180fb60e168b4d878e7e1a4de1b7f5",
+          "size": 1018,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_76_SPRINT_2.3_SMART_CONTRACT_EN.md",
+          "blob_sha": "43e344fed8dfdbd4a958a3426b786b52d1137b7d",
+          "size": 1053,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_77_SPRINT_2.4_EVENTBUS_VS_IPCBU.md",
+          "blob_sha": "c63135a5c2961d05118af8d4dbc21de4b680ac68",
+          "size": 1046,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_78_SPRINT_2.6_VOTING-POWER_SNAP.md",
+          "blob_sha": "dd7c0801ce4bcc0ddead4d60f51fe65f426ec920",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_79_SPRINT_2.7_CI-CD_PIPELINE_RE.md",
+          "blob_sha": "dd66f8a2bd607908e7e38f47c5c1ee6c38cf2e22",
+          "size": 1075,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_80_SPRINT_3.0_AIP-001_AGENT_INT.md",
+          "blob_sha": "0d9e9676bb8307a203d867186a568d12951ed2f6",
+          "size": 1044,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_81_SPRINT_2.1_ATCLANG_STANDARD_.md",
+          "blob_sha": "83584e5ae866ff0edfd0e03c2906060a3571e234",
+          "size": 1038,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_82_SPRINT_2.2_CORE_NODE_PROTOCO.md",
+          "blob_sha": "d0b0ef9d53ed866fd6fa442ee73c6f246e1357b0",
+          "size": 1040,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_83_SPRINT_2.2_INTER-NODE_LATENC.md",
+          "blob_sha": "a7f5ee1a3c48ed873e97393f968bf1ffb51ea976",
+          "size": 1056,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/issues/ISSUE_84_SPRINT_2.2_NETWORK-LEVEL_SHA.md",
+          "blob_sha": "29f2ccc37aae84869346eb9e8428908f9b3b15e9",
+          "size": 1067,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "641777c85e96b0a61d88202e4602ee778519b350",
+          "size": 3372,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/sprints/SPRINT_3.3_SECURITY_AUDIT.md",
+          "blob_sha": "9575c440646c4213ebc0855f476dab1bc1e2a534",
+          "size": 3321,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/sprints/SPRINT_4.0_MAINNET_LAUNCH.md",
+          "blob_sha": "273f370f369c88ef23935bdc2e9ebaf6fad5f269",
+          "size": 3689,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/whitepaper/CHANGELOG.md",
+          "blob_sha": "e5ad94cd790b51cd2c37340ba1efcadc7870c9ce",
+          "size": 706,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-71-sprint-audit.md",
+          "blob_sha": "d48fdcd82a61ab10502c7c81fa8e0c65f82a7e26",
+          "size": 2648,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-72-sprint-2-7-testing-cicd.md",
+          "blob_sha": "09341f4b99e836ba0ec7bf84eb3ce5809f25c128",
+          "size": 2099,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-73-sprint-2-8-testnet.md",
+          "blob_sha": "f3c8607f15c742f78708e3f51e54bab676c89eb3",
+          "size": 1593,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-74-sprint-3-1-ux-privacy.md",
+          "blob_sha": "6b9bf67fcbeb13702150323d678b1ca1546b7462",
+          "size": 1380,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-76-sprint-3-3-3-6-alpha-release.md",
+          "blob_sha": "72fe8d4ba2978b545bf725c67ca2407333fab304",
+          "size": 1230,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/chapter-77-sprint-4-0-4-1-mainnet.md",
+          "blob_sha": "82459e18704fc29adb0bc5ea4248d4e6f5b565e9",
+          "size": 1407,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kai-os/docs/wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "wiki/kai-os/reports/SPRINT_2.3_2.4_2.7_REPORT.md",
+          "blob_sha": "1d27c6cc99b92318fa8c66a84cb9a53e904efd26",
+          "size": 3339,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-shivacore",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+      "tree_sha": "23798545d06b1b5e1ce1425c3ae47916e8ed4790",
+      "tree_truncated": false,
+      "tree_entries": 129,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "daf89472e5c614badfe3a57a5eb66f86c1965068",
+          "size": 1155,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "b43f55de23a8edba4d54ca877c6897dc14ddd78f",
+          "size": 920,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "9421f45a861e5e47eadc9eaaa4023d4932c37d77",
+          "size": 3275,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-security/CHANGELOG.md",
+          "blob_sha": "50d53dc9ad08fc88fce1268cb94a66910a9cb645",
+          "size": 626,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-shivacore-tools/CHANGELOG.md",
+          "blob_sha": "ec1a1e09d93c015763c834468009cb5f7ae85b66",
+          "size": 435,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "a-townchain",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "bd79758a6045bef09472e2dc1fce98551f15fb04",
+      "tree_sha": "3ba45eb079d9dcc965569da81bdde554f3ee7b9e",
+      "tree_truncated": false,
+      "tree_entries": 13572,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "1f0a2572b8fdf28c819c022c4497250307a900da",
+          "size": 5553,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "95b0d1e5bffc108b5356cce70b00d6aedf72d2e1",
+          "size": 1974,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "592b2ed134cedce993233678cc8b8cdd125f0414",
+          "size": 3677,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "ai/atclang/CHANGELOG.md",
+          "blob_sha": "7f7deeb6922c722a3ec1f488c50ca61a9ed61209",
+          "size": 8659,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/atclang/docs/history/CLOSURE-REGISTER-2026-09-16.md",
+          "blob_sha": "7ce86e91398e287b3c7de113f5506066326fa40f",
+          "size": 3817,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "ai/atclang/docs/history/SPRINTS-2026-09-16.md",
+          "blob_sha": "4694370925a27ee2d60f54d51ab9da2e60321e8e",
+          "size": 2491,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "ai/genesis-chronicles/CHANGELOG.md",
+          "blob_sha": "57ed527b5a9b11fe39fa8c89451afca0d7c111fa",
+          "size": 249,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-chronicles/modules/atc-game/CHANGELOG.md",
+          "blob_sha": "db408ed9aa24819f359b52eb1c8c47e84da30137",
+          "size": 610,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-chronicles/modules/genesis-chronicles/CHANGELOG.md",
+          "blob_sha": "57ed527b5a9b11fe39fa8c89451afca0d7c111fa",
+          "size": 249,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-engine/CHANGELOG.md",
+          "blob_sha": "56b2490cfd109e82914c239174ebd71590dbe262",
+          "size": 1033,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-engine/docs/P0_GAP_CLOSURE.md",
+          "blob_sha": "0b0d30d0c76b9e94dee847bf5e0f38553a21edcd",
+          "size": 931,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "ai/genesis-engine/modules/atc-genesis-creatures/CHANGELOG.md",
+          "blob_sha": "4a24aa05363c6e4ce4f591eb542fa034910de9b9",
+          "size": 263,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-engine/modules/atc-genesis-ecs/CHANGELOG.md",
+          "blob_sha": "51aa55ee2d66f6b14eebbf6f1fbd433661796e36",
+          "size": 257,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-engine/modules/atc-genesis-engine/CHANGELOG.md",
+          "blob_sha": "ba079851c0813cac51e00afb77ef2dd87c0ffb88",
+          "size": 432,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ai/genesis-engine/modules/atc-genesis-engine/engine/MILESTONE_1.md",
+          "blob_sha": "d71f052e6b1a676f6a25e7d67102a03c5b14479d",
+          "size": 1749,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "ai/genesis-engine/modules/atc-genesis-world/CHANGELOG.md",
+          "blob_sha": "5a51ae11b96645181a965445db343e499ba0b9d9",
+          "size": 259,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-compute/CHANGELOG.md",
+          "blob_sha": "fb118fa4f8f1f08d6fb342580c5a3fbf223709be",
+          "size": 320,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-contracts/CHANGELOG.md",
+          "blob_sha": "f09a2ecdd486650aaf8229dd9742fc9afd9d85fe",
+          "size": 976,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-contracts/modules/atc-contracts/CHANGELOG.md",
+          "blob_sha": "1fd8e1c2831af40767c8aad2045b9c5cdbed5bcc",
+          "size": 304,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-explorer/modules/atc-explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-indexer/CHANGELOG.md",
+          "blob_sha": "6d30e5264cfb1a9d5ae92b60bbad651f5b5bb34c",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-indexer/modules/atc-analytics/CHANGELOG.md",
+          "blob_sha": "2cecad21afa94ce9e135850edf4640cc38261023",
+          "size": 642,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-interop/CHANGELOG.md",
+          "blob_sha": "2566c557820367b17b90ca96c1c957effe863edf",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-interop/modules/atc-bridge/CHANGELOG.md",
+          "blob_sha": "946fe74e2b05e93328d91dd568170091966c1f3e",
+          "size": 238,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-launchpad/CHANGELOG.md",
+          "blob_sha": "257ae4069741c5d5848c7569febb38b28cc3eec9",
+          "size": 688,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-marketplace/CHANGELOG.md",
+          "blob_sha": "eaf4349c8a254761e1e091baf8b744ddb29a30f4",
+          "size": 324,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-marketplace/modules/atc-assets/CHANGELOG.md",
+          "blob_sha": "8651bfd0a19dbb012852b7057248bd2fd080f846",
+          "size": 611,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-marketplace/modules/atc-dex/CHANGELOG.md",
+          "blob_sha": "bece9b52fc8261f5e33aa503cab800cebfb45e6a",
+          "size": 571,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-mining/CHANGELOG.md",
+          "blob_sha": "06769aac394724f2463511e673444db5029986bd",
+          "size": 927,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-node/CHANGELOG.md",
+          "blob_sha": "febc8031108265f7d70a32d4a002fa78277a6c28",
+          "size": 317,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-sdk/modules/atc-atcpkg/CHANGELOG.md",
+          "blob_sha": "c99716f46966c3c354dcee6178c50744c784ca79",
+          "size": 424,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-sdk/modules/atc-cli/CHANGELOG.md",
+          "blob_sha": "66e667efbd8b99b86e67e491ca72243aeb6b8e4a",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-sdk/modules/atc-sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "apps/atc-storage/CHANGELOG.md",
+          "blob_sha": "e85122ee8cb54c971f9c6673c81d2920816e88a4",
+          "size": 770,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/algorithm/CHANGELOG.md",
+          "blob_sha": "0be365d9a5600a4d3155d4a5ff6e5dc8c41b52c0",
+          "size": 847,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/contracts/CHANGELOG.md",
+          "blob_sha": "f09a2ecdd486650aaf8229dd9742fc9afd9d85fe",
+          "size": 976,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/contracts/modules/atc-contracts/CHANGELOG.md",
+          "blob_sha": "1fd8e1c2831af40767c8aad2045b9c5cdbed5bcc",
+          "size": 304,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/explorer/modules/atc-explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/indexer/CHANGELOG.md",
+          "blob_sha": "6d30e5264cfb1a9d5ae92b60bbad651f5b5bb34c",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/indexer/modules/atc-analytics/CHANGELOG.md",
+          "blob_sha": "2cecad21afa94ce9e135850edf4640cc38261023",
+          "size": 642,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/interop/CHANGELOG.md",
+          "blob_sha": "2566c557820367b17b90ca96c1c957effe863edf",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/interop/modules/atc-bridge/CHANGELOG.md",
+          "blob_sha": "946fe74e2b05e93328d91dd568170091966c1f3e",
+          "size": 238,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/mining/CHANGELOG.md",
+          "blob_sha": "06769aac394724f2463511e673444db5029986bd",
+          "size": 927,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/node/CHANGELOG.md",
+          "blob_sha": "febc8031108265f7d70a32d4a002fa78277a6c28",
+          "size": 317,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/oracle/CHANGELOG.md",
+          "blob_sha": "cda21f6bf19a349651ec108f89c1591c9750f7a6",
+          "size": 469,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/sdk/modules/atc-atcpkg/CHANGELOG.md",
+          "blob_sha": "c99716f46966c3c354dcee6178c50744c784ca79",
+          "size": 424,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/sdk/modules/atc-cli/CHANGELOG.md",
+          "blob_sha": "66e667efbd8b99b86e67e491ca72243aeb6b8e4a",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/sdk/modules/atc-sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/storage/CHANGELOG.md",
+          "blob_sha": "e85122ee8cb54c971f9c6673c81d2920816e88a4",
+          "size": 770,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/vm/CHANGELOG.md",
+          "blob_sha": "7bd0bb03034b5fca6ed51ca92d6b30b9a0b4bf8f",
+          "size": 614,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/wallet/CHANGELOG.md",
+          "blob_sha": "36726f7c987d3d141af04cab39ce7c9fcc4f1633",
+          "size": 363,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/zkp/CHANGELOG.md",
+          "blob_sha": "aa92deea2e276afad0c94391a57ba93a193014bc",
+          "size": 405,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/demo/CHANGELOG.md",
+          "blob_sha": "92835e9dd35487c290d900a4f7b0cbde8befbe42",
+          "size": 612,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/CHANGELOG.md",
+          "blob_sha": "840a611b582670e768ae8440e8515227d7ca907f",
+          "size": 5328,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/MILESTONES.md",
+          "blob_sha": "45ef37ad08f60bc455e8562710fcde86f6616908",
+          "size": 1853,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/os-docs/SPRINT_ROADMAP.md",
+          "blob_sha": "09bf7fc370f4efd1dbbcb9af8f6f1f8f4a2a72fd",
+          "size": 3335,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/AGENT_COORDINATION.md",
+          "blob_sha": "dcaf8e654cb50c5833da987ea52eb0749050d573",
+          "size": 35818,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/kai-os-legacy/MILESTONES.md",
+          "blob_sha": "5d594c5a531ae76e130d7452377b2477e956a6b8",
+          "size": 1051,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/kai-os-legacy/SPRINT_ROADMAP.md",
+          "blob_sha": "f06f6488d6c861340a8c8920252393a92b774878",
+          "size": 21191,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/kai-os-legacy/docs/AGENT_COORDINATION.md",
+          "blob_sha": "52f4d7043d17df3d7792986b8cc5f8c20cf39a4e",
+          "size": 26573,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/.github/changelog-config.json",
+          "blob_sha": "a69663c7042203320a463e068675a45f1d606f8c",
+          "size": 784,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/CHANGELOG.md",
+          "blob_sha": "539b2592e55fc06154e034488db5a6c3d0838bb3",
+          "size": 5606,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aistudio/CHANGELOG.md",
+          "blob_sha": "d00331c6349aba188d52f89037466346d12e51e7",
+          "size": 426,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aurora-agents/CHANGELOG.md",
+          "blob_sha": "549cb4eafebd2e9ea7aacde700bffa2f95183cd7",
+          "size": 259,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aurora-ai/CHANGELOG.md",
+          "blob_sha": "23a975d9c381c19653d3835a8b8f2229af9a66b0",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aurora-core/CHANGELOG.md",
+          "blob_sha": "a8ad8d40aa613e5cc0d9b244681282effdd75ff1",
+          "size": 257,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aurora-memory/CHANGELOG.md",
+          "blob_sha": "f510c64057d9a68247bf07b91f03df490871d20b",
+          "size": 259,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-aurora-runtime/CHANGELOG.md",
+          "blob_sha": "4b30656e4a7cc00879002ac0cd4c0ca005f6d374",
+          "size": 260,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-backend/CHANGELOG.md",
+          "blob_sha": "a17652d474addc83080f64de6943d22e9a46cb4f",
+          "size": 425,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-blockchain/CHANGELOG.md",
+          "blob_sha": "a1dbbfade348264d20737697b2785e0ba7e9afaf",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-bootloader/CHANGELOG.md",
+          "blob_sha": "b3f36fb2af3179eab0d3387e458b909d2abc6d66",
+          "size": 223,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-bridge/CHANGELOG.md",
+          "blob_sha": "946fe74e2b05e93328d91dd568170091966c1f3e",
+          "size": 238,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-cli/CHANGELOG.md",
+          "blob_sha": "66e667efbd8b99b86e67e491ca72243aeb6b8e4a",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-contracts/CHANGELOG.md",
+          "blob_sha": "1fd8e1c2831af40767c8aad2045b9c5cdbed5bcc",
+          "size": 304,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-dex/CHANGELOG.md",
+          "blob_sha": "bece9b52fc8261f5e33aa503cab800cebfb45e6a",
+          "size": 571,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-drivers/CHANGELOG.md",
+          "blob_sha": "cdb4a8d43b54caba9ed55625d29a1c8daf3399e7",
+          "size": 220,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-franchise/CHANGELOG.md",
+          "blob_sha": "bccc8526062bca41db38386888e1fffcec946e9c",
+          "size": 182,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-frontend/CHANGELOG.md",
+          "blob_sha": "b1eaf8113561e4b007e72f238115a361c2bdec35",
+          "size": 426,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-game/CHANGELOG.md",
+          "blob_sha": "db408ed9aa24819f359b52eb1c8c47e84da30137",
+          "size": 610,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-gateway/CHANGELOG.md",
+          "blob_sha": "255473ba03c15af84d507c037dacee140df1b11d",
+          "size": 328,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-gateway/atclang/CHANGELOG.md",
+          "blob_sha": "5d8e5d5c31966dee58ba6e701ec2ff840508d157",
+          "size": 274,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-creatures/CHANGELOG.md",
+          "blob_sha": "4a24aa05363c6e4ce4f591eb542fa034910de9b9",
+          "size": 263,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-ecs/CHANGELOG.md",
+          "blob_sha": "51aa55ee2d66f6b14eebbf6f1fbd433661796e36",
+          "size": 257,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-engine/CHANGELOG.md",
+          "blob_sha": "ba079851c0813cac51e00afb77ef2dd87c0ffb88",
+          "size": 432,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-engine/engine/MILESTONE_1.md",
+          "blob_sha": "d71f052e6b1a676f6a25e7d67102a03c5b14479d",
+          "size": 1749,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-world/CHANGELOG.md",
+          "blob_sha": "5a51ae11b96645181a965445db343e499ba0b9d9",
+          "size": 259,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-desktop/CHANGELOG.md",
+          "blob_sha": "2449ad23a5fe7640382af4c1981c8ab166f816a8",
+          "size": 260,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-fs/CHANGELOG.md",
+          "blob_sha": "02e22053243d00f62ea5c7dd86cf1237dd505b82",
+          "size": 255,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-net/CHANGELOG.md",
+          "blob_sha": "8cc6855d2938057a5eef1329fd50c6312fb23b91",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-os/CHANGELOG.md",
+          "blob_sha": "cae62663699980c81fe83faee3b2caf21f66840d",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-registry/CHANGELOG.md",
+          "blob_sha": "c24f693674c39b5aef9d101ec51d925bcb0658f8",
+          "size": 261,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-globus-shell/CHANGELOG.md",
+          "blob_sha": "56eb7c9574fcf15fc6aefe6f65c0f4bac4f48534",
+          "size": 8043,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-governance/CHANGELOG.md",
+          "blob_sha": "1dc48c3e58f9ba4c6fc99fd384acb317d5a042fe",
+          "size": 618,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-kernel/CHANGELOG.md",
+          "blob_sha": "4bd49d21afd69b2ce226fbcee43b8593a606a26f",
+          "size": 276,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-security/CHANGELOG.md",
+          "blob_sha": "50d53dc9ad08fc88fce1268cb94a66910a9cb645",
+          "size": 626,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-shivacore/CHANGELOG.md",
+          "blob_sha": "ec76f43379cf163c19b6ff027639429a631f1d93",
+          "size": 427,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-shivamon/CHANGELOG.md",
+          "blob_sha": "61a865dfb41981d4a70b248fd7aaa91c1afb9954",
+          "size": 243,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-standards/CHANGELOG.md",
+          "blob_sha": "1f1d23831f342cb68b95399bf035c09ef4ad0f4f",
+          "size": 218,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-stdlib/CHANGELOG.md",
+          "blob_sha": "1a69899310721b001cbf198cff477eb7de8b2d04",
+          "size": 219,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-testnet/CHANGELOG.md",
+          "blob_sha": "5f10969edd52adaabc61f42977d20f9f567db281",
+          "size": 239,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-vm/CHANGELOG.md",
+          "blob_sha": "95ebdebeb7e63362798363c8b085ac540930cd85",
+          "size": 215,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-wallet/CHANGELOG.md",
+          "blob_sha": "b0b307a7a30e557e863af944ec3b82a96af5490b",
+          "size": 219,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-whitepaper/CHANGELOG.md",
+          "blob_sha": "23222e7590653192854e09f552fc3305ac1ff19e",
+          "size": 1659,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-windows-edition/CHANGELOG.md",
+          "blob_sha": "d3c54a75d8c538ff6959b87b9ffd0c70812f2627",
+          "size": 433,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atc-zkp/CHANGELOG.md",
+          "blob_sha": "7fee2659e105361f87d21b3d860da1dc75491064",
+          "size": 236,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atclang/CHANGELOG.md",
+          "blob_sha": "79e7016b2a6fc30d623869b7b9e4fc4850911b4d",
+          "size": 242,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/monorepo-full/src/modules/atcnet/CHANGELOG.md",
+          "blob_sha": "2f5f43d48b13cc3af6ac71d5e61ee9fd5a1c6194",
+          "size": 210,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/repos-rescue/archiviert-kai-os-wiki/SPRINT_ROADMAP.md",
+          "blob_sha": "5fca6b895c582d6d4f5fb02f0e5695a2331fea07",
+          "size": 21167,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/archive/repos-rescue/archiviert-kai-os-wiki/docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "ab54bfd9f0da0e5ea0f27af2bd72e52067f65bd8",
+          "size": 3357,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_69_SPRINT_3.3_SECURITY-AUDIT__.md",
+          "blob_sha": "3dd4ae35529c6452382ec5fff25d0b2cd661e1c0",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_70_SPRINT_4.0_VALIDATOR-NODES_.md",
+          "blob_sha": "0517aff67f8dc90330f56a59d5231f2c9c8d8305",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_71_SPRINT_4.0_GENESIS_BLOCK__K.md",
+          "blob_sha": "4db951cddc7643de7b732aeb58021c7000b910e7",
+          "size": 1037,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_72_SPRINT_2.1_ATCLANG_LANGUAGE_.md",
+          "blob_sha": "494db3cce752595a98ade230ff7fad93ad321e4d",
+          "size": 1032,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_73_SPRINT_2.1_ATCLANG_VM_BYTECO.md",
+          "blob_sha": "c6cfacaba0e0adaff5b881e7733191ac83e86a57",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_74_SPRINT_2.1_KONSENS-MODULE__.md",
+          "blob_sha": "9d0cb00f39b21ecc275fe0958711583fa14315f1",
+          "size": 1034,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_75_SPRINT_2.2_TESTNET_HEALTH-CH.md",
+          "blob_sha": "f3910d6b9d180fb60e168b4d878e7e1a4de1b7f5",
+          "size": 1018,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_76_SPRINT_2.3_SMART_CONTRACT_EN.md",
+          "blob_sha": "43e344fed8dfdbd4a958a3426b786b52d1137b7d",
+          "size": 1053,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_77_SPRINT_2.4_EVENTBUS_VS_IPCBU.md",
+          "blob_sha": "c63135a5c2961d05118af8d4dbc21de4b680ac68",
+          "size": 1046,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_78_SPRINT_2.6_VOTING-POWER_SNAP.md",
+          "blob_sha": "dd7c0801ce4bcc0ddead4d60f51fe65f426ec920",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_79_SPRINT_2.7_CI-CD_PIPELINE_RE.md",
+          "blob_sha": "dd66f8a2bd607908e7e38f47c5c1ee6c38cf2e22",
+          "size": 1075,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_80_SPRINT_3.0_AIP-001_AGENT_INT.md",
+          "blob_sha": "0d9e9676bb8307a203d867186a568d12951ed2f6",
+          "size": 1044,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_81_SPRINT_2.1_ATCLANG_STANDARD_.md",
+          "blob_sha": "83584e5ae866ff0edfd0e03c2906060a3571e234",
+          "size": 1038,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_82_SPRINT_2.2_CORE_NODE_PROTOCO.md",
+          "blob_sha": "d0b0ef9d53ed866fd6fa442ee73c6f246e1357b0",
+          "size": 1040,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_83_SPRINT_2.2_INTER-NODE_LATENC.md",
+          "blob_sha": "a7f5ee1a3c48ed873e97393f968bf1ffb51ea976",
+          "size": 1056,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/issues/ISSUE_84_SPRINT_2.2_NETWORK-LEVEL_SHA.md",
+          "blob_sha": "29f2ccc37aae84869346eb9e8428908f9b3b15e9",
+          "size": 1067,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/docs/AGENT_COORDINATION.md",
+          "blob_sha": "f04d4f4ce7e69ae30a950cfa27e44a449d78a125",
+          "size": 27653,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/docs/CLEANUP_LOG.md",
+          "blob_sha": "913d60d7b4f1c620140adaf3cba1f4f7bbaf57c2",
+          "size": 8557,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/atcnet/CHANGELOG.md",
+          "blob_sha": "fe147398cada21cd68632d00e40aabee29658eac",
+          "size": 294,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/contracts/CHANGELOG.md",
+          "blob_sha": "ca1dec05309adc815d8f4246b2e3f3c250ea117c",
+          "size": 293,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/franchise/CHANGELOG.md",
+          "blob_sha": "a5a5f6ee34001ec0464c340c4b626400a8711e1f",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/kernel/CHANGELOG.md",
+          "blob_sha": "fa7cbc905e4d154394bff59a514aca327eaa7075",
+          "size": 310,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/shivamon/CHANGELOG.md",
+          "blob_sha": "1255c07df10456ef86c954c692265448beee6fe1",
+          "size": 272,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/src-legacy/modules/ui/CHANGELOG.md",
+          "blob_sha": "a0a5a14f3c554c5a26f8ac1c7b7285fcbebc2155",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/monorepo-legacy/standards/CHANGELOG.md",
+          "blob_sha": "1f1d23831f342cb68b95399bf035c09ef4ad0f4f",
+          "size": 218,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/project/MILESTONES.md",
+          "blob_sha": "92b32bbd6204a63642495eba52c8b46a90fd21a1",
+          "size": 3863,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/os-docs/docs/project/SPRINTS.md",
+          "blob_sha": "dbd0513f9784ec1bd0c7251cea691db5b7b66b24",
+          "size": 4565,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "568e4e3bebf399a2b90ef7ad3f69e031343896c9",
+          "size": 3358,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/sprints/SPRINT_3.3_SECURITY_AUDIT.md",
+          "blob_sha": "9575c440646c4213ebc0855f476dab1bc1e2a534",
+          "size": 3321,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/sprints/SPRINT_4.0_MAINNET_LAUNCH.md",
+          "blob_sha": "a8984ea15a08ae3fe962859da9dd29d870e8f92c",
+          "size": 3695,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/standards/ATC-81-PROOF_OF_HISTORY.md",
+          "blob_sha": "c6dc010276ecaa224370740c1f199d7de3f1f702",
+          "size": 3004,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/docs/whitepaper/CHANGELOG.md",
+          "blob_sha": "e5ad94cd790b51cd2c37340ba1efcadc7870c9ce",
+          "size": 706,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-71-sprint-audit.md",
+          "blob_sha": "088094a5023537deae4157b6544aff1ac55b1b90",
+          "size": 2668,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-72-sprint-2-7-testing-cicd.md",
+          "blob_sha": "09341f4b99e836ba0ec7bf84eb3ce5809f25c128",
+          "size": 2099,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-73-sprint-2-8-testnet.md",
+          "blob_sha": "f3c8607f15c742f78708e3f51e54bab676c89eb3",
+          "size": 1593,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-74-sprint-3-1-ux-privacy.md",
+          "blob_sha": "6b9bf67fcbeb13702150323d678b1ca1546b7462",
+          "size": 1380,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-76-sprint-3-3-3-6-alpha-release.md",
+          "blob_sha": "72fe8d4ba2978b545bf725c67ca2407333fab304",
+          "size": 1230,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/chapter-77-sprint-4-0-4-1-mainnet.md",
+          "blob_sha": "82af1e2be50f067e4e0191e06d8a0bf391377f24",
+          "size": 1411,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/docs/wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/atclang/CHANGELOG.md",
+          "blob_sha": "2659929aad5081bb12eeee16b01522c5fccdfa27",
+          "size": 316,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/atcnet/CHANGELOG.md",
+          "blob_sha": "fe147398cada21cd68632d00e40aabee29658eac",
+          "size": 294,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/contracts/CHANGELOG.md",
+          "blob_sha": "ca1dec05309adc815d8f4246b2e3f3c250ea117c",
+          "size": 293,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/franchise/CHANGELOG.md",
+          "blob_sha": "a5a5f6ee34001ec0464c340c4b626400a8711e1f",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/gateway/CHANGELOG.md",
+          "blob_sha": "5d8e5d5c31966dee58ba6e701ec2ff840508d157",
+          "size": 274,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/kernel/CHANGELOG.md",
+          "blob_sha": "fa7cbc905e4d154394bff59a514aca327eaa7075",
+          "size": 310,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/shivamon/CHANGELOG.md",
+          "blob_sha": "1255c07df10456ef86c954c692265448beee6fe1",
+          "size": 272,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/module-docs/ui/CHANGELOG.md",
+          "blob_sha": "a0a5a14f3c554c5a26f8ac1c7b7285fcbebc2155",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/reports/SPRINT_2.3_2.4_2.7_REPORT.md",
+          "blob_sha": "1d27c6cc99b92318fa8c66a84cb9a53e904efd26",
+          "size": 3339,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/CHANGELOG.md",
+          "blob_sha": "fd44f5af5f64363c7d8e50bcdc34febc6865c567",
+          "size": 6916,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/MILESTONES.md",
+          "blob_sha": "5d594c5a531ae76e130d7452377b2477e956a6b8",
+          "size": 1051,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/SPRINT_ROADMAP.md",
+          "blob_sha": "b9d8a6dceb68039d145ee70c7a43b81b0051877b",
+          "size": 21168,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/AGENT_COORDINATION.md",
+          "blob_sha": "52f4d7043d17df3d7792986b8cc5f8c20cf39a4e",
+          "size": 26573,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_69_SPRINT_3.3_SECURITY-AUDIT__.md",
+          "blob_sha": "3dd4ae35529c6452382ec5fff25d0b2cd661e1c0",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_70_SPRINT_4.0_VALIDATOR-NODES_.md",
+          "blob_sha": "0517aff67f8dc90330f56a59d5231f2c9c8d8305",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_71_SPRINT_4.0_GENESIS_BLOCK__K.md",
+          "blob_sha": "569534a913bbcd2d356d625e756fe5abfbe7d2bb",
+          "size": 1031,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_72_SPRINT_2.1_ATCLANG_LANGUAGE_.md",
+          "blob_sha": "494db3cce752595a98ade230ff7fad93ad321e4d",
+          "size": 1032,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_73_SPRINT_2.1_ATCLANG_VM_BYTECO.md",
+          "blob_sha": "c6cfacaba0e0adaff5b881e7733191ac83e86a57",
+          "size": 1026,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_74_SPRINT_2.1_KONSENS-MODULE__.md",
+          "blob_sha": "9d0cb00f39b21ecc275fe0958711583fa14315f1",
+          "size": 1034,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_75_SPRINT_2.2_TESTNET_HEALTH-CH.md",
+          "blob_sha": "f3910d6b9d180fb60e168b4d878e7e1a4de1b7f5",
+          "size": 1018,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_76_SPRINT_2.3_SMART_CONTRACT_EN.md",
+          "blob_sha": "43e344fed8dfdbd4a958a3426b786b52d1137b7d",
+          "size": 1053,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_77_SPRINT_2.4_EVENTBUS_VS_IPCBU.md",
+          "blob_sha": "c63135a5c2961d05118af8d4dbc21de4b680ac68",
+          "size": 1046,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_78_SPRINT_2.6_VOTING-POWER_SNAP.md",
+          "blob_sha": "dd7c0801ce4bcc0ddead4d60f51fe65f426ec920",
+          "size": 1039,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_79_SPRINT_2.7_CI-CD_PIPELINE_RE.md",
+          "blob_sha": "dd66f8a2bd607908e7e38f47c5c1ee6c38cf2e22",
+          "size": 1075,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_80_SPRINT_3.0_AIP-001_AGENT_INT.md",
+          "blob_sha": "0d9e9676bb8307a203d867186a568d12951ed2f6",
+          "size": 1044,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_81_SPRINT_2.1_ATCLANG_STANDARD_.md",
+          "blob_sha": "83584e5ae866ff0edfd0e03c2906060a3571e234",
+          "size": 1038,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_82_SPRINT_2.2_CORE_NODE_PROTOCO.md",
+          "blob_sha": "d0b0ef9d53ed866fd6fa442ee73c6f246e1357b0",
+          "size": 1040,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_83_SPRINT_2.2_INTER-NODE_LATENC.md",
+          "blob_sha": "a7f5ee1a3c48ed873e97393f968bf1ffb51ea976",
+          "size": 1056,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/issues/ISSUE_84_SPRINT_2.2_NETWORK-LEVEL_SHA.md",
+          "blob_sha": "29f2ccc37aae84869346eb9e8428908f9b3b15e9",
+          "size": 1067,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/sprints/SPRINT_3.0_AI_AGENT_PROTOCOL.md",
+          "blob_sha": "641777c85e96b0a61d88202e4602ee778519b350",
+          "size": 3372,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/sprints/SPRINT_3.3_SECURITY_AUDIT.md",
+          "blob_sha": "9575c440646c4213ebc0855f476dab1bc1e2a534",
+          "size": 3321,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/sprints/SPRINT_4.0_MAINNET_LAUNCH.md",
+          "blob_sha": "273f370f369c88ef23935bdc2e9ebaf6fad5f269",
+          "size": 3689,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/standards/ATC-81-PROOF_OF_HISTORY.md",
+          "blob_sha": "c6dc010276ecaa224370740c1f199d7de3f1f702",
+          "size": 3004,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/whitepaper/CHANGELOG.md",
+          "blob_sha": "e5ad94cd790b51cd2c37340ba1efcadc7870c9ce",
+          "size": 706,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/atclang/docs/CHANGELOG.md",
+          "blob_sha": "09e8e5d1186d13e5e609d6d45c87d43c5837654c",
+          "size": 338,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-71-sprint-audit.md",
+          "blob_sha": "d48fdcd82a61ab10502c7c81fa8e0c65f82a7e26",
+          "size": 2648,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-72-sprint-2-7-testing-cicd.md",
+          "blob_sha": "09341f4b99e836ba0ec7bf84eb3ce5809f25c128",
+          "size": 2099,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-73-sprint-2-8-testnet.md",
+          "blob_sha": "f3c8607f15c742f78708e3f51e54bab676c89eb3",
+          "size": 1593,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-74-sprint-3-1-ux-privacy.md",
+          "blob_sha": "6b9bf67fcbeb13702150323d678b1ca1546b7462",
+          "size": 1380,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-76-sprint-3-3-3-6-alpha-release.md",
+          "blob_sha": "72fe8d4ba2978b545bf725c67ca2407333fab304",
+          "size": 1230,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/chapter-77-sprint-4-0-4-1-mainnet.md",
+          "blob_sha": "82459e18704fc29adb0bc5ea4248d4e6f5b565e9",
+          "size": 1407,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/docs/wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/os-docs/wiki/kai-os/reports/SPRINT_2.3_2.4_2.7_REPORT.md",
+          "blob_sha": "1d27c6cc99b92318fa8c66a84cb9a53e904efd26",
+          "size": 3339,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "docs/os-docs/wiki/kernel/docs/CHANGELOG.md",
+          "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
+          "size": 231,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "kernel/atc-os/CHANGELOG.md",
+          "blob_sha": "a9bfdce521cc5edbad9c622053b8c05652dd282e",
+          "size": 704,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "kernel/atc-shivacore/CHANGELOG.md",
+          "blob_sha": "daf89472e5c614badfe3a57a5eb66f86c1965068",
+          "size": 1155,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "kernel/atc-shivacore/modules/atc-security/CHANGELOG.md",
+          "blob_sha": "50d53dc9ad08fc88fce1268cb94a66910a9cb645",
+          "size": 626,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "kernel/atc-shivacore/modules/atc-shivacore-tools/CHANGELOG.md",
+          "blob_sha": "ec1a1e09d93c015763c834468009cb5f7ae85b66",
+          "size": 435,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-blockchain/CHANGELOG.md",
+          "blob_sha": "a1dbbfade348264d20737697b2785e0ba7e9afaf",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-dns/CHANGELOG.md",
+          "blob_sha": "d6db961024fab90d2fee7f42a854f8924e4c9e9b",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-governance/CHANGELOG.md",
+          "blob_sha": "1dc48c3e58f9ba4c6fc99fd384acb317d5a042fe",
+          "size": 618,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-testnet/CHANGELOG.md",
+          "blob_sha": "5f10969edd52adaabc61f42977d20f9f567db281",
+          "size": 239,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-zkp/CHANGELOG.md",
+          "blob_sha": "7fee2659e105361f87d21b3d860da1dc75491064",
+          "size": 236,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atcnet/CHANGELOG.md",
+          "blob_sha": "2f5f43d48b13cc3af6ac71d5e61ee9fd5a1c6194",
+          "size": 210,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "specs/ATC-EVIDENCE-001-MILESTONE-EVIDENCE.md",
+          "blob_sha": "7a724ea3a18ef1558616479bbbb3dc33ca66fa4f",
+          "size": 2400,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/CHANGELOG.md",
+          "blob_sha": "dc433673a9adac71ac07a4a51f57e86291aef02e",
+          "size": 93554,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "standards/ROADMAP.md",
+          "blob_sha": "4715fd8c98b450121511c65baa0c3ab8eb049cbc",
+          "size": 1982,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "standards/STATUS.md",
+          "blob_sha": "815361d98cdedfb745670df2d83392631dd76ba5",
+          "size": 29590,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "standards/approval/CHANGELOG.md",
+          "blob_sha": "90d49f4c9fef2d86b9455c8a67a2664ddb1b8b30",
+          "size": 2429,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "standards/atc/ATC-81-PROOF_OF_HISTORY.md",
+          "blob_sha": "c6dc010276ecaa224370740c1f199d7de3f1f702",
+          "size": 3004,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "standards/registry/milestones.yaml",
+          "blob_sha": "ae78ba407a9d91bca648c592a3b1ac6d6fec3d6b",
+          "size": 25383,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/registry/standards/ATC-STD-MILESTONE-001.yaml",
+          "blob_sha": "80f6602f37f25e346d9889e406074f25202f5136",
+          "size": 1035,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/schemas/milestone.schema.json",
+          "blob_sha": "acb144c5c90706963dc64edbe517ee4ef1635345",
+          "size": 8441,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/standards/milestone/ATC-STD-MILESTONE-001.md",
+          "blob_sha": "e9f52471d9d2de83da916676e81b656727e29d66",
+          "size": 16982,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "standards/standards/milestone/ATC-STD-MILESTONE-001.metadata.yaml",
+          "blob_sha": "e77988c5dca9a32cc85f2b54447bbe2f841d5234",
+          "size": 677,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "tooling/atc-engineering/CHANGELOG.md",
+          "blob_sha": "aa6ed3164bbf8d86bfb37c202d8023b0ca214adc",
+          "size": 589,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "globus-os",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
+      "tree_sha": "7bf80e52d192fce42fb8b23019a22bced1592715",
+      "tree_truncated": false,
+      "tree_entries": 693,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "488535ab9f939e6e1ba918bf2b8fe015c9a0a22b",
+          "size": 318,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "f39f013778396c9414e2f4322928814e4def269a",
+          "size": 2943,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "9a37cd1f5dcb139774fdf03e029fb9e032a8ce2d",
+          "size": 3041,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-bootloader/CHANGELOG.md",
+          "blob_sha": "b3f36fb2af3179eab0d3387e458b909d2abc6d66",
+          "size": 223,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-drivers/CHANGELOG.md",
+          "blob_sha": "cdb4a8d43b54caba9ed55625d29a1c8daf3399e7",
+          "size": 220,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-desktop/CHANGELOG.md",
+          "blob_sha": "2449ad23a5fe7640382af4c1981c8ab166f816a8",
+          "size": 260,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-fs/CHANGELOG.md",
+          "blob_sha": "02e22053243d00f62ea5c7dd86cf1237dd505b82",
+          "size": 255,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-net/CHANGELOG.md",
+          "blob_sha": "8cc6855d2938057a5eef1329fd50c6312fb23b91",
+          "size": 256,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-os/CHANGELOG.md",
+          "blob_sha": "cae62663699980c81fe83faee3b2caf21f66840d",
+          "size": 285,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-registry/CHANGELOG.md",
+          "blob_sha": "c24f693674c39b5aef9d101ec51d925bcb0658f8",
+          "size": 261,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-globus-shell/CHANGELOG.md",
+          "blob_sha": "56eb7c9574fcf15fc6aefe6f65c0f4bac4f48534",
+          "size": 8043,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-linux-edition/CHANGELOG.md",
+          "blob_sha": "24d0b880cfe987cc34f85eb8323b00bff8ad9b84",
+          "size": 431,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-shivacore/CHANGELOG.md",
+          "blob_sha": "ec76f43379cf163c19b6ff027639429a631f1d93",
+          "size": 427,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-windows-edition/CHANGELOG.md",
+          "blob_sha": "d3c54a75d8c538ff6959b87b9ffd0c70812f2627",
+          "size": 433,
+          "classification": "CHANGELOG"
+        }
+      ]
+    }
+  ]
+}

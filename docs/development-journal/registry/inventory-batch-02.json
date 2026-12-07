@@ -1,0 +1,319 @@
+{
+  "inventory_version": "KAI-DJ-G2-1",
+  "batch": 2,
+  "repository_count": 7,
+  "generated_at": "2026-12-06",
+  "repositories": [
+    {
+      "repository": "aurora-ai",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+      "tree_sha": "4be0d7d56f4fd897aef57a59587ebbd53917c799",
+      "tree_truncated": false,
+      "tree_entries": 626,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "2addb00420245ee25961f41dd022b02759acb268",
+          "size": 47577,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "3caf46561a0f76a0d158ca6d53fb6004ed5a86c6",
+          "size": 890,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "1bc4f04689e6abee2973f49f1b6da7992b3ff720",
+          "size": 3442,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-aistudio/CHANGELOG.md",
+          "blob_sha": "84f268d8f86df8109dddcb4e9017fe85a0b76a89",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-aurora-agents/CHANGELOG.md",
+          "blob_sha": "05a54b7addd958799a36b6056463bad58aeaffc9",
+          "size": 260,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-aurora-ai/CHANGELOG.md",
+          "blob_sha": "f4bb0879be74cb57586888b5583b4b36bd725daa",
+          "size": 286,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-aurora-core/CHANGELOG.md",
+          "blob_sha": "23a92b3a6884c8bb51535049d06c05a0e1e07beb",
+          "size": 1515,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-aurora-memory/CHANGELOG.md",
+          "blob_sha": "126d6798f86c0757747e82fcde9e1f0bbfd547cb",
+          "size": 260,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-aurora-runtime/CHANGELOG.md",
+          "blob_sha": "ee7586f4910f86103cf9ce9f0135db844620ee57",
+          "size": 261,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "genesis-engine",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+      "tree_sha": "f0dda75a1594dff540f3146fcec1aa99ccd8dc19",
+      "tree_truncated": false,
+      "tree_entries": 275,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "56b2490cfd109e82914c239174ebd71590dbe262",
+          "size": 1033,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "9c1b4a31f3cad0690e6faffea82f69c011f88048",
+          "size": 2389,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "9c44882e7ac9f624513bd60c1ec7f5499e698c5e",
+          "size": 1234,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "docs/P0_GAP_CLOSURE.md",
+          "blob_sha": "0b0d30d0c76b9e94dee847bf5e0f38553a21edcd",
+          "size": 931,
+          "classification": "SPRINT_CLOSURE"
+        },
+        {
+          "path": "modules/atc-genesis-creatures/CHANGELOG.md",
+          "blob_sha": "4a24aa05363c6e4ce4f591eb542fa034910de9b9",
+          "size": 263,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-genesis-ecs/CHANGELOG.md",
+          "blob_sha": "51aa55ee2d66f6b14eebbf6f1fbd433661796e36",
+          "size": 257,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-genesis-engine/CHANGELOG.md",
+          "blob_sha": "ba079851c0813cac51e00afb77ef2dd87c0ffb88",
+          "size": 432,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-genesis-engine/engine/MILESTONE_1.md",
+          "blob_sha": "d71f052e6b1a676f6a25e7d67102a03c5b14479d",
+          "size": 1749,
+          "classification": "MILESTONE"
+        },
+        {
+          "path": "modules/atc-genesis-world/CHANGELOG.md",
+          "blob_sha": "5a51ae11b96645181a965445db343e499ba0b9d9",
+          "size": 259,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-sdk",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "11e18587a4c2ada631af88f99e74c7582bccb92b",
+      "tree_sha": "5b498b63bd0d87b353f054655f85ee4d0dca7483",
+      "tree_truncated": false,
+      "tree_entries": 132,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "56b006dd7249da16427887536bc5663c752f044c",
+          "size": 369,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "f50c94e0ec3998742f64c644bb15ac1cc9387d01",
+          "size": 2383,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-atcpkg/CHANGELOG.md",
+          "blob_sha": "c99716f46966c3c354dcee6178c50744c784ca79",
+          "size": 424,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-cli/CHANGELOG.md",
+          "blob_sha": "66e667efbd8b99b86e67e491ca72243aeb6b8e4a",
+          "size": 216,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/atc-sdk/CHANGELOG.md",
+          "blob_sha": "38af3f8e80f8c740c248e1360ed316d63f1e4b88",
+          "size": 216,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-node",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+      "tree_sha": "d100109595ef03d1c77682d4eed2e2cc354e11b7",
+      "tree_truncated": false,
+      "tree_entries": 56,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "febc8031108265f7d70a32d4a002fa78277a6c28",
+          "size": 317,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "df2e1e24b309ccbb5bf8486ee2bf2f730206b26d",
+          "size": 593,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "a83d615e0d232a4e816adde496067be6f2635c78",
+          "size": 6899,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-contracts",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+      "tree_sha": "df8357efe06d00e8dd741cf42cee001a7ef2fe30",
+      "tree_truncated": false,
+      "tree_entries": 165,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "f09a2ecdd486650aaf8229dd9742fc9afd9d85fe",
+          "size": 976,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "9a7910386b836d2006516ea106495d0efc28cd4d",
+          "size": 482,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "31c7a27ba3201f9e2a12dacda29c04c91d09362c",
+          "size": 400,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-contracts/CHANGELOG.md",
+          "blob_sha": "1fd8e1c2831af40767c8aad2045b9c5cdbed5bcc",
+          "size": 304,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-wallet",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "812a31d292364304c72cae8be6f448c130d7428e",
+      "tree_sha": "2f624447b95a9ad723bf2e1369bf8e541bc427b5",
+      "tree_truncated": false,
+      "tree_entries": 114,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "36726f7c987d3d141af04cab39ce7c9fcc4f1633",
+          "size": 363,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "57ab460fc4876ae76453ff15325badced214db56",
+          "size": 372,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "b362f537ff8862b197c9e5bc29356d3b99efc3ee",
+          "size": 751,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-wallet/CHANGELOG.md",
+          "blob_sha": "b0b307a7a30e557e863af944ec3b82a96af5490b",
+          "size": 219,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-explorer",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "c4da05304f214bb68bd942e7705c96c35d9a18ae",
+      "tree_sha": "9aa7f3c6f2f90c33c0a92646a5ff5ce9964347ff",
+      "tree_truncated": false,
+      "tree_entries": 82,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "edfcd1f496dee2603153b9f6d0379cb6c8a7fe43",
+          "size": 374,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "46ba4aba2496b94d6a21c9c2279aad55012e7229",
+          "size": 470,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-explorer/CHANGELOG.md",
+          "blob_sha": "bd279a5cb37de905c93a631cb9da700f8fc14b69",
+          "size": 221,
+          "classification": "CHANGELOG"
+        }
+      ]
+    }
+  ]
+}
