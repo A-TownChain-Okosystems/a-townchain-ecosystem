@@ -1,0 +1,44 @@
+schema_version: "1.0"
+audit_id: "KAI-WEAKNESS-2026-12-07"
+organization: "A-TownChain-Okosystems"
+observed_at: "2026-12-07"
+default_branch: "main"
+inventory_count: 33
+archived_count: 7
+active_count: 26
+head_verification: "VERIFIED_MAIN_REF_2026-12-07"
+head_verification_note: "All 33 refs/heads/main resolved through GitHub compare_commits with base=main and head=main; each response status was identical and returned matching base/head commit SHA. This verifies the observed main ref snapshot only; it is not CI, implementation, E2E, or release verification."
+repositories:
+  - {name: "a-townchain-os", archived: false, main_head_sha: "8dbbb5ddfad1c170b30f3307fd9a646426d05b97"}
+  - {name: "atclang", archived: false, main_head_sha: "516482abbfa93196ed44ed4c718d63ca43654d5f"}
+  - {name: "a-townchain-os-docs", archived: false, main_head_sha: "1096adcb9e52275a3ca6ee633e72df47bf5b4c67"}
+  - {name: "atc-shivacore", archived: false, main_head_sha: "d817de2deccb348f7f3bc82eb13ec015992aa7b8"}
+  - {name: "a-townchain", archived: false, main_head_sha: "bd79758a6045bef09472e2dc1fce98551f15fb04"}
+  - {name: "globus-os", archived: false, main_head_sha: "95bce804be58e6e7a471284a850a4f128b347d0c"}
+  - {name: "aurora-ai", archived: false, main_head_sha: "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6"}
+  - {name: "genesis-engine", archived: false, main_head_sha: "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef"}
+  - {name: "atc-sdk", archived: false, main_head_sha: "3604e9fa722564bb698988b0e67a3e9b73c6831f"}
+  - {name: "atc-node", archived: false, main_head_sha: "821d049efc5b592e4728b36b64038d4ce5e7d2c6"}
+  - {name: "atc-contracts", archived: false, main_head_sha: "72c4fa27427b02d1c55e1802978c59b78dc2d266"}
+  - {name: "atc-wallet", archived: true, main_head_sha: "812a31d292364304c72cae8be6f448c130d7428e"}
+  - {name: "atc-explorer", archived: true, main_head_sha: "c4da05304f214bb68bd942e7705c96c35d9a18ae"}
+  - {name: "atc-indexer", archived: true, main_head_sha: "7f3da49f30464471c8c1597ed59f6223050e79e4"}
+  - {name: "atc-mining", archived: true, main_head_sha: "227f2d700307191f59596c5a78ccfd3a4b657aa9"}
+  - {name: "atc-interop", archived: true, main_head_sha: "5905fca02274704a00bdf708948180bc211a46d3"}
+  - {name: "genesis-chronicles", archived: false, main_head_sha: "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9"}
+  - {name: "atc-oracle", archived: true, main_head_sha: "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8"}
+  - {name: "atc-storage", archived: true, main_head_sha: "230746c1dc5e4c1355c2707368de50d6c1008660"}
+  - {name: "atc-launchpad", archived: false, main_head_sha: "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9"}
+  - {name: "atc-marketplace", archived: false, main_head_sha: "bec2b5623c929fba8b2d1ea8fcb6cf433db2bed9"}
+  - {name: "atc-compute", archived: false, main_head_sha: "89d833edf338085d6141b0c703ebf92a0db83a5e"}
+  - {name: "atc-standards", archived: false, main_head_sha: "5ef28537b8d076dd9548b86ca53819d869a34d1a"}
+  - {name: "atc-vm", archived: false, main_head_sha: "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0"}
+  - {name: "atc-algorithm", archived: false, main_head_sha: "f25b43383433766c43df6c5c494ecb70cdb4a4b7"}
+  - {name: "atc-zkp", archived: false, main_head_sha: "a284eeab3dfea29ad4fd56855541978e229e5dbc"}
+  - {name: ".github", archived: false, main_head_sha: "7f76c5092ceeadb2bd5be4cc4a1161decd53f1a8"}
+  - {name: "demo-repository", archived: false, main_head_sha: "58c6bf577cee26163f44ccb417f5411cfd79e937"}
+  - {name: "atc-ide", archived: false, main_head_sha: "84a233b4fbe559b37e3db2e6633f6b30aa443380"}
+  - {name: "genesis-franchise-factory", archived: false, main_head_sha: "673fa560322b1449e8f23cc38bf839de1b246361"}
+  - {name: "atc-engineering", archived: false, main_head_sha: "0f94b4f7cc7fb5bfc22cd82fc923e168b16288a1"}
+  - {name: "a-townchain-ecosystem", archived: false, main_head_sha: "19e1f4a7660bec84a97416258b96d3e85b0c49b8"}
+  - {name: "atc-toolchain", archived: false, main_head_sha: "e42aed3ece0e84c8ff59bc7000720ff3a7cf549a"}
