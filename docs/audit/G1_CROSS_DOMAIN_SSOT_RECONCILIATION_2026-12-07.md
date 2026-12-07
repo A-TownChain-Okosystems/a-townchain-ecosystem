@@ -133,3 +133,24 @@ The VM `src/lib.rs` files also differ: the monorepo exports `artifact` and `enve
 PR #22's body claims that all 13 components, including contracts, were imported on 2026-09-17. However, the subsequent `a-townchain` Issue #64 records that `components/contracts` was absent after the migration and that the 13th subtree was actually added on 2026-10-07 from `atc-contracts` SHA `a7c8b417f482665ef30e94fcacae6469c28b1125`. The current `MIGRATION_MANIFEST.yaml` records this later import separately. Therefore PR #22's 13-component statement is contradicted by the later issue evidence and must not be used as proof that all 13 targets existed on 2026-09-17.
 
 The current registry also distinguishes `vm_runtime` (monorepo path) from `vm_specification` (standalone repository), while `consensus` (monorepo path) and `consensus_algorithm` (standalone repository) remain separate capability keys. SCR-0131 correctly treats this as semantic ownership ambiguity and requires owner approval; the mere existence of frozen source repositories is not proof that they are normative specification authorities.
+
+### Semantic classification of VM and consensus source deltas
+
+Further source inspection confirms that the sampled deltas are behaviorally significant:
+
+- `components/vm/src/vm.rs` adds ATCB-v2 candidate operations (`Assert`, `Revert`, `RevertIf`), generation-bearing VM construction from parsed artifacts, and an explicit 19-entry `GAS_TABLE_V1`. The monorepo interpreter's `run()` now routes through verification and transactional rollback; arithmetic overflow is rejected rather than using the standalone VM's wrapping arithmetic. This is a behavior change even for direct interpreter callers.
+- The monorepo VM introduces `artifact.rs` (ATCB) and `envelope.rs` (ATCE/0x02). The envelope source explicitly says it is a separate outer container and reuses the ATCB decoder; it labels ATC-BC-002 as a candidate. SCR-0129 remains PENDING_OWNER_APPROVAL and states ATCB-v1 normative ownership at `atclang/specs/bytecode/SPEC.md`. No approval of ATCB-v2 is evidenced here.
+- `components/algorithm/src/poh.rs` replaces FNV-1a sequencing with `crate::hash::atc_hash`, and changes verification to reject a terminal `u64::MAX` slot. The standalone version checks canonical genesis slot zero; the monorepo version as sampled does not retain that exact first-slot check. This is a semantic delta requiring explicit test reconciliation.
+- `components/algorithm/src/selection.rs` changes stake from `u64` to `u128`, changes the ticket source from FNV-1a to the first 16 bytes of ATC-HASH-001, and uses checked accumulation. This changes proposer selection and its numeric domain.
+- `components/vm/src/context.rs` removes the standalone `TX_DOMAIN` constant (`ATC-TX-DOMAIN`) while retaining the chain identity gate. This is a public API/source delta; consumer impact has not yet been assessed.
+
+**Critical acceptance gap:** the monorepo's ATC-HASH-001 implementation itself labels the algorithm not cryptographically analyzed and Devnet-grade only (F-067 gate). Therefore the new PoH and proposer-selection paths must not be interpreted as mainnet security evidence. Hash correctness/determinism vectors are not cryptanalysis.
+
+**Required follow-up before declaring parity or readiness:**
+1. Establish exact migration baseline commits for each subtree and compare the current component histories against the imported subtree parent graph.
+2. Run old and new implementations against shared differential vectors for PoH tick chains, proposer selection (including stake totals around `u64::MAX` and `u128::MAX`), VM arithmetic overflow, invalid jumps, gas exhaustion, rollback, and artifact generation gates.
+3. Verify that ATCB-v2 opcodes are rejected in generation 1 by the artifact decoder and by every public execution path; separately verify that ATCE/0x02 is treated only as an outer container and cannot bypass ATCB validation.
+4. Confirm the normative gas table and opcode set against approved standards, not candidate documentation. SCR-0129 approval and ATC-BC-002/ATCE governance status remain explicit gates.
+5. Trace removal of `TX_DOMAIN` through all consumers and confirm no protocol-domain constant was duplicated or silently lost.
+
+Classification: sampled VM/algorithm divergence is CONFIRMED; protocol compatibility is NOT ESTABLISHED; defect status remains OPEN pending differential tests and owner/standards decisions. Do not synchronize repositories by copying files or reactivating frozen sources.
