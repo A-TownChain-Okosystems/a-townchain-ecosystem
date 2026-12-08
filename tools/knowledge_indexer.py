@@ -1,62 +1,339 @@
 #!/usr/bin/env python3
+"""ATC-KMS multi-repository source indexer.
+
+The normative repository inventory is read from atc-standards. The indexer is
+append-only: it never removes historical generated records or registry entries.
+A failed/incomplete source scan aborts before any output is written.
+"""
 from __future__ import annotations
-import hashlib, json, os, re, subprocess, urllib.parse, urllib.request
+
+import base64
+import hashlib
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-KMS=ROOT/"docs/knowledge-system"; GENERATED=KMS/"records/generated"; REGISTRY=KMS/"registry.json"
-REPO=os.environ.get("GITHUB_REPOSITORY","A-TownChain-Okosystems/a-townchain-ecosystem"); TOKEN=os.environ.get("GITHUB_TOKEN","")
-NOW=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"); API="https://api.github.com"
-def gh(path, params=None):
-    q=("?"+urllib.parse.urlencode(params)) if params else ""; h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
-    if TOKEN: h["Authorization"]="Bearer "+TOKEN
-    with urllib.request.urlopen(urllib.request.Request(API+path+q,headers=h),timeout=30) as r: return json.load(r)
-def page(path, params=None, limit=100):
-    p=dict(params or {}); p["per_page"]=100; out=[]
-    for n in range(1,10):
-        p["page"]=n; batch=gh(path,p)
-        if not batch: break
-        out.extend(batch)
-        if len(batch)<100 or len(out)>=limit: break
-    return out[:limit]
-def slug(s):
-    normalized=re.sub(r"[^A-Za-z0-9]+","-",s.upper()).strip("-") or "UNNAMED"
-    digest=hashlib.sha256(s.encode("utf-8")).hexdigest()[:10].upper()
-    return normalized[:60]+"-"+digest
-def rec(rid,cat,title,ctx,stype,sref,content,tags,links=None,status="active"):
-    return {"id":rid,"timestamp":NOW,"category":cat,"title":title,"context":ctx,"priority":"P2","status":status,"version":"v1.0.0","source":{"type":stype,"ref":sref,"commit":os.environ.get("GITHUB_SHA","")},"tags":sorted(set(tags)),"links":links or [],"content":content.strip()}
-def main():
-    GENERATED.mkdir(parents=True,exist_ok=True)
-    try: files=subprocess.check_output(["git","ls-tree","-r","--name-only","HEAD"],cwd=ROOT,text=True).splitlines()
-    except Exception: files=[]
-    records=[]; top=sorted({p.split("/")[0] for p in files if p}); comps=sorted({p.split("/")[1] for p in files if p.startswith("components/") and len(p.split("/"))>1})
-    records.append(rec("ATC-KMS-REPOSITORY-STRUCTURE","architecture","Repository structure: "+REPO,"Automatically indexed repository structure.","github","https://github.com/"+REPO,"Top-level entries: "+", ".join(top)+"\n\nComponents: "+", ".join(comps),["repository","structure","generated"],[{"relation":"contains","target":"ATC-KMS-COMPONENT-"+slug(c)} for c in comps]))
-    for c in comps:
-        paths=[p for p in files if p.startswith("components/"+c+"/")]; manifests=[p for p in paths if Path(p).name in {"Cargo.toml","package.json","pyproject.toml"}]
-        records.append(rec("ATC-KMS-COMPONENT-"+slug(c),"module","Component: "+c,"Component subtree indexed from "+REPO+".","file","components/"+c,"Files: "+str(len(paths))+"\n\nManifests: "+(", ".join(manifests) or "none"),["component",c,"generated"],[{"relation":"part-of","target":"ATC-KMS-REPOSITORY-STRUCTURE"}]))
-    for p in files:
-        if Path(p).name in {"ARCHITECTURE.md","CHANGELOG.md","MIGRATION_MANIFEST.yaml","Cargo.toml","SECURITY.md","CONTRIBUTING.md"} or "architecture" in Path(p).name.lower():
-            records.append(rec("ATC-KMS-SOURCE-"+slug(p),"evidence","Indexed source: "+p,"Repository architecture, release, security, migration, or build source.","file",p,"Source file present at "+p+".",["source","generated"]))
-    for pr in page("/repos/"+REPO+"/pulls",{"state":"all","sort":"updated","direction":"desc"}):
-        n=pr["number"]; merged=bool(pr.get("merged_at")); status="completed" if merged else ("archived" if pr["state"]=="closed" else "active")
-        body=(pr.get("body") or "").strip(); content="State: "+pr["state"]+"\nMerged: "+str(merged)+"\nDraft: "+str(bool(pr.get("draft")))+"\n\n"+body
-        records.append(rec("ATC-KMS-PR-"+str(n),"change","PR #"+str(n)+": "+pr["title"],"Pull request "+str(n)+" in "+REPO+".","pr",pr["html_url"],content,["github","pull-request","generated"],status=status))
-    for issue in page("/repos/"+REPO+"/issues",{"state":"all","sort":"updated","direction":"desc"}):
-        if "pull_request" in issue: continue
-        n=issue["number"]; status="active" if issue["state"]=="open" else "archived"; content="State: "+issue["state"]+"\n\n"+(issue.get("body") or "").strip()
-        records.append(rec("ATC-KMS-ISSUE-"+str(n),"discussion","Issue #"+str(n)+": "+issue["title"],"Issue "+str(n)+" in "+REPO+".","issue",issue["html_url"],content,["github","issue","generated"],status=status))
-    for c in page("/repos/"+REPO+"/commits",{"sha":"main"}):
-        sha=c["sha"]; title=(c.get("commit",{}).get("message") or sha).splitlines()[0]
-        records.append(rec("ATC-KMS-COMMIT-"+sha[:12].upper(),"change","Commit: "+title,"Git commit "+sha+" on "+REPO+".","commit",c["html_url"],c.get("commit",{}).get("message",""),["git","commit","generated"]))
-    ids={r["id"] for r in records}
-    for r in records:
-        for a,b in re.findall(r"(?:PR|pr)\s*#(\d+)|(?:issue|Issue)\s*#(\d+)",r["content"]):
-            target="ATC-KMS-PR-"+(a or b) if a else "ATC-KMS-ISSUE-"+b
-            if target in ids: r["links"].append({"relation":"references","target":target})
-    for old in GENERATED.glob("*.json"): old.unlink()
-    for r in sorted(records,key=lambda x:x["id"]): (GENERATED/(r["id"]+".json")).write_text(json.dumps(r,indent=2,ensure_ascii=False)+"\n")
-    registry=json.loads(REGISTRY.read_text()); existing=[x for x in registry.get("records",[]) if x.get("managed_by")!="atc-kms-indexer"]
-    registry["records"]=existing+[{"id":r["id"],"path":"records/generated/"+r["id"]+".json","managed_by":"atc-kms-indexer"} for r in sorted(records,key=lambda x:x["id"])]
-    registry["last_updated"]=NOW; registry["indexer"]={"name":"atc-kms-indexer","version":"v1.0.0","generated_record_count":len(records)}
-    REGISTRY.write_text(json.dumps(registry,indent=2,ensure_ascii=False)+"\n"); print("ATC-KMS indexed",len(records),"records from",REPO)
-if __name__=="__main__": main()
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+KMS = ROOT / "docs" / "knowledge-system"
+GENERATED = KMS / "records" / "generated"
+REGISTRY = KMS / "registry.json"
+ORG = "A-TownChain-Okosystems"
+REPO = os.environ.get("GITHUB_REPOSITORY", f"{ORG}/a-townchain-ecosystem")
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+API = "https://api.github.com"
+STANDARDS_REPO = f"{ORG}/atc-standards"
+REPOSITORY_REGISTRY_PATH = "registry/repositories.yaml"
+INDEXER_VERSION = "v1.1.0"
+SOURCE_NAMES = {
+    "README.md", "ARCHITECTURE.md", "CHANGELOG.md", "SECURITY.md",
+    "CONTRIBUTING.md", "Cargo.toml", "package.json", "pyproject.toml",
+    "go.mod", "Makefile", "CMakeLists.txt", ".atc-repository.yaml",
+    "repository.yaml", "requirements.txt",
+}
+SOURCE_DIRS = ("docs/", "specs/", "standards/", "architecture/", "adrs/", "adr/")
+NOW = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def api_get(url: str) -> tuple[Any, dict[str, str]]:
+    if url.startswith("/"):
+        url = API + url
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.github.com":
+        raise RuntimeError(f"Refusing unexpected API URL: {url}")
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "ATC-KMS-indexer",
+    }
+    if TOKEN:
+        headers["Authorization"] = "Bearer " + TOKEN
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=45) as response:
+        payload = json.load(response)
+        response_headers = {k.lower(): v for k, v in response.headers.items()}
+    return payload, response_headers
+
+
+def api_pages(path: str, params: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    query = urllib.parse.urlencode(params or {})
+    url = API + path + (("?" + query) if query else "")
+    result: list[dict[str, Any]] = []
+    while url:
+        batch, headers = api_get(url)
+        if not isinstance(batch, list):
+            raise RuntimeError(f"Expected paginated list from {url}")
+        result.extend(batch)
+        link = headers.get("link", "")
+        next_url = None
+        for part in link.split(","):
+            match = re.match(r'\s*<([^>]+)>;\s*rel="([^"]+)"', part)
+            if match and match.group(2) == "next":
+                next_url = match.group(1)
+                break
+        url = next_url
+    return result
+
+
+def parse_repository_registry(text: str) -> list[dict[str, Any]]:
+    """Parse the registry's documented inline repository records without PyYAML."""
+    in_repositories = False
+    rows: list[dict[str, Any]] = []
+    for line in text.splitlines():
+        if line.strip() == "repositories:":
+            in_repositories = True
+            continue
+        if not in_repositories:
+            continue
+        if line and not line.startswith("  - {"):
+            if not line.startswith(" "):
+                break
+            continue
+        if not line.startswith("  - {"):
+            continue
+        fields = dict(re.findall(r"([A-Za-z_][A-Za-z0-9_]*):\s*('[^']*'|\"[^\"]*\"|[^,}]+)", line))
+        clean = {k: v.strip().strip("'\"") for k, v in fields.items()}
+        if "name" not in clean or clean.get("canonical") not in {"true", "false"}:
+            raise RuntimeError(f"Invalid repository registry row: {line}")
+        clean["canonical"] = clean["canonical"] == "true"
+        clean["exempt"] = clean.get("exempt", "false") == "true"
+        rows.append(clean)
+    if not rows:
+        raise RuntimeError("No repository entries found in normative registry")
+    names = [row["name"] for row in rows]
+    if len(names) != len(set(names)):
+        raise RuntimeError("Duplicate repository names in normative registry")
+    return rows
+
+
+def stable_slug(value: str) -> str:
+    normalized = re.sub(r"[^A-Z0-9]+", "-", value.upper()).strip("-") or "UNNAMED"
+    digest = hashlib.sha256(value.encode("utf-8")).hexdigest()[:10].upper()
+    return normalized[:54] + "-" + digest
+
+
+def record(record_id: str, category: str, title: str, context: str,
+           source_type: str, source_ref: str, commit: str, timestamp: str,
+           content: str, tags: list[str], status: str = "active") -> dict[str, Any]:
+    return {
+        "id": record_id,
+        "timestamp": timestamp,
+        "category": category,
+        "title": title,
+        "context": context,
+        "priority": "P2",
+        "status": status,
+        "version": "v1.0.0",
+        "source": {"type": source_type, "ref": source_ref, "commit": commit},
+        "tags": sorted(set(tags)),
+        "links": [],
+        "content": content.strip(),
+    }
+
+
+def selected_source_path(path: str) -> bool:
+    name = Path(path).name
+    return name in SOURCE_NAMES or path.startswith(SOURCE_DIRS)
+
+
+def registry_payload() -> tuple[list[dict[str, Any]], str, str]:
+    repo_meta, _ = api_get(f"/repos/{STANDARDS_REPO}")
+    branch = repo_meta["default_branch"]
+    commit_obj, _ = api_get(f"/repos/{STANDARDS_REPO}/commits/{branch}")
+    commit_sha = commit_obj["sha"]
+    content_obj, _ = api_get(
+        f"/repos/{STANDARDS_REPO}/contents/{REPOSITORY_REGISTRY_PATH}?ref={branch}"
+    )
+    raw = base64.b64decode(content_obj["content"]).decode("utf-8")
+    rows = parse_repository_registry(raw)
+    declared_count = re.search(r"^count:\s*(\d+)\s*$", raw, re.MULTILINE)
+    if declared_count and int(declared_count.group(1)) != len(rows):
+        raise RuntimeError(
+            f"Repository registry count mismatch: {declared_count.group(1)} != {len(rows)}"
+        )
+    return rows, commit_sha, content_obj["sha"]
+
+
+def repo_snapshot(name: str) -> tuple[str, str, list[dict[str, Any]]]:
+    full_name = f"{ORG}/{name}"
+    meta, _ = api_get(f"/repos/{full_name}")
+    if meta.get("archived") and meta.get("default_branch") is None:
+        raise RuntimeError(f"Archived repository has no default branch: {full_name}")
+    branch = meta.get("default_branch")
+    if not branch:
+        raise RuntimeError(f"No default branch for {full_name}")
+    commit_obj, _ = api_get(
+        f"/repos/{full_name}/commits/{urllib.parse.quote(branch, safe='')}"
+    )
+    commit_sha = commit_obj["sha"]
+    committed_at = (
+        commit_obj.get("commit", {}).get("committer", {}).get("date")
+        or commit_obj.get("commit", {}).get("author", {}).get("date")
+    )
+    if not committed_at:
+        raise RuntimeError(f"No commit timestamp for {full_name}@{commit_sha}")
+    tree_obj, _ = api_get(f"/repos/{full_name}/git/trees/{commit_sha}?recursive=1")
+    if tree_obj.get("truncated"):
+        raise RuntimeError(f"Truncated Git tree for {full_name}@{commit_sha}")
+    entries = tree_obj.get("tree")
+    if not isinstance(entries, list):
+        raise RuntimeError(f"Missing Git tree entries for {full_name}@{commit_sha}")
+    return commit_sha, committed_at, entries
+
+
+def main() -> None:
+    GENERATED.mkdir(parents=True, exist_ok=True)
+    source_rows, registry_commit, registry_blob = registry_payload()
+    canonical = [r for r in source_rows if r["canonical"] and not r["exempt"]]
+    if REPO.split("/", 1)[0] != ORG:
+        raise RuntimeError(f"Unexpected organization for indexer target: {REPO}")
+
+    records: list[dict[str, Any]] = []
+    scanned: list[dict[str, str]] = []
+    # Canonical repositories are indexed; migrated/frozen repositories remain
+    # represented as aliases and are never scanned as duplicate implementations.
+    for row in source_rows:
+        name = row["name"]
+        if not row["canonical"]:
+            if row.get("migrated_to"):
+                rid = "ATC-KMS-MIGRATION-" + stable_slug(name + "->" + row["migrated_to"])
+                records.append(record(
+                    rid, "architecture", f"Migrated repository: {name}",
+                    f"Non-canonical repository retained as a historical alias; canonical target is {row['migrated_to']}.",
+                    "file",
+                    f"https://github.com/{STANDARDS_REPO}/blob/{registry_commit}/{REPOSITORY_REGISTRY_PATH}",
+                    registry_commit, NOW,
+                    f"Repository: {name}\nStatus: {row.get('status', 'unspecified')}\nMigrated to: {row['migrated_to']}\nRegistry blob SHA: {registry_blob}",
+                    ["repository", "migration", "historical", "generated"],
+                    "archived" if row.get("status") == "archived" else "deprecated",
+                ))
+
+    for row in canonical:
+        name = row["name"]
+        if name == REPO.split("/", 1)[1]:
+            commit_sha = os.environ.get("GITHUB_SHA", "")
+            if not commit_sha:
+                raise RuntimeError("GITHUB_SHA is required for the current repository snapshot")
+            commit_obj, _ = api_get(f"/repos/{ORG}/{name}/commits/{commit_sha}")
+            committed_at = (
+                commit_obj.get("commit", {}).get("committer", {}).get("date")
+                or commit_obj.get("commit", {}).get("author", {}).get("date")
+            )
+            tree_obj, _ = api_get(f"/repos/{ORG}/{name}/git/trees/{commit_sha}?recursive=1")
+            if tree_obj.get("truncated"):
+                raise RuntimeError(f"Truncated Git tree for {ORG}/{name}@{commit_sha}")
+            entries = tree_obj.get("tree")
+        else:
+            commit_sha, committed_at, entries = repo_snapshot(name)
+        if not committed_at:
+            raise RuntimeError(f"No commit timestamp for {ORG}/{name}@{commit_sha}")
+        scanned.append({"repository": f"{ORG}/{name}", "commit": commit_sha})
+        repo_id = "ATC-KMS-REPOSITORY-" + stable_slug(name + "@" + commit_sha)
+        records.append(record(
+            repo_id, "project", f"Repository snapshot: {name}",
+            f"Canonical repository snapshot from the normative repository registry.",
+            "github", f"https://github.com/{ORG}/{name}/tree/{commit_sha}",
+            commit_sha, committed_at,
+            f"Repository: {ORG}/{name}\nCommit: {commit_sha}\nRegistry ID: {row.get('id', '')}\nDomain: {row.get('domain', '')}\nLayer: {row.get('layer', '')}\nCriticality: {row.get('criticality', '')}\nSecurity class: {row.get('security_class', '')}",
+            ["repository", "canonical", "generated"],
+        ))
+        for entry in entries:
+            path = entry.get("path", "")
+            if entry.get("type") != "blob" or not selected_source_path(path):
+                continue
+            blob_sha = entry.get("sha", "")
+            if not blob_sha:
+                raise RuntimeError(f"Missing blob SHA: {ORG}/{name}/{path}")
+            ref = f"https://github.com/{ORG}/{name}/blob/{commit_sha}/{path}"
+            rid = "ATC-KMS-SOURCE-" + stable_slug(f"{name}/{path}@{blob_sha}")
+            records.append(record(
+                rid, "evidence", f"Source: {name}/{path}",
+                f"Immutable source reference indexed from canonical repository {ORG}/{name}.",
+                "file", ref, commit_sha, committed_at,
+                f"Repository: {ORG}/{name}\nPath: {path}\nCommit: {commit_sha}\nBlob SHA: {blob_sha}\nSource URL: {ref}",
+                ["source", "canonical", "generated"],
+            ))
+
+    # Keep mutable GitHub work-item snapshots scoped to this control-plane repo.
+    for pr in api_pages(f"/repos/{REPO}/pulls", {"state": "all", "sort": "updated", "direction": "desc"}):
+        number = pr["number"]
+        updated = pr.get("updated_at") or pr.get("created_at") or NOW
+        digest = hashlib.sha256((pr.get("html_url", "") + updated).encode()).hexdigest()[:10].upper()
+        merged = bool(pr.get("merged_at"))
+        status = "completed" if merged else ("archived" if pr["state"] == "closed" else "active")
+        records.append(record(
+            f"ATC-KMS-PR-{number}-{digest}", "change", f"PR #{number}: {pr['title']}",
+            f"Pull request snapshot in {REPO}.", "pr", pr["html_url"], pr.get("head", {}).get("sha", ""),
+            updated, (pr.get("body") or "").strip(),
+            ["github", "pull-request", "generated"], status,
+        ))
+    for issue in api_pages(f"/repos/{REPO}/issues", {"state": "all", "sort": "updated", "direction": "desc"}):
+        if "pull_request" in issue:
+            continue
+        number = issue["number"]
+        updated = issue.get("updated_at") or issue.get("created_at") or NOW
+        digest = hashlib.sha256((issue.get("html_url", "") + updated).encode()).hexdigest()[:10].upper()
+        status = "active" if issue["state"] == "open" else "archived"
+        records.append(record(
+            f"ATC-KMS-ISSUE-{number}-{digest}", "discussion", f"Issue #{number}: {issue['title']}",
+            f"Issue snapshot in {REPO}.", "issue", issue["html_url"], "",
+            updated, (issue.get("body") or "").strip(),
+            ["github", "issue", "generated"], status,
+        ))
+
+    # Validate the complete scan before touching the filesystem.
+    ids = [r["id"] for r in records]
+    if len(ids) != len(set(ids)):
+        raise RuntimeError("Duplicate generated record IDs")
+    for item in records:
+        if not item["content"] or not item["source"]["ref"]:
+            raise RuntimeError(f"Incomplete record: {item['id']}")
+
+    # Append-only write: immutable IDs include the source commit/blob or update
+    # timestamp. Existing records are never deleted or overwritten.
+    existing_registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    old_entries = existing_registry.get("records", [])
+    old_by_id = {entry["id"]: entry for entry in old_entries if "id" in entry}
+    for item in sorted(records, key=lambda x: x["id"]):
+        path = GENERATED / f"{item['id']}.json"
+        serialized = json.dumps(item, indent=2, ensure_ascii=False) + "\n"
+        if path.exists():
+            if path.read_text(encoding="utf-8") != serialized:
+                raise RuntimeError(f"Immutable record collision: {item['id']}")
+        else:
+            path.write_text(serialized, encoding="utf-8")
+        old_by_id[item["id"]] = {
+            "id": item["id"],
+            "path": "records/generated/" + path.name,
+            "managed_by": "atc-kms-indexer",
+        }
+
+    existing_registry["records"] = sorted(old_by_id.values(), key=lambda x: x["id"])
+    existing_registry["last_updated"] = NOW
+    existing_registry["indexer"] = {
+        "name": "atc-kms-indexer",
+        "version": INDEXER_VERSION,
+        "generated_record_count": len(list(GENERATED.glob("*.json"))),
+        "registry_source": f"https://github.com/{STANDARDS_REPO}/blob/{registry_commit}/{REPOSITORY_REGISTRY_PATH}",
+        "registry_commit": registry_commit,
+        "registry_blob_sha": registry_blob,
+        "canonical_repository_count": len(canonical),
+        "scanned_repositories": scanned,
+    }
+    temp_path = REGISTRY.with_suffix(".json.tmp")
+    temp_path.write_text(json.dumps(existing_registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp_path.replace(REGISTRY)
+    print(
+        f"ATC-KMS indexed {len(records)} new/current immutable records across "
+        f"{len(scanned)}/{len(canonical)} canonical repositories; "
+        f"retained {len(old_entries)} historical registry entries."
+    )
+
+
+if __name__ == "__main__":
+    main()
