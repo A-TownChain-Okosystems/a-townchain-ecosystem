@@ -21,6 +21,9 @@ exclude = [
   # integration haengt per Pfad an components/atc-sdk (kein Manifest) und macht
   # damit das Laden des gesamten Workspace unmoeglich.
   "integration",
+  # atc-bridge ist ein eigenstaendiges importiertes Modul ohne eigene Workspace-
+  # Definition. Es wird nicht in den Umbrella-Workspace aufgenommen.
+  "components/atc-interop/modules/atc-bridge",
   # modules/atc-blockchain/kernel wurde am 14.11.2026 nach E4 geloescht: eine
   # minifizierte Kopie von globus-os/.../service_space/src/blockchain.rs ohne die
   # importierten Module mempool/consensus/security, also nicht baubar und Duplikat.
