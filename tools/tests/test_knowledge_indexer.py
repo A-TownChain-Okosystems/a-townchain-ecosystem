@@ -41,6 +41,7 @@ repositories:
         self.assertTrue(kms.selected_source_path("docs/architecture/overview.md"))
         self.assertTrue(kms.selected_source_path("Cargo.toml"))
         self.assertTrue(kms.selected_source_path("src/README.md"))
+        self.assertTrue(kms.selected_source_path(".atc/evidence/evidence.yaml", ".atc/evidence/evidence.yaml"))
         self.assertFalse(kms.selected_source_path("target/debug/binary"))
 
     def test_stable_slug_is_repeatable_and_safe(self):
