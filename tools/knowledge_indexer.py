@@ -141,11 +141,14 @@ def selected_source_path(path: str) -> bool:
     return name in SOURCE_NAMES or path.startswith(SOURCE_DIRS)
 
 
-def registry_payload() -> tuple[list[dict[str, Any]], str, str]:
+def registry_payload() -> tuple[list[dict[str, Any]], str, str, str]:
     repo_meta, _ = api_get(f"/repos/{STANDARDS_REPO}")
     branch = repo_meta["default_branch"]
     commit_obj, _ = api_get(f"/repos/{STANDARDS_REPO}/commits/{branch}")
     commit_sha = commit_obj["sha"]
+    registry_time = (commit_obj.get("commit", {}).get("committer", {}).get("date") or commit_obj.get("commit", {}).get("author", {}).get("date"))
+    if not registry_time:
+        raise RuntimeError("Standards registry commit has no timestamp")
     content_obj, _ = api_get(
         f"/repos/{STANDARDS_REPO}/contents/{REPOSITORY_REGISTRY_PATH}?ref={branch}"
     )
@@ -156,7 +159,7 @@ def registry_payload() -> tuple[list[dict[str, Any]], str, str]:
         raise RuntimeError(
             f"Repository registry count mismatch: {declared_count.group(1)} != {len(rows)}"
         )
-    return rows, commit_sha, content_obj["sha"]
+    return rows, commit_sha, content_obj["sha"], registry_time
 
 
 def repo_snapshot(name: str) -> tuple[str, str, list[dict[str, Any]]]:
@@ -188,7 +191,7 @@ def repo_snapshot(name: str) -> tuple[str, str, list[dict[str, Any]]]:
 
 def main() -> None:
     GENERATED.mkdir(parents=True, exist_ok=True)
-    source_rows, registry_commit, registry_blob = registry_payload()
+    source_rows, registry_commit, registry_blob, registry_time = registry_payload()
     canonical = [r for r in source_rows if r["canonical"] and not r["exempt"]]
     if REPO.split("/", 1)[0] != ORG:
         raise RuntimeError(f"Unexpected organization for indexer target: {REPO}")
@@ -201,13 +204,13 @@ def main() -> None:
         name = row["name"]
         if not row["canonical"]:
             if row.get("migrated_to"):
-                rid = "ATC-KMS-MIGRATION-" + stable_slug(name + "->" + row["migrated_to"])
+                rid = "ATC-KMS-MIGRATION-" + stable_slug(name + "->" + row["migrated_to"] + "@" + registry_blob)
                 records.append(record(
                     rid, "architecture", f"Migrated repository: {name}",
                     f"Non-canonical repository retained as a historical alias; canonical target is {row['migrated_to']}.",
                     "file",
                     f"https://github.com/{STANDARDS_REPO}/blob/{registry_commit}/{REPOSITORY_REGISTRY_PATH}",
-                    registry_commit, NOW,
+                    registry_commit, registry_time,
                     f"Repository: {name}\nStatus: {row.get('status', 'unspecified')}\nMigrated to: {row['migrated_to']}\nRegistry blob SHA: {registry_blob}",
                     ["repository", "migration", "historical", "generated"],
                     "archived" if row.get("status") == "archived" else "deprecated",
