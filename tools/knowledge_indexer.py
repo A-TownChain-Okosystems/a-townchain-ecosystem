@@ -119,7 +119,11 @@ def stable_slug(value: str) -> str:
 
 def record(record_id: str, category: str, title: str, context: str,
            source_type: str, source_ref: str, commit: str, timestamp: str,
-           content: str, tags: list[str], status: str = "active") -> dict[str, Any]:
+           content: str, tags: list[str], status: str = "active",
+           blob_sha: str | None = None) -> dict[str, Any]:
+    source = {"type": source_type, "ref": source_ref, "commit": commit}
+    if blob_sha:
+        source["blob"] = blob_sha
     return {
         "id": record_id,
         "timestamp": timestamp,
@@ -129,7 +133,7 @@ def record(record_id: str, category: str, title: str, context: str,
         "priority": "P2",
         "status": status,
         "version": "v1.0.0",
-        "source": {"type": source_type, "ref": source_ref, "commit": commit},
+        "source": source,
         "tags": sorted(set(tags)),
         "links": [],
         "content": content.strip(),
@@ -214,6 +218,7 @@ def main() -> None:
                     f"Repository: {name}\nStatus: {row.get('status', 'unspecified')}\nMigrated to: {row['migrated_to']}\nRegistry blob SHA: {registry_blob}",
                     ["repository", "migration", "historical", "generated"],
                     "archived" if row.get("status") == "archived" else "deprecated",
+                    blob_sha=registry_blob,
                 ))
 
     for row in canonical:
@@ -247,7 +252,9 @@ def main() -> None:
         ))
         for entry in entries:
             path = entry.get("path", "")
-            if entry.get("type") != "blob" or not selected_source_path(path):
+            if entry.get("type") != "blob" or not (
+                selected_source_path(path) or path == row.get("evidence")
+            ):
                 continue
             blob_sha = entry.get("sha", "")
             if not blob_sha:
@@ -260,6 +267,7 @@ def main() -> None:
                 "file", ref, commit_sha, committed_at,
                 f"Repository: {ORG}/{name}\nPath: {path}\nCommit: {commit_sha}\nBlob SHA: {blob_sha}\nSource URL: {ref}",
                 ["source", "canonical", "generated"],
+                blob_sha=blob_sha,
             ))
 
     # Keep mutable GitHub work-item snapshots scoped to this control-plane repo.
@@ -326,6 +334,7 @@ def main() -> None:
         "registry_commit": registry_commit,
         "registry_blob_sha": registry_blob,
         "canonical_repository_count": len(canonical),
+        "canonical_repositories": [f"{ORG}/{item['name']}" for item in canonical],
         "scanned_repositories": scanned,
     }
     temp_path = REGISTRY.with_suffix(".json.tmp")
