@@ -9,10 +9,17 @@ on:
     paths-ignore:
       - 'docs/knowledge-system/records/generated/**'
       - 'docs/knowledge-system/registry.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/knowledge-indexer.yml'
+      - 'tools/knowledge_indexer.py'
+      - 'tools/tests/test_knowledge_indexer.py'
+      - 'docs/knowledge-system/**'
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
   issues: read
 
 concurrency:
@@ -26,29 +33,65 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Build knowledge index
+
+      - name: Python syntax check
+        run: python3 -m py_compile tools/knowledge_indexer.py tools/tests/test_knowledge_indexer.py
+
+      - name: Knowledge Indexer unit tests
+        run: python3 -m unittest discover -s tools/tests -p 'test_knowledge_indexer.py' -v
+
+      - name: Build knowledge index from normative repository registry
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SHA: ${{ github.sha }}
         run: python3 tools/knowledge_indexer.py
-      - name: Validate generated records
+
+      - name: Validate generated records and registry references
+        if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
           import json, pathlib, re
-          root=pathlib.Path("docs/knowledge-system")
-          reg=json.loads((root/"registry.json").read_text())
-          ids=set()
-          for p in (root/"records/generated").glob("*.json"):
-              r=json.loads(p.read_text()); assert re.fullmatch(r"ATC-KMS-[A-Z0-9-]+",r["id"]); assert r["id"] not in ids,r["id"]; ids.add(r["id"])
-          assert reg["indexer"]["generated_record_count"]==len(ids)
-          print("Validated",len(ids),"generated records.")
+          root = pathlib.Path("docs/knowledge-system")
+          reg = json.loads((root / "registry.json").read_text(encoding="utf-8"))
+          generated = root / "records/generated"
+          files = sorted(generated.glob("*.json"))
+          ids = set()
+          for path in files:
+              record = json.loads(path.read_text(encoding="utf-8"))
+              assert re.fullmatch(r"ATC-KMS-[A-Z0-9-]+", record["id"]), path
+              assert record["id"] not in ids, record["id"]
+              ids.add(record["id"])
+              assert record["source"]["ref"], record["id"]
+              assert record["source"]["commit"], record["id"]
+          indexed = {entry["id"]: entry["path"] for entry in reg["records"]}
+          for record_id in ids:
+              assert record_id in indexed, f"record missing from registry: {record_id}"
+              assert (root / indexed[record_id]).is_file(), record_id
+          assert reg["indexer"]["generated_record_count"] == len(files)
+          assert reg["indexer"]["canonical_repository_count"] == len(reg["indexer"]["scanned_repositories"])
+          print(f"Validated {len(ids)} immutable generated records.")
+          print(f"Scanned {len(reg['indexer']['scanned_repositories'])} canonical repositories.")
           PY
-      - name: Commit indexed knowledge
-        run: |
-          git config user.name "A-TownChain Knowledge Indexer"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/knowledge-system/records/generated docs/knowledge-system/registry.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(kms): update repository knowledge index"
-          git push
+
+      - name: Create or update knowledge-index PR
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/knowledge-indexer
+          delete-branch: false
+          add-paths: |
+            docs/knowledge-system/records/generated/
+            docs/knowledge-system/registry.json
+          commit-message: "chore(kms): update repository knowledge index"
+          title: "chore(kms): update repository knowledge index"
+          body: |
+            Automated ATC-KMS refresh from the normative atc-standards repository registry.
+
+            - Canonical repositories are indexed by immutable commit and blob SHA.
+            - Historical generated records are append-only; no generated record is deleted.
+            - Migrated repositories remain represented as historical aliases.
+            - Validation and source-scan completeness are required before this PR is created.
+            - This workflow never pushes directly to protected main.
