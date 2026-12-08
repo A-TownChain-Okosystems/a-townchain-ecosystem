@@ -47,40 +47,102 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: python3 tools/knowledge_indexer.py
 
-      - name: Validate generated records and registry references
+      - name: Validate generated records, registry coverage and SHA provenance
         run: |
           python3 -m pip install --disable-pip-version-check 'jsonschema==4.23.0'
           python3 - <<'PY'
-          import json, pathlib, re
-          from jsonschema import Draft202012Validator
+          import hashlib, json, pathlib, re
+          from jsonschema import Draft202012Validator, FormatChecker
+
           root = pathlib.Path("docs/knowledge-system")
           reg = json.loads((root / "registry.json").read_text(encoding="utf-8"))
           schema = json.loads((root / "schema.json").read_text(encoding="utf-8"))
-          validator = Draft202012Validator(schema)
+          validator = Draft202012Validator(schema, format_checker=FormatChecker())
           generated = root / "records/generated"
           files = sorted(generated.glob("*.json"))
           ids = set()
+          file_hashes = {}
+          indexed = {}
+          for entry in reg["records"]:
+              rid, relpath = entry["id"], entry["path"]
+              assert rid not in indexed, f"duplicate registry ID: {rid}"
+              indexed[rid] = relpath
+              assert (root / relpath).is_file(), f"registry path missing: {rid} -> {relpath}"
+
+          sha_pattern = re.compile(r"[0-9a-f]{40}")
+          provenance_counts = {"repository": 0, "source": 0, "migration": 0, "pr": 0, "issue": 0}
           for path in files:
-              record = json.loads(path.read_text(encoding="utf-8"))
+              raw = path.read_bytes()
+              record = json.loads(raw)
               errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))
               assert not errors, f"schema violation in {path}: {errors[0].message if errors else ''}"
-              assert re.fullmatch(r"ATC-KMS-[A-Z0-9-]+", record["id"]), path
-              assert record["id"] not in ids, record["id"]
-              ids.add(record["id"])
-              assert record["source"]["ref"], record["id"]
-              assert record["source"]["commit"], record["id"]
-          indexed = {entry["id"]: entry["path"] for entry in reg["records"]}
-          for record_id in ids:
-              assert record_id in indexed, f"record missing from registry: {record_id}"
-              assert (root / indexed[record_id]).is_file(), record_id
-          assert reg["indexer"]["generated_record_count"] == len(files)
-          assert reg["indexer"]["canonical_repository_count"] == len(reg["indexer"]["scanned_repositories"])
-          scanned = reg["indexer"]["scanned_repositories"]
-          assert len({item['repository'] for item in scanned}) == len(scanned), "duplicate repository scan"
-          assert all(re.fullmatch(r"[0-9a-f]{40}", item['commit']) for item in scanned), "invalid repository commit SHA"
-          print(f"Validated {len(ids)} immutable generated records.")
-          print(f"Scanned {len(reg['indexer']['scanned_repositories'])} canonical repositories.")
+              rid = record["id"]
+              assert rid not in ids, f"duplicate generated ID: {rid}"
+              ids.add(rid)
+              assert indexed.get(rid) == str(path.relative_to(root)), f"registry mismatch: {rid}"
+              source = record["source"]
+              assert source["ref"], f"missing source ref: {rid}"
+              assert sha_pattern.fullmatch(source.get("commit", "")), f"invalid commit SHA: {rid}"
+              if rid.startswith("ATC-KMS-REPOSITORY-"):
+                  provenance_counts["repository"] += 1
+              elif rid.startswith("ATC-KMS-SOURCE-"):
+                  provenance_counts["source"] += 1
+                  assert sha_pattern.fullmatch(source.get("blob", "")), f"missing/invalid blob SHA: {rid}"
+              elif rid.startswith("ATC-KMS-MIGRATION-"):
+                  provenance_counts["migration"] += 1
+                  assert sha_pattern.fullmatch(source.get("blob", "")), f"missing/invalid registry blob SHA: {rid}"
+              elif rid.startswith("ATC-KMS-PR-"):
+                  provenance_counts["pr"] += 1
+              elif rid.startswith("ATC-KMS-ISSUE-"):
+                  provenance_counts["issue"] += 1
+              file_hashes[str(path.relative_to(root))] = hashlib.sha256(raw).hexdigest()
+
+          assert ids == set(indexed), "generated files and registry entries differ"
+          meta = reg["indexer"]
+          scanned = meta["scanned_repositories"]
+          expected = set(meta["canonical_repositories"])
+          actual = {item["repository"] for item in scanned}
+          assert expected == actual, f"canonical repository coverage mismatch: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}"
+          assert len(scanned) == meta["canonical_repository_count"] == len(expected)
+          assert all(sha_pattern.fullmatch(item["commit"]) for item in scanned)
+          report = {
+              "indexer_version": meta["version"],
+              "registry_source": meta["registry_source"],
+              "registry_commit": meta["registry_commit"],
+              "registry_blob_sha": meta["registry_blob_sha"],
+              "expected_canonical_repositories": sorted(expected),
+              "scanned_repositories": sorted(scanned, key=lambda item: item["repository"]),
+              "repository_count": len(scanned),
+              "generated_record_count": len(files),
+              "registry_entry_count": len(indexed),
+              "validated_record_count": len(ids),
+              "record_provenance_counts": provenance_counts,
+              "schema_id": schema.get("$id"),
+              "record_file_sha256": file_hashes,
+          }
+          pathlib.Path("/tmp/atc-kms-scan-report.json").write_text(
+              json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+          )
+          summary = pathlib.Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as out:
+              out.write("## ATC-KMS full repository scan\\n\\n")
+              out.write(f"- Canonical repositories: **{len(scanned)}/{len(expected)}**\\n")
+              out.write(f"- Generated records schema-validated: **{len(ids)}**\\n")
+              out.write(f"- Registry entries/path references validated: **{len(indexed)}**\\n")
+              out.write(f"- Source records with blob SHA: **{provenance_counts['source']}**\\n")
+              out.write("- Repository commit SHAs and generated-record SHA-256 hashes are in the audit artifact.\\n")
+          print(f"Validated {len(ids)} generated records against schema and registry.")
+          print(f"Validated complete repository coverage: {len(scanned)}/{len(expected)}.")
+          print(f"Provenance counts: {json.dumps(provenance_counts, sort_keys=True)}")
           PY
+
+      - name: Upload immutable KMS scan evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: atc-kms-scan-evidence
+          path: /tmp/atc-kms-scan-report.json
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Create or update knowledge-index PR
         if: github.event_name != 'pull_request'
