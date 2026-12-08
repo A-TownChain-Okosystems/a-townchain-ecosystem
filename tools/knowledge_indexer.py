@@ -284,7 +284,7 @@ def main() -> None:
         status = "active" if issue["state"] == "open" else "archived"
         records.append(record(
             f"ATC-KMS-ISSUE-{number}-{digest}", "discussion", f"Issue #{number}: {issue['title']}",
-            f"Issue snapshot in {REPO}.", "issue", issue["html_url"], "",
+            f"Issue snapshot in {REPO}.", "issue", issue["html_url"], os.environ.get("GITHUB_SHA", ""),
             updated, (issue.get("body") or "").strip(),
             ["github", "issue", "generated"], status,
         ))
