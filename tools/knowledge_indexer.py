@@ -272,7 +272,7 @@ def main() -> None:
         records.append(record(
             f"ATC-KMS-PR-{number}-{digest}", "change", f"PR #{number}: {pr['title']}",
             f"Pull request snapshot in {REPO}.", "pr", pr["html_url"], pr.get("head", {}).get("sha", ""),
-            updated, (pr.get("body") or "").strip(),
+            updated, "State: " + pr["state"] + "\\nMerged: " + str(merged) + "\\nDraft: " + str(bool(pr.get("draft"))) + "\\n\\n" + (pr.get("body") or "").strip(),
             ["github", "pull-request", "generated"], status,
         ))
     for issue in api_pages(f"/repos/{REPO}/issues", {"state": "all", "sort": "updated", "direction": "desc"}):
@@ -285,7 +285,7 @@ def main() -> None:
         records.append(record(
             f"ATC-KMS-ISSUE-{number}-{digest}", "discussion", f"Issue #{number}: {issue['title']}",
             f"Issue snapshot in {REPO}.", "issue", issue["html_url"], os.environ.get("GITHUB_SHA", ""),
-            updated, (issue.get("body") or "").strip(),
+            updated, "State: " + issue["state"] + "\\n\\n" + (issue.get("body") or "").strip(),
             ["github", "issue", "generated"], status,
         ))
 
