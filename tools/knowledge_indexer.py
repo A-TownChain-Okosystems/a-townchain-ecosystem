@@ -140,9 +140,13 @@ def record(record_id: str, category: str, title: str, context: str,
     }
 
 
-def selected_source_path(path: str) -> bool:
+def selected_source_path(path: str, evidence_path: str | None = None) -> bool:
     name = Path(path).name
-    return name in SOURCE_NAMES or path.startswith(SOURCE_DIRS)
+    return (
+        name in SOURCE_NAMES
+        or path.startswith(SOURCE_DIRS)
+        or (evidence_path is not None and path == evidence_path)
+    )
 
 
 def registry_payload() -> tuple[list[dict[str, Any]], str, str, str]:
@@ -253,7 +257,7 @@ def main() -> None:
         for entry in entries:
             path = entry.get("path", "")
             if entry.get("type") != "blob" or not (
-                selected_source_path(path) or path == row.get("evidence")
+                selected_source_path(path, row.get("evidence"))
             ):
                 continue
             blob_sha = entry.get("sha", "")
