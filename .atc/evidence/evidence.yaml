@@ -20,3 +20,46 @@ components:
   atc-shivacore: {import: full-history, gate_state: inherited-red-scr-0124}
   aurora-ai: {import: full-history, gate_state: green}
   genesis-engine: {import: full-history, gate_state: inherited-red-pr-13-pending}
+
+# Append-only evidence records; historical umbrella metadata above is preserved.
+evidence_records:
+  - id: KAI-EVIDENCE-SHIVACORE-PR150-POSTMERGE-001
+    record: docs/evidence/SHIVACORE-PR150-POST-MERGE-EVIDENCE.md
+    implementation_repository: A-TownChain-Okosystems/globus-os
+    implementation_commit: 4bb01acc4c953fa26d745a2ccb10f66348183c8d
+    main_ref_verified: true
+    pr: 150
+    merge_commit: 4bb01acc4c953fa26d745a2ccb10f66348183c8d
+    classification: CI_VERIFIED
+    workflow_run_ids:
+      - 48032054552
+      - 48032054491
+      - 48032054540
+      - 48032054411
+      - 48032054344
+      - 48032054562
+      - 48032054479
+      - 48032054451
+    boot_matrix_profiles:
+      - intel-haswell
+      - intel-skylake
+      - amd-zen2
+      - amd-epyc
+      - qemu-x86-64-baseline
+      - qemu-x86-64-avx2
+    boot_matrix_result: PASS
+    hardware_gate: OPEN_NOT_TESTED
+    secure_boot_gate: OPEN_NOT_ASSERTED
+    e2e_verified: false
+    release_verified: false
+    recorded: "2026-12-08"
+
+residual_gates:
+  - id: GATE-HW-001
+    title: Physical hardware boot verification
+    status: OPEN
+    evidence_record: KAI-EVIDENCE-SHIVACORE-PR150-POSTMERGE-001
+  - id: GATE-SECURE-BOOT-001
+    title: Secure Boot signature and trust-chain verification
+    status: OPEN
+    evidence_record: KAI-EVIDENCE-SHIVACORE-PR150-POSTMERGE-001
