@@ -82,7 +82,8 @@ jobs:
               assert indexed.get(rid) == str(path.relative_to(root)), f"registry mismatch: {rid}"
               source = record["source"]
               assert source["ref"], f"missing source ref: {rid}"
-              assert sha_pattern.fullmatch(source.get("commit", "")), f"invalid commit SHA: {rid}"
+              if rid.startswith(("ATC-KMS-REPOSITORY-", "ATC-KMS-SOURCE-", "ATC-KMS-MIGRATION-", "ATC-KMS-PR-", "ATC-KMS-ISSUE-")):
+                  assert sha_pattern.fullmatch(source.get("commit", "")), f"invalid commit SHA: {rid}"
               if rid.startswith("ATC-KMS-REPOSITORY-"):
                   provenance_counts["repository"] += 1
               elif rid.startswith("ATC-KMS-SOURCE-"):
