@@ -27,12 +27,10 @@ exclude = [
   # Legacy duplicate snapshots; retained for history, not workspace members.
   "components/atc-algorithm",
   "components/atc-vm",
-  # Canonical crates own independent nested Cargo workspaces.
-  "components/a-townchain/components/algorithm",
-  "components/a-townchain/components/vm",
-  "components/a-townchain/components/sdk/modules/atc-sdk/rust",
-  "components/a-townchain/apps/atc-mining",
-  "components/a-townchain/apps/atc-node",
+  # The imported canonical a-townchain monorepo owns its own nested Cargo workspace.
+  # Exclude the entire subtree from the umbrella workspace so nested manifests
+  # resolve against components/a-townchain/Cargo.toml rather than this root.
+  "components/a-townchain",
 ]
 members = [
   "components/atc-mining",
