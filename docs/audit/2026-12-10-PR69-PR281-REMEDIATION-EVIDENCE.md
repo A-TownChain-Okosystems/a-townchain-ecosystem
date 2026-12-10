@@ -207,3 +207,79 @@ The older broad validation run `48592734529`, job `149316843131`, is not current
 - Re-run broad Ruff, Rustfmt, Clippy, determinism, integration, release readiness and all required checks after source fixes. Record the resulting exact source SHAs, run IDs, job IDs and outcomes.
 
 No merge was performed. GitHub `mergeable=true` is metadata, not technical acceptance.
+
+
+---
+
+## 10. Follow-up canonical remediation checkpoint — 2026-12-10
+
+### 10.1 Canonical PR #144: new source commit
+
+A precise Clippy correction was committed on the canonical `a-townchain` PR #144 branch:
+
+- Branch: `fix/canonical-rustfmt-39-files`
+- New head: `e0c153fd4b9562097dc8437fd542a4f817524b10`
+- File: `components/algorithm/src/poh.rs`
+- Previous blob: `75a62238e2a3e4083caa6e420c2de3f215e28450`
+- New blob: `9d1e9b19f4367335050ab33e74da9ad816e8f055`
+- Root cause: `clippy::needless_bool` at line 80, proven by ecosystem run `48595004352`, job `149325057574`.
+- Correction: return the negated terminal-slot predicate directly; this is logically equivalent and does not change consensus behavior.
+
+No fresh workflow runs were returned for this new commit at query time. It is a committed correction, not yet CI-verified. PR #144 remains OPEN/DRAFT.
+
+### 10.2 Canonical PR #144: other exact source validation blockers
+
+Run `48593168532` failed in canonical package validation:
+- Mining job `149318426275`: `cargo check --locked --manifest-path components/mining/Cargo.toml --all-targets` failed because Cargo would need to update the root `Cargo.lock`; the workflow passes `--locked`. The PR explicitly excludes lockfile changes, so its current acceptance command cannot pass until lockfile provenance is reconciled.
+- Node job `149318426830`: source package validation failed; inspect its complete log before treating Node as accepted.
+- The canonical branch does contain `components/node/src/import.rs` (blob `4a3c91193322c08c7d83bf8289035b8deb5c3209`) and `components/node/src/lib.rs` references `pub mod import`. The missing `import.rs` reported in the ecosystem mirror is a subtree synchronization omission, not a missing canonical source module.
+
+### 10.3 Canonical PR #144: full Ruff and determinism debt
+
+- Ruff run `48593169190`, job `149318428903`: **5,846 findings**, of which 2,343 are marked safe auto-fixable and 158 additional fixes require unsafe mode. Findings span multiple repository domains and include E701/E702, I001, F401, E741 and E731 among others. This is not a 22-finding problem and not limited to PR #135's changed test file. No blanket unsafe fix or CI scope reduction is permitted.
+- Determinism run `48593168825`, job `149318437706`: **48 non-allowlisted Python findings**; two byte-identical test runs passed, but the source scan failed. Findings include Genesis Chronicles contracts/engine, Genesis franchise factory, ATC engineering scripts, standards tools, file register and ecosystem knowledge indexer.
+- Markdown Lint run `48593169199`: FAIL.
+- ATC Code Quality run `48593168658`: FAIL.
+- SDK Build and Test run `48593168507`: PASS.
+- Repository Governance run `48593168790`: PASS.
+- CodeQL run `48593168544`: PASS.
+
+PR #135 only removes one unused pytest import and fixes one import-block issue in `tools/atc-sc-validator/tests/test_contract_registry_gate.py`. It is not a complete Ruff remediation. PR #135 remains OPEN/DRAFT.
+
+### 10.4 Latest PR #281 matrix at head `f71a693df31bced6bc6001cdbf4e750d6b5e19e4`
+
+| Gate | Run / job | Result |
+|---|---|---|
+| ATC Test Suite | `48595004908` | PASS |
+| Rustdoc Debt | `48595004346`, job `149325057417` | FAIL: 5,927 vs 5,837 (+90) |
+| Ecosystem Integration | `48595004446`, job `149326901693` | IN_PROGRESS at query time; Rust workspace tests passed, integration contract job running and package-ID error reported |
+| Determinism Python | `48595004401`, job `149325056307` | FAIL: 48 non-allowlisted source findings |
+| Determinism Rust | `48595004401`, job `149325057049` | FAIL: five findings, including ATCLang `lib.rs:160`, ShivaCore rate-limit clock, maintenance clocks and Genesis tools clock |
+| Blockchain VM | `48595004352`, job `149325057010` | FAIL: embedded `envelope.rs` references APIs missing from embedded `artifact.rs` |
+| Blockchain Mining | `48595004352`, job `149325057574` | FAIL: canonical algorithm Clippy `needless_bool`; corrected in canonical PR #144 but not yet validated |
+| Blockchain Node | `48595004352`, job `149325057985` | FAIL |
+| Blockchain Governance / SDK | `48595004352`, jobs `149325057981` / `149325058014` | PASS |
+| Repository Governance | `48595004358` | PASS |
+| Security Assurance | `48595004499` | PASS |
+| CodeQL / Release Readiness | `48595004433` / `48595004635` | IN_PROGRESS at query time |
+
+### 10.5 Integration boundary: architectural disposition
+
+The canonical root workspace deliberately excludes both `ecosystem/integration` and `modules/atc-blockchain/kernel` under FV-002. Inspection confirms:
+- `modules/atc-blockchain/kernel/Cargo.toml` declares a library path at `src/blockchain.rs` and no dependencies.
+- Its only visible source file is an incomplete monolithic module, not a complete canonical blockchain crate.
+- `ecosystem/integration/Cargo.toml` depends on that incomplete kernel crate.
+- `ecosystem/integration/src/lib.rs` expects legacy `atc_blockchain::Node`, mempool/state/consensus APIs and `atc_node::runtime::Runtime`.
+- Canonical `components/node/src/lib.rs` exposes bootstrap, chain, config, consensus, DID, discovery, gossip, identity, import, mempool, peers, RPC and validator modules; it does not expose a `runtime` module, and `components/node/src/runtime.rs` does not exist.
+
+Therefore this is not solved by adding `ecosystem/integration` to the root workspace, suppressing the failing Cargo command, or restoring the incomplete kernel crate. The demonstrator must be rebuilt to compose the actual canonical Node and SDK public interfaces, or a separately specified canonical runtime API must be implemented and accepted first. This architectural work remains BLOCKED pending a reviewed API contract; no speculative shim was added.
+
+### 10.6 Synchronization and merge decision
+
+- Do not synchronize the VM/Node/Mining subtree from a non-accepted canonical head.
+- Do not sync the canonical `poh.rs` Clippy fix until fresh canonical PR #144 package tests and Clippy pass.
+- Do not raise the Rustdoc baseline.
+- Do not apply 158 unsafe Ruff fixes without file-by-file review and regression tests.
+- Do not convert determinism findings to allowlist entries without call-path and semantic justification.
+- PR #281 remains technically BLOCKED; PR #144 and #135 remain OPEN/DRAFT.
+- No merge performed.
