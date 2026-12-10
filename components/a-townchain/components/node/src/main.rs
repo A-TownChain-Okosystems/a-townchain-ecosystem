@@ -37,9 +37,19 @@ fn main() -> std::io::Result<()> {
         peers.len(),
         addr
     );
-    let kette = std::sync::Arc::new(std::sync::Mutex::new(atc_node::chain::Chain::from_genesis(&genesis)));
+    let kette = std::sync::Arc::new(std::sync::Mutex::new(atc_node::chain::Chain::from_genesis(
+        &genesis,
+    )));
     {
-        let k = kette.lock().expect("Chain-Lock vergiftet");
+        // Vergifteter Lock ist ein Sicherheitszustand, kein Programmierfehler:
+        // fail closed statt panic, damit kein Weiterbetrieb mit unklarem Zustand.
+        let k = match kette.lock() {
+            Ok(k) => k,
+            Err(_) => {
+                eprintln!("Chain-Lock vergiftet - Node wird beendet");
+                return Err(std::io::Error::other("chain mutex poisoned"));
+            }
+        };
         eprintln!(
             "Devnet-Kette: Hoehe {} | Best-Hash {} | Blockmodell SCR-0117/0118 (Konsens-Loop aktiv, Devnet)",
             k.height(),
@@ -64,13 +74,19 @@ fn main() -> std::io::Result<()> {
         let mut engine = ConsensusEngine::devnet(3);
         let mut ledger = TxLedger::new();
         {
-            let mut st = konsens_status.lock().expect("Status-Lock vergiftet");
+            // Vergifteter Status-Lock darf den Node nicht beenden: fail closed,
+            // wie beim Chain-Lock. Ein panic in einem Hintergrund-Thread ist kein
+            // Sicherheitszustand, sondern ein undefinierter.
+            let mut st = match konsens_status.lock() {
+                Ok(guard) => guard,
+                Err(_) => {
+                    eprintln!("node: status mutex poisoned, consensus status unavailable");
+                    return;
+                }
+            };
             st.validators = engine.validator_set().active_validators().len();
             st.quorum_power = engine.required_power();
-            st.height = konsens_kette
-                .lock()
-                .map(|k| k.height())
-                .unwrap_or_default();
+            st.height = konsens_kette.lock().map(|k| k.height()).unwrap_or_default();
         }
         loop {
             std::thread::sleep(Duration::from_secs(2));
