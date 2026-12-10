@@ -129,3 +129,81 @@ No PASS status is claimed for these queued runs. Re-fetch the exact PR head and 
 - **PR #69:** GitHub reports mergeable; exact-head CI is green. Merge dependency: shared workflow PR #36 must be merged or its immutable workflow commit otherwise made durable in the organization default branch.
 - **PR #281:** GitHub reports mergeable, but exact-head CI is pending and determinism/integration blockers remain. **Do not merge.**
 - No merge action was performed during this remediation.
+
+
+---
+
+## 9. Live exact-head checkpoint — 2026-12-10 17:35 CET
+
+This section supersedes the pending/queued status statements in §6–§8 for the PR revisions identified below. Earlier run IDs and source revisions remain historical evidence only.
+
+### 9.1 Current pull-request and canonical source heads
+
+| Repository | PR | Current branch | Exact head | State |
+|---|---:|---|---|---|
+| `aurora-ai` | #69 | `fix/node-runtime-22.22.2` | `5e98a4e7b2084aafff58ac8373ea7a0410fe442b` | OPEN, mergeable=true |
+| `a-townchain-ecosystem` | #281 | `fix/aurora-node-runtime-22.22.2` | `bafe42725fe96cc10bc12e37f45f2bdbe989b7e7` | OPEN, mergeable=true, technical BLOCKED |
+| `a-townchain` | #135 | `fix/remove-unused-pytest-import-2026-12-07` | `bc0493ed362c117e03fc3567b8f8157c6c5d45e9` | OPEN, DRAFT, unmerged |
+| `a-townchain` | #144 | `fix/canonical-rustfmt-39-files` | `39ca8e30acf33c5cea535783f525b92ed9aa6fd6` | OPEN, DRAFT, unmerged |
+
+### 9.2 PR #69 exact-head qualification
+
+The successful validation set recorded in §6 ran against `38a9faacda12c8a990313a206bf1110bf8a16f2e`. GitHub compare confirms current head `5e98a4e7b2084aafff58ac8373ea7a0410fe442b` is exactly one commit ahead, with only `.atc/evidence/evidence.yaml` changed (4 additions / 4 deletions). A fresh Actions run set could not be retrieved for the current evidence-only head.
+
+SCR-0086 remains fixed and the prior test evidence remains valid for the code-identical parent. Markdown Lint also passed on that tested parent after the shared workflow scope correction and MD028 cleanup. Do not call the current head exact-SHA CI-verified until its own required checks are recorded.
+
+### 9.3 Canonical Aurora source-to-subtree verification
+
+The six pairs below were fetched again from canonical Aurora branch `fix/node-runtime-22.22.2` and ecosystem branch `fix/aurora-node-runtime-22.22.2`. Every pair has identical Git blob SHA:
+
+| Canonical path | Canonical = embedded blob SHA |
+|---|---|
+| `modules/atc-aistudio/package.json` | `d976f658f3d4b86474edf413b35fe0255fbb04a0` |
+| `modules/atc-aistudio/package-lock.json` | `1b169c6f35de3b906c1641eda85e1d6bf42787c3` |
+| `.github/workflows/test-suite.yml` | `0cfb5d87b3a5ffa087f5f7154cca5cf85f52e30c` |
+| `.github/workflows/code-quality.yml` | `9211ef9c79372e173229b29361d8a211fea1afc1` |
+| `.github/workflows/markdownlint.yml` | `60e7772bb6df78c811e5966e2a92f57cc82da5cb` |
+| `FILE_REGISTER.md` | `e21a11e946e4a21b0b6f57c0df368993a03b3a82` |
+
+This establishes exact content equality for these six files only; it is not full Aurora integration verification.
+
+### 9.4 PR #281 current-head Actions evidence
+
+The PR head above was tested through merge ref `23283acd0756aadf92a2443b7bf4bb6ce863434b`, merging it into base `68dca501df7f76696535e074c04efe53d8b54c5a`.
+
+| Gate | Run / job | Result and exact finding |
+|---|---|---|
+| ATC Test Suite | Run `48594000556` | PASS; includes scoped `a-townchain-python` Ruff and Aurora npm test/build |
+| Repository Governance | Run `48594000750` | PASS |
+| Security Assurance | Run `48594001032` | PASS |
+| Rustdoc Debt | Run `48594000797`, job `149321395058` | FAIL; 5,927 against baseline 5,837 (+90). Regressions: Node +16, SDK +12, VM +3, Governance +9, standards SDK +6, wallet +5, Aurora localization +3, model +1, tokenizer +25, train +21. Baseline is not to be raised. |
+| Ecosystem Integration | Run `48594000801`, job `149322581006` | FAIL; `cargo test -p atc-ecosystem-integration --all-targets`; Cargo: package ID does not match any workspace package. The separate Rust workspace check/test job in this run passed. |
+| Blockchain Core Integration — Node | Run `48594000775`, job `149321395700` | FAIL; rustfmt cannot resolve `mod import`: `components/a-townchain/components/node/src/import.rs` does not exist in the checked-out subtree. |
+| Blockchain Core Integration — Mining | Run `48594000775`, job `149321395135` | FAIL at Clippy after format/check/tests pass; `clippy::needless_bool` is denied in dependency `atc-algorithm`. |
+| Blockchain Core Integration — VM | Run `48594000775`, job `149321395806` | FAIL at compile/check; unresolved `dekodiere_strom`, `HEAD_LEN`, `StromFehler`, `operandenbreite`; private `schreibe_op`; missing `code` and `offset` methods on `ArtifactError`. |
+| Blockchain Core Integration — SDK | Run `48594000775`, job `149321395713` | PASS |
+| Blockchain Core Integration — Governance | Run `48594000775`, job `149321395884` | PASS |
+| Determinism — Python | Run `48594000603`, job `149321395778` | FAIL; wall-clock and random-module findings in Genesis/Chronicles and tooling paths. |
+| Determinism — Rust | Run `48594000603`, job `149321395877` | FAIL; wall-clock finding at `tooling/atc-engineering/crates/atc-atclang/src/lib.rs:160`. |
+| Determinism — ShivaCore / ATCLang | Run `48594000603`, jobs `149321395079` / `149321395784` | PASS |
+| Determinism — Genesis Engine | Run `48594000603`, job `149321395677` | PASS |
+| CodeQL | Run `48594000939` | IN_PROGRESS at query time |
+| Release Readiness | Run `48594000940` | IN_PROGRESS at query time |
+
+### 9.5 Ruff scope and historical evidence
+
+The older broad validation run `48592734529`, job `149316843131`, is not current-head evidence. Its log shows much broader lint debt than the earlier 22-finding summary: one Genesis Engine path alone reports 183 Ruff findings; further findings occur across SDK, contracts, Chronicles and other Python projects. Rules include E701/E702, I001, F401, E401, E741 and BLE001. The current-head ATC Test Suite's narrower kernel-scoped Ruff job passed, but the broad all-project Python validation has not been demonstrated green on the current head. Do not represent the historical 22 count as a complete inventory.
+
+### 9.6 Merge disposition and required remediation
+
+- PR #69: SCR-0086 and Markdown Lint are fixed on the tested parent revision; current evidence-only head still needs exact-head Actions validation. No merge recommendation until that is recorded.
+- PR #281: BLOCKED. The canonical dependencies #135 and #144 remain open and unmerged. Do not merge an ecosystem mirror as if those source PRs were accepted releases.
+- Resolve the missing Node `import.rs` source synchronization against canonical source; do not fabricate a stub.
+- Resolve mining Clippy at the canonical `atc-algorithm` source, then mirror the accepted source SHA.
+- Resolve ATC-VM artifact API divergence against its canonical implementation; do not create a second artifact implementation in the umbrella.
+- Review every determinism finding by execution path and inject deterministic clocks/RNG where required; no blanket allowlist.
+- Repair the integration boundary using the actual canonical node/blockchain dependency graph; do not silently skip `atc-ecosystem-integration`.
+- Remediate Rustdoc regressions at source; never increase the baseline to obtain a green gate.
+- Re-run broad Ruff, Rustfmt, Clippy, determinism, integration, release readiness and all required checks after source fixes. Record the resulting exact source SHAs, run IDs, job IDs and outcomes.
+
+No merge was performed. GitHub `mergeable=true` is metadata, not technical acceptance.
