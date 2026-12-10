@@ -19,13 +19,11 @@ jobs:
           - name: a-townchain-vm
             manifest: components/a-townchain/components/vm/Cargo.toml
           - name: atc-sdk
-            manifest: components/atc-sdk/Cargo.toml
-          - name: atc-indexer
-            manifest: components/atc-indexer/Cargo.toml
+            manifest: components/a-townchain/components/sdk/modules/atc-sdk/rust/Cargo.toml
           - name: atc-mining
-            manifest: components/atc-mining/Cargo.toml
+            manifest: components/a-townchain/components/mining/Cargo.toml
           - name: atc-node
-            manifest: components/atc-node/Cargo.toml
+            manifest: components/a-townchain/components/node/Cargo.toml
           - name: atc-governance
             manifest: components/a-townchain/modules/atc-governance/Cargo.toml
     steps:
@@ -48,4 +46,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Run full blockchain E2E gate
-        run: cargo test --manifest-path components/atc-sdk/Cargo.toml --test e2e
+        run: cargo test --manifest-path components/a-townchain/components/sdk/modules/atc-cli/Cargo.toml --test devnet_integration
