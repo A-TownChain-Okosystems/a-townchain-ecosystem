@@ -21,9 +21,9 @@ jobs:
           - name: atc-sdk
             manifest: components/a-townchain/components/sdk/modules/atc-sdk/rust/Cargo.toml
           - name: atc-mining
-            manifest: components/a-townchain/apps/atc-mining/Cargo.toml
+            manifest: components/a-townchain/components/mining/Cargo.toml
           - name: atc-node
-            manifest: components/a-townchain/apps/atc-node/Cargo.toml
+            manifest: components/a-townchain/components/node/Cargo.toml
           - name: atc-governance
             manifest: components/a-townchain/modules/atc-governance/Cargo.toml
     steps:
