@@ -48,3 +48,4 @@ members = [
 edition = "2024"
 # Aktuelles Rust Stable (1.100.0, 09.11.2026).
 rust-version = "1.100"
+license = "Apache-2.0"
