@@ -1,4 +1,4 @@
-> **Status notice — 2026-12-15:** PR #268 remains OPEN / DRAFT. All 33 repository HEADs and recursive trees have been refreshed against current default branches; existing candidate references have been reconciled. G2 remains OPEN because the path/name-based discovery rules must still be rerun reproducibly across all 43,051 tree entries and candidate content review is outstanding. Current central `main`: `68dca501df7f76696535e074c04efe53d8b54c5a`. No historical migration or automatic event capture is authorized.
+> **Status notice — 2026-12-15:** PR #268 remains OPEN / DRAFT. All 33 repository HEADs and recursive trees have been refreshed; 708 registered candidates reconcile across the manifest and five batches. G2 is BLOCKED because the candidate inclusion/exclusion rules are not reproducible: a diagnostic scan materially over-selects archive/wiki/module documents. The scope policy must be defined and ratified before a full deterministic candidate scan; content review is also outstanding. Current central `main`: `68dca501df7f76696535e074c04efe53d8b54c5a`. No historical migration or automatic event capture is authorized.
 
 # KAI Developer Journal
 
