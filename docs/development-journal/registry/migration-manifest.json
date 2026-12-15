@@ -5195,7 +5195,7 @@
       "git_blob_sha": "2addb00420245ee25961f41dd022b02759acb268",
       "size_bytes": 47577,
       "source_url": "https://github.com/A-TownChain-Okosystems/aurora-ai/blob/e05b172b9fe65a5fd7b5e27f8c77558422e67cf6/CHANGELOG.md",
-      "duplicate_group_id": null,
+      "duplicate_group_id": "GITBLOB-2addb00420245ee25961f41dd022b02759acb268",
       "migration_status": "PENDING_CONTENT_REVIEW",
       "imported": false
     },
@@ -9623,7 +9623,8 @@
       "source_pr_head": "bca5998778bfb6bc639e37951ffbfa722f9b3aa0",
       "migration_status": "PENDING_CONTENT_REVIEW",
       "imported": false,
-      "content_note": "PR #267 is open and unmerged; document front matter says REPORT, non-normative, status draft. It is not on main."
+      "content_note": "PR #267 is open and unmerged; document front matter says REPORT, non-normative, status draft. It is not on main.",
+      "duplicate_group_id": null
     }
   ],
   "duplicate_groups": [
