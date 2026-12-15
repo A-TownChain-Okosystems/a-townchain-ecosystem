@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "inventory_id": "KAI-DJ-G2-2026-12-06",
   "generated_at": "2026-12-06",
-  "status": "INVENTORY_CAPTURED_CONTENT_CLASSIFICATION_PENDING",
+  "status": "HISTORICAL_INVENTORY_REVALIDATION_REQUIRED",
   "scope": {
     "organization": "A-TownChain-Okosystems",
     "repository_count": 33,
@@ -14434,5 +14434,7 @@
       "classification": "YEARLY_REPORT",
       "status": "DRAFT_REPORT_NOT_MERGED"
     }
-  ]
+  ],
+  "revalidation_required": true,
+  "revalidation_note": "Inventory generated 2026-12-06 against central main e62731060eb784238e6a244ec0e2a866d8e1a45d. Current main is 68dca501df7f76696535e074c04efe53d8b54c5a as of 2026-12-15. All repository HEAD/tree/blob references must be re-fetched before treating this inventory as current G2 evidence."
 }
