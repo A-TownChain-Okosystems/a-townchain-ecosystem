@@ -2,7 +2,7 @@
 
 ## Result
 
-<badge>HEAD/TREE REVALIDATED — CANDIDATE DISCOVERY OPEN</badge>
+**HEAD/TREE REVALIDATED — CANDIDATE DISCOVERY OPEN**
 
 Live revalidation was performed against the default branch `main` of all 33 repositories in the organization scope.
 
@@ -43,6 +43,13 @@ All 33 repository HEADs and root tree SHAs are recorded in `registry/migration-m
 The PR #267 yearly report is intentionally retained as a supplemental, unmerged source. It is not counted as a current-main file and must not be treated as merged project history.
 
 The two changed blobs have been updated in the consolidated manifest and their respective inventory batches. Duplicate groups and summary counts were recomputed from the refreshed 708-entry manifest. Batch blob SHAs are rebound in the manifest.
+
+
+## Batch-integrity correction
+
+The first manifest-to-batch comparison exposed five candidate records present in the consolidated manifest but absent from the five inventory batches. These were not silently discarded: all five records were restored to their owning batches (one legacy-mirror provenance record, one Genesis Engine history log, two byte-identical ecosystem mirror records, and the supplemental PR #267 report). The manifest batch blob references were then refreshed.
+
+A subsequent structural comparison passed: 33/33 repositories represented, 708/708 candidate tuples matched between manifest and batches, all five batch blob SHAs matched, zero truncated trees, and no duplicate candidate IDs. This validates registry/batch consistency, not candidate-discovery completeness or content suitability.
 
 ## Scope limitation — G2 remains OPEN
 
