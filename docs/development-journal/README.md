@@ -1,3 +1,5 @@
+> **Status notice — 2026-12-15:** PR #268 remains a draft proposal. The G2 inventory dated 2026-12-06 is historical and its 33 repository HEAD/tree/blob references require a fresh organization-wide revalidation. The current `main` baseline is `68dca501df7f76696535e074c04efe53d8b54c5a`. No historical migration or automatic event capture is authorized by this PR.
+
 # KAI Developer Journal
 
 **System ID:** KAI-DJ  
