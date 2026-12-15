@@ -37,10 +37,10 @@
       "repository": "atclang",
       "lifecycle": "active",
       "default_branch": "main",
-      "head_sha": "516482abbfa93196ed44ed4c718d63ca43654d5f",
-      "tree_sha": "790d30e9bae6f2e9a4b30ed8bd97bf54f854c055",
+      "head_sha": "d27766782cf9bad6f34c900c86c5002eea9212f7",
+      "tree_sha": "7a6b4708998089ca7188d5f58581dbf6dc193262",
       "tree_truncated": false,
-      "tree_entries": 176,
+      "tree_entries": 177,
       "candidate_files": [
         {
           "path": "CHANGELOG.md",
@@ -78,10 +78,10 @@
       "repository": "a-townchain-os-docs",
       "lifecycle": "active",
       "default_branch": "main",
-      "head_sha": "35aa1492f947249ff680b4e0a42f6c1105c7467e",
-      "tree_sha": "614fc529f6ad7dd4d3640c9d5389dd2a92925d71",
+      "head_sha": "a77d811d733b54b81903d67486f1b9f1ec0609d8",
+      "tree_sha": "acbff631ff778524dbb7089b541687cebbb9afb6",
       "tree_truncated": false,
-      "tree_entries": 6701,
+      "tree_entries": 6705,
       "candidate_files": [
         {
           "path": "CHANGELOG.md",
@@ -91,8 +91,8 @@
         },
         {
           "path": "MILESTONES.md",
-          "blob_sha": "45ef37ad08f60bc455e8562710fcde86f6616908",
-          "size": 1853,
+          "blob_sha": "40db80d136e9e5ed7d0496d908aefe08cbedd722",
+          "size": 2185,
           "classification": "MILESTONE"
         },
         {
@@ -826,10 +826,10 @@
       "repository": "a-townchain",
       "lifecycle": "active",
       "default_branch": "main",
-      "head_sha": "bd79758a6045bef09472e2dc1fce98551f15fb04",
-      "tree_sha": "3ba45eb079d9dcc965569da81bdde554f3ee7b9e",
+      "head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
+      "tree_sha": "f5ad6b0a12ff79898cd69979bc05c3442f4a52c8",
       "tree_truncated": false,
-      "tree_entries": 13572,
+      "tree_entries": 13574,
       "candidate_files": [
         {
           "path": "CHANGELOG.md",
@@ -2181,8 +2181,8 @@
       "repository": "globus-os",
       "lifecycle": "active",
       "default_branch": "main",
-      "head_sha": "b4d506cbff0c0d370fe0ef5507114b66159f175f",
-      "tree_sha": "7bf80e52d192fce42fb8b23019a22bced1592715",
+      "head_sha": "4bb01acc4c953fa26d745a2ccb10f66348183c8d",
+      "tree_sha": "bed9eb37a927e0bc659f3fb97691a695314613ae",
       "tree_truncated": false,
       "tree_entries": 693,
       "candidate_files": [
