@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "inventory_id": "KAI-DJ-G2-2026-12-06",
-  "generated_at": "2026-12-06",
+  "generated_at": "2026-12-15T14:00:00Z",
   "status": "G2_HEAD_TREE_REVALIDATED_CANDIDATE_DISCOVERY_PENDING",
   "scope": {
     "organization": "A-TownChain-Okosystems",
@@ -55,31 +55,31 @@
       "batch": 1,
       "path": "docs/development-journal/registry/inventory-batch-01.json",
       "repository_count": 6,
-      "source_blob_sha": "9b437b3a574461f6b740118925fccf930399ea12"
+      "source_blob_sha": "b29313f6b49541086d3197580b0929a97e73e930"
     },
     {
       "batch": 2,
       "path": "docs/development-journal/registry/inventory-batch-02.json",
       "repository_count": 7,
-      "source_blob_sha": "19528f6f8c67191d4e2daa015df2501f95815705"
+      "source_blob_sha": "79fadd99cbc26641090d2196e6aad02f5a7402d5"
     },
     {
       "batch": 3,
       "path": "docs/development-journal/registry/inventory-batch-03.json",
       "repository_count": 7,
-      "source_blob_sha": "99d81dd71876569c8e17d220bacbb3c36e7033d3"
+      "source_blob_sha": "9becee31ae066c5c40b588f931f89309e463d31c"
     },
     {
       "batch": 4,
       "path": "docs/development-journal/registry/inventory-batch-04.json",
       "repository_count": 7,
-      "source_blob_sha": "1f689dcf66b63e65953b7059af23b681b555d3ee"
+      "source_blob_sha": "3b2865b8fecb89bf6d89d26864786c3454d4ed08"
     },
     {
       "batch": 5,
       "path": "docs/development-journal/registry/inventory-batch-05.json",
       "repository_count": 6,
-      "source_blob_sha": "67a6f700c644a4e10bf15b8c638046de06d963b6"
+      "source_blob_sha": "b42d7ddaa8fab79a0a21973044d3e0fa8067f342"
     }
   ],
   "repositories": [
