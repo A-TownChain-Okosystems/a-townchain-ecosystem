@@ -100,21 +100,61 @@ Festlegungen:
 
 ### D2: Erlaubte und ausgeschlossene Verzeichnisse
 
-**Status: OFFEN.**
+**Status: ENTSCHIEDEN (Owner-Direktive, 15.12.2026; Evidenz PR #289).**
 
-Zu entscheiden ist mindestens: `.github/workflows/`, Build-Artefakte (`target/`, `dist/`,
-`node_modules/`), generierte Register (`FILE_REGISTER.md`, Kataloge), Archiv- und
-Legacy-Verzeichnisse, Secrets-Dateien. Die Ausschlussfelder aus D1 (`exclusions`) sind ohne
-diese Entscheidung nicht befüllbar.
+**Deny-by-default mit expliziter, versionierter Pfadklassifizierung je Spiegel.** Kein
+Repository-Root-Allow und keine implizite Freigabe neu auftauchender Verzeichnisse.
 
-### D3: Umbrella-eigene Änderungen
+| Bestand / Pfadklasse | D2-Regel | Geltungsbereich und Begründung |
+|---|---|---|
+| `.github/workflows/` | `EXCLUDE` | Die acht untersuchten Workflow-Dateien im `atc-standards`-Spiegel sind im Umbrella neuer. Source-Pull darf diese Umbrella-Änderungen nicht überschreiben. Diese Festlegung ist auf den nachgewiesenen Bestand begrenzt; keine pauschale Klassifizierung aller Workflow-Pfade in allen Spiegeln. |
+| Generierte Register und Kataloge | `BLOCKED` | 25 abweichende Dateien in sieben Spiegeln; Erzeugungsautorität und Generierungsvertrag sind ungeklärt. |
+| `.atc/` | `BLOCKED` | Autorität und Änderungsprozess sind nicht belegt. Quellaktualität allein erteilt keine Synchronisationsfreigabe. |
+| `Cargo.toml` | `ALLOW` nur unter D3 | Paketmetadaten sind geteilt; Umbrella-spezifische `rust-version`-Pins müssen durch Ownership- und Konfliktprüfung geschützt werden. |
+| Alle sonstigen Pfade | `UNMAPPED` bis explizit klassifiziert | Keine Freigabe allein aufgrund der Existenz im Quell-Tree. |
+| Nachweislich nicht benötigte Pfade | `EXCLUDE` | Nur mit konkretem Pfadnachweis und dokumentierter Klassifizierung. |
 
-**Status: OFFEN.**
+Die Inventur fand in 25 Trees keine Treffer für `target/`, `dist/`, `node_modules/`,
+`.venv/`, `__pycache__/`, `.next/` oder `coverage/`; Secrets-Treffer: 0. Ein
+`build/`-Verzeichnis enthielt zwei Dateien. Diese allgemeinen Sicherheits-Exclusions dürfen
+als Baseline-Regeln bestehen bleiben, sind aber keine tragende Begründung für die
+Bestandsklassifizierung.
 
-Zu entscheiden ist, wie Änderungen, die nur im Umbrella existieren, identifizierbar und
-erhalten bleiben. Der belegte Fall `rust-version = "1.100"` zeigt, dass solche Änderungen
-existieren und derzeit nicht verzeichnet sind. Ohne diese Entscheidung ist das Feld
-`file_ownership` aus D1 nicht befüllbar.
+Jeder der 25 Spiegel benötigt eine versionierte Pfad-Allowlist und Exclusion-Liste. Nicht
+klassifizierte Pfade bleiben `UNMAPPED` und werden nicht synchronisiert. Die konkreten
+25 Mapping-Verträge werden in Phase A erstellt und gegen diese Entscheidung validiert.
+
+### D3: Umbrella-eigene Änderungen und File Ownership
+
+**Status: ENTSCHIEDEN (Owner-Direktive, 15.12.2026; Evidenz PR #289).**
+
+Jede synchronisierbare Datei beziehungsweise jedes explizite Pfadmuster erhält genau eine
+Ownership-Kategorie:
+
+| Kategorie | Autorität | Verbindliches Verhalten |
+|---|---|---|
+| `SOURCE_OWNED` | Kanonisches Quell-Repository | Quelle darf nach D2-Freigabe veröffentlichen. |
+| `UMBRELLA_OWNED` | Ecosystem-Repository | Source-Pull darf Umbrella-Änderungen nicht überschreiben. |
+| `SHARED_OWNED` | Quelle und Umbrella innerhalb eines dokumentierten Vertrags | Änderungen und Konflikte benötigen Prüfung und explizite Freigabe; keine automatische Seitenpräferenz. |
+| `UNASSIGNED` | Nicht geklärt | `BLOCKED`; keine automatische Synchronisation. |
+
+Konkrete, durch PR #289 belegte Zuordnungen:
+
+- **Acht `.github/workflows/`-Dateien im `atc-standards`-Spiegel:** `UMBRELLA_OWNED`.
+  Die D2-Exclusion bleibt zusätzlich wirksam; Ownership hebt keine D2-Sperre auf.
+- **`Cargo.toml`-Paketmetadaten:** `SHARED_OWNED`. Die 52 Umbrella-exklusiven
+  `rust-version`-Pins bleiben erhalten. Gemeinsame Paketänderungen benötigen Review;
+  Konflikte werden nicht automatisch durch Quelle oder Umbrella aufgelöst.
+- **Zwei Umbrella-Änderungen in `atc-wallet` (`src/lib.rs`, `src/tx.rs`):**
+  `UMBRELLA_OWNED`. Unabhängig davon bleibt der Spiegel nach D4 wegen der archivierten
+  Quelle `BLOCKED`. Ownership ist keine Sync-Freigabe.
+- **Generierte Register und `.atc/`:** `UNASSIGNED` und `BLOCKED`, bis
+  Generierungsautorität, Quellverantwortung und Änderungsprozess nachgewiesen sind.
+
+Ownership wird im Mapping versioniert und reviewpflichtig geändert. Ein Sync darf keine
+Ownership-Änderung herbeiführen und Umbrella-eigene Änderungen nicht stillschweigend
+entfernen. Die konkrete Zuordnung aller 25 Spiegel und der noch nicht zugewiesenen Dateien
+wird in Phase A vervollständigt.
 
 ### D4: Historienmodell für 5 Importe und 20 Kopien
 
@@ -197,22 +237,34 @@ zur Quelle passt. Der Grundsatz aus Abschnitt 2 legt bereits fest, dass in beide
 nicht synchronisiert wird. Offen ist die genaue Zustandsführung und Meldung. Namensgleichheit
 darf keinen Vertrag ersetzen.
 
+### Separater Protokollbefund aus PR #289 (nicht Teil der Sync-Freigabe)
+
+Zehn Dateien im Umbrella führen einen Supply-Cap von 21 Mio. ATC, während die Quelle
+360 Mio. ATC als `canonical L1 cap` ausweist. Dieser Befund ist eine normative
+Protokollabweichung und darf nicht durch einen automatischen Sync „repariert“ werden.
+
+Die zehn Dateien sind separat mit Pfad und Blob-SHA zu erfassen, nach Funktion
+(Standard, Implementierung, Dokumentation oder historisches Artefakt) zu klassifizieren
+und gegen die normative SSOT zu prüfen. Bis zur Korrektur und Verifikation bleiben die
+betroffenen Werte `RESIDUAL` beziehungsweise `BLOCKED`. Die 360-Mio.-Angabe ist mit
+der bestehenden normativen Protokollfestlegung konsistent; PR #289 allein ersetzt jedoch
+nicht den erforderlichen SSOT- und Implementierungsnachweis. Dieser Befund erteilt keine
+D2-Synchronisationsfreigabe.
+
 ## 5. Entscheidungsstand
 
 | Entscheidung | Festlegung | Status |
 |---|---|---|
 | D1 | Zentrale Mapping-Datei als technische Autorität | ENTSCHIEDEN 15.12.2026 |
-| D2 | Erlaubte und ausgeschlossene Verzeichnisse | OFFEN |
-| D3 | Umbrella-eigene Änderungen und Ownership | OFFEN |
+| D2 | Deny-by-default; explizite, versionierte Pfadklassifizierung je Spiegel; belegte Exclusions und BLOCKED-Klassen | ENTSCHIEDEN 15.12.2026 |
+| D3 | SOURCE_OWNED / UMBRELLA_OWNED / SHARED_OWNED / UNASSIGNED; keine automatische Überschreibung | ENTSCHIEDEN 15.12.2026 |
 | D4 | 5 Importe erhalten, 20 Kopien als `LEGACY_COPY` kontrolliert migrieren | ENTSCHIEDEN 15.12.2026 |
 | D5 | Konfliktstrategie | OFFEN |
 | D6 | PR-basierte, branchgeschützte Veröffentlichung | ENTSCHIEDEN 15.12.2026 |
 | D7 | SHA-basierte Synchronisationsevidenz | OFFEN |
 | D8 | Verhalten bei fehlender oder veralteter Zuordnung | OFFEN |
 
-Der ADR bleibt insgesamt `Proposed`. Drei entschiedene Punkte ergeben noch keine
-angenommene Richtlinie, weil D2 und D3 die Felder `exclusions` und `file_ownership` aus D1
-überhaupt erst befüllbar machen.
+Der ADR bleibt insgesamt `Proposed`. D1, D2, D3, D4 und D6 sind entschieden; D5, D7 und D8 bleiben offen. Die Owner-Entscheidungen ratifizieren nicht den ADR als Ganzes und erteilen keine Workflow- oder Betriebsfreigabe.
 
 ## 6. Phasen
 
@@ -261,14 +313,11 @@ keine Workflow-Frage und dürfen nicht dorthin delegiert werden.
 
 ## 9. Offener Entscheidungsbedarf
 
-Vor Phase A sind D2 und D3 zu entscheiden, weil sie die Felder `exclusions` und
-`file_ownership` aus D1 befüllen. Vor Phase C sind D5, D7 und D8 zu entscheiden.
+D2 und D3 sind entschieden und bilden die Grundlage für Phase A. Vor Phase C sind D5, D7 und D8 zu entscheiden.
 
-1. D2: Welche Verzeichnisse und Dateiklassen sind je Spiegel ausgeschlossen?
-2. D3: Wie werden umbrella-eigene Änderungen verzeichnet und geschützt?
-3. D5: Welche Konfliktstrategie gilt, und wer entscheidet im Konfliktfall?
-4. D7: Welche Zustände und welche Evidenz führt ein Lauf?
-5. D8: Wie werden `UNMAPPED` und `BLOCKED` gemeldet und nachgehalten?
+1. D5: Welche Konfliktstrategie gilt, und wer entscheidet im Konfliktfall?
+2. D7: Welche Zustände und welche Evidenz führt ein Lauf?
+3. D8: Wie werden `UNMAPPED` und `BLOCKED` gemeldet und nachgehalten?
 
 Zusätzlich außerhalb dieses ADR: Sollen die 25 Spiegel langfristig bestehen bleiben, wenn das
 Monorepo die alleinige Entwicklungsablage ist?
