@@ -125,7 +125,7 @@
       "SHARED_OWNED": 53,
       "UNASSIGNED": 1
     },
-    "correction": "The inventory's 13 'umbrella newer' paths include a-townchain/Cargo.toml. Its content is maintained on both sides and D3 classifies it SHARED_OWNED, not UMBRELLA_OWNED. Therefore the 52 build-pin manifests plus this root manifest produce 53 SHARED_OWNED paths; the remaining 12 are UMBRELLA_OWNED.",
+    "correction": "The 13 time-direction entries 'umbrella newer' include a-townchain/Cargo.toml. Content review shows this root manifest is changed on both sides and is SHARED_OWNED. The other 12 are UMBRELLA_OWNED. The 52 rust-version pin manifests plus the root a-townchain/Cargo.toml yield 53 SHARED_OWNED paths.",
     "shared_owned_paths": [
       "a-townchain/ai/genesis-engine/modules/atc-genesis-animation/Cargo.toml",
       "a-townchain/ai/genesis-engine/modules/atc-genesis-assets/Cargo.toml",
@@ -1840,11 +1840,16 @@
         "D2-LOCKFILES",
         "D2-ATC-STANDARDS-WORKFLOWS",
         "D2-ATC-STANDARDS-REGISTRY",
-        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "PR #289 identifies four supply-cap-affected files in this mirror; full file-level list is incomplete. Keep the entire mirror blocked pending SSOT review and exact path inventory."
+        }
       ],
       "canonical_successor_candidate": null,
       "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
-      "contract_status": "MAPPED_WITH_PROTOCOL_RISK_HOLD",
+      "contract_status": "BLOCKED_PROTOCOL_RISK",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
         "blob_sha": "90bf186b93f6fa5e4836fdf73ed9d1679eaf06a3",
@@ -1853,7 +1858,8 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
-      }
+      },
+      "protocol_risk_ref": "ATC-SUPPLY-CAP-21M-VS-360M"
     },
     {
       "source_repository": "A-TownChain-Okosystems/atc-explorer",
@@ -4541,5 +4547,29 @@
         "architecture_team": "ShivaCoreDev"
       }
     }
-  ]
+  ],
+  "phase_a_status": "IN_PROGRESS_REVIEW_REQUIRED",
+  "validation_summary": {
+    "mirror_records": 25,
+    "source_head_sha_bound": 25,
+    "target_paths_verified": 25,
+    "repository_owners_verified_from_CODEOWNERS": 25,
+    "maintainer_declarations_verified": 25,
+    "explicit_allowlists_for_nonblocked_sources": 16,
+    "blocked_source_records": 9,
+    "sync_authorizations": 0,
+    "remaining_unmapped_classes": [
+      "unlisted paths",
+      "non-atc-standards .github/**",
+      "lockfiles",
+      "archive/legacy paths",
+      "seven supply-cap-affected paths not individually enumerated"
+    ],
+    "review_gates": [
+      "confirm canonical-source authority for each of the 16 nonblocked candidates",
+      "review allow-prefix and root-file lists",
+      "resolve the 10-file supply-cap discrepancy through normative SSOT evidence",
+      "complete Phase B D5/D7/D8 before any Phase C implementation"
+    ]
+  }
 }
