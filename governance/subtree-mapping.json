@@ -21,7 +21,7 @@
     "inventory_path": "docs/decisions/EXEC-SUBTREE-MAPPING-INVENTORY-2026-12-15.md",
     "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
     "source_head_binding": "All 25 full source HEAD SHAs were fetched from each repository's main branch and match the 10-character source SHA recorded in PR #289.",
-    "ownership_basis": "All 25 source repositories expose .atc/ownership.yaml with architecture.team=ShivaCoreDev and maintainers=[ShivaCoreDev, aurora-superagent].",
+    "ownership_basis": "All 25 source repositories have a root CODEOWNERS rule '* @ShivaCoreDev' (atc-standards has an expanded comment but the same rule). All 25 .atc/ownership.yaml files declare architecture.team=ShivaCoreDev and maintainers=[ShivaCoreDev, aurora-superagent]. Both blob SHAs are bound per mirror.",
     "target_path_validation": {
       "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
       "verified": "All 25 components/<name> target directories exist in components/ at the bound target main HEAD."
