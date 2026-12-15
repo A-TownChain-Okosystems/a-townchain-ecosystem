@@ -606,7 +606,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "25e4f40a809bb0b500e7122506b5e41a7d5ba75d",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -844,7 +844,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "1dcd81fd82cfb1476999b3752312aae550cd4f7f",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1253,7 +1253,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "9e41a54ac2ee9243c64e2cf6c04c1a22bda158c4",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1445,7 +1445,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "4feadb7f0fe439b322d0d0f6329e8a7a7d9abebf",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1598,7 +1598,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "48512f089d16a5a9d5c2382998cfba4426527c04",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1847,7 +1847,7 @@
       "contract_status": "MAPPED_WITH_PROTOCOL_RISK_HOLD",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "90bf186b93f6fa5e4836fdf73ed9d1679eaf06a3",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1916,7 +1916,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "68341b520e173fd456be4bd053a6e35adeebd9f9",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -1985,7 +1985,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "c3901a13410360650c01760f8f15af72c2927d56",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2054,7 +2054,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "af73af3c55aa986309ff0067670465d643bcf474",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2191,7 +2191,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "4593916afdf6f0c02770c2196490dc44a359aab0",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2350,7 +2350,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "45c514d5b29127deeaaaccaaf532921e01ca6023",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2428,7 +2428,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "44d9bc09881b65f73fe7ec47033219fbe44f25db",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2596,7 +2596,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "0c610cb010287e75beda63dbc2d675c2f4185f44",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2666,7 +2666,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "fd10c6aa6fbaa925231eff759c5377d4f49f5daf",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2881,7 +2881,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "e86d59ee958f502fdac1e3afec35a3057a9405d4",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -2954,7 +2954,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "71aa50ad708cb04ec733cb13b89e712ef422111c",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -3387,7 +3387,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "1842c535c5fe0896a3d0e83b825a5cc46e5accfb",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -3470,7 +3470,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "8b516775a4e31086a215b1dec6e863f0f60dae83",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -3575,7 +3575,7 @@
       "contract_status": "BLOCKED",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "b060dd1f60b9661896f2c88409eb62573400fbbb",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -3777,7 +3777,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "f989661c42fd8e275c995f4ef92cd43f5891f455",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -3938,7 +3938,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "7f1be68cae5750b5a5ffd6482f045cc404f60aa1",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -4107,7 +4107,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "36cf35bcc92c983f6e6afe1eda927079453f2d2f",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -4324,7 +4324,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "d4c76ff4cf277e15a276d8201b6da9548d7adec0",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
@@ -4533,7 +4533,7 @@
       "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B",
       "repository_maintainer_evidence": {
         "path": ".atc/ownership.yaml",
-        "blob_sha": null,
+        "blob_sha": "8c2b1ed69dbff4fa7af4a19cd0d947adbaa01b27",
         "maintainers": [
           "ShivaCoreDev",
           "aurora-superagent"
