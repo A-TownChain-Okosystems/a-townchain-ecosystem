@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "inventory_id": "KAI-DJ-G2-2026-12-06",
   "generated_at": "2026-12-15T14:00:00Z",
-  "status": "G2_HEAD_TREE_REVALIDATED_CANDIDATE_DISCOVERY_PENDING",
+  "status": "G2_DISCOVERY_RULESET_BLOCKED",
   "scope": {
     "organization": "A-TownChain-Okosystems",
     "repository_count": 33,
@@ -14450,5 +14450,5 @@
     }
   ],
   "revalidation_required": true,
-  "revalidation_note": "2026-12-15 live pass: all 33 repository main branch HEADs and recursive tree SHAs refreshed; all 33 recursive trees were complete (not truncated). Existing 708 manifest candidate paths were compared against current trees. Two current-main candidate blobs changed (a-townchain-os-docs/MILESTONES.md; a-townchain-ecosystem/components/aurora-ai/CHANGELOG.md). One yearly report remains an explicit supplemental source from open PR #267 and is not on main. A complete rerun of path/name-based candidate discovery to identify any newly eligible paths is still required; this is not G2 closure."
+  "revalidation_note": "2026-12-15: all 33 default-branch HEADs and recursive trees refreshed; all trees complete. Existing 708 candidate tuples reconcile exactly across manifest and five batches. A discovery probe using basename patterns inferred from the current classifications over-selects substantially (a-townchain-os-docs: 341 potential paths vs 116 registered; a-townchain: 637 vs 224; atc-shivacore: 9 vs 5). This demonstrates that the original path/name selection rules and exclusions are underspecified. Do not auto-add probe results. G2 remains blocked until the inclusion/exclusion policy is made explicit and independently approved, then rerun across all 33 trees. One supplemental yearly report remains on open PR #267, not current main."
 }
