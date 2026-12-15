@@ -100,6 +100,9 @@ Festlegungen:
 - Der initiale Phase-A-Datensatz liegt unter
   `governance/subtree-mapping.json`. Er enthält 25 Spiegelverträge mit vollständigen
   Source-HEAD-SHAs, Tree-SHAs, Zielpfaden, Owner-Evidenz, D2-Pfadregeln und D3-Ownership.
+  Alle 25 Root-`CODEOWNERS`-Dateien weisen `* @ShivaCoreDev` aus; die 25
+  `.atc/ownership.yaml`-Dateien bestätigen `architecture.team: ShivaCoreDev` und
+  die Maintainer `ShivaCoreDev` sowie `aurora-superagent`.
 - Für `BLOCKED`-Einträge dokumentiert `source_repository` den historischen Ursprung;
   dies behauptet **keine** aktuelle kanonische Synchronisationsautorität. Ein
   `canonical_successor_candidate` ist nur ein Prüfhinweis und keine automatische
@@ -295,7 +298,7 @@ Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 
 | Phase | Aufgabe | Verantwortlichkeit | Austrittskriterium |
 |---|---|---|---|
-| A | 25 Spiegelverträge in `governance/subtree-mapping.json` erfassen; Source-/Target-SHAs, Owner-Evidenz, D2-Allow-/Exclusion-Regeln und D3-Ownership binden. | Architektur- und Repository-Owner | 25 Datensätze, 25 Source-HEAD-SHAs, 25 Zielpfade und 25 Owner-Nachweise; 16 explizite Pfad-Allowlists, 9 gesperrte Quellen; alle Restpfade `UNMAPPED`; Owner-Review abgeschlossen; **keine** Sync-Freigabe |
+| A | 25 Spiegelverträge in `governance/subtree-mapping.json` erfassen; Source-/Target-SHAs, Owner-Evidenz, D2-Allow-/Exclusion-Regeln und D3-Ownership binden. | Architektur- und Repository-Owner | 25 Datensätze, 25 Source-HEAD-SHAs, 25 Zielpfade und 25 Owner-Nachweise; 16 explizite Pfad-Allowlists, 9 gesperrte Quellen (7 archiviert, 2 nicht-kanonisch); `atc-contracts` zusätzlicher Protokoll-Risikohalt; alle Restpfade `UNMAPPED`; Owner-Review abgeschlossen; **keine** Sync-Freigabe |
 | B | Konfliktregeln und Konfliktverantwortung festlegen (D5); Migration je `LEGACY_COPY` planen | Architektur-Owner | D5 dokumentiert, Konfliktverantwortliche benannt, Migrationsplan je `LEGACY_COPY` |
 | C | Erst danach Workflow-Implementierung, CI-Integration und kontrollierter Betrieb (D6, D7, D8) | Workflow-Owner | ein Lauf mit Exit 0, protokollierten SHAs, unverändertem `main` außerhalb freigegebener Präfixe |
 
@@ -338,7 +341,10 @@ ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesene
 
 ## 9. Offener Entscheidungsbedarf
 
-D2 und D3 sind entschieden und bilden die Grundlage für Phase A. Vor Phase C sind D5, D7 und D8 zu entscheiden.
+D2 und D3 sind entschieden. Der Phase-A-Datensatz in
+`governance/subtree-mapping.json` ist angelegt und validiert, bleibt jedoch bis zum
+Owner-Review und zur Klärung der ausgewiesenen Residuals `IN_PROGRESS`. Vor Phase C sind
+D5, D7 und D8 zu entscheiden.
 
 1. D5: Welche Konfliktstrategie gilt, und wer entscheidet im Konfliktfall?
 2. D7: Welche Zustände und welche Evidenz führt ein Lauf?
