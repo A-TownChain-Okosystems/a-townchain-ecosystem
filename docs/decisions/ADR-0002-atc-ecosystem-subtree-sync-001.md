@@ -97,6 +97,15 @@ Festlegungen:
   unabhängig voneinander dieselbe Zuordnung definieren.
 - Unbekannte oder widersprüchliche Zuordnungen führen zu `BLOCKED`, **niemals** zu
   automatischer Auflösung.
+- Der initiale Phase-A-Datensatz liegt unter
+  `governance/subtree-mapping.json`. Er enthält 25 Spiegelverträge mit vollständigen
+  Source-HEAD-SHAs, Tree-SHAs, Zielpfaden, Owner-Evidenz, D2-Pfadregeln und D3-Ownership.
+- Für `BLOCKED`-Einträge dokumentiert `source_repository` den historischen Ursprung;
+  dies behauptet **keine** aktuelle kanonische Synchronisationsautorität. Ein
+  `canonical_successor_candidate` ist nur ein Prüfhinweis und keine automatische
+  Quellen-Neuzuordnung.
+- Die Mapping-Datei ist zunächst ein versionierter Datenvertrag. Kein Workflow liest sie
+  derzeit; sie erteilt keine Synchronisations- oder Veröffentlichungsfreigabe.
 
 ### D2: Erlaubte und ausgeschlossene Verzeichnisse
 
@@ -142,19 +151,33 @@ Konkrete, durch PR #289 belegte Zuordnungen:
 
 - **Acht `.github/workflows/`-Dateien im `atc-standards`-Spiegel:** `UMBRELLA_OWNED`.
   Die D2-Exclusion bleibt zusätzlich wirksam; Ownership hebt keine D2-Sperre auf.
-- **`Cargo.toml`-Paketmetadaten:** `SHARED_OWNED`. Die 52 Umbrella-exklusiven
-  `rust-version`-Pins bleiben erhalten. Gemeinsame Paketänderungen benötigen Review;
-  Konflikte werden nicht automatisch durch Quelle oder Umbrella aufgelöst.
+- **`a-townchain/.github/dependabot.yml` und
+  `a-townchain/ecosystem/integration/Cargo.toml`:** `UMBRELLA_OWNED`. Für
+  `.github/` bleibt D2 außerhalb der ausdrücklich ratifizierten Exclusion `UNMAPPED`;
+  Ownership allein erteilt keine Pfadfreigabe.
+- **52 `Cargo.toml`-Build-Pins mit `rust-version = "1.100"`:**
+  `SHARED_OWNED`. Paketmetadaten bleiben quellseitig, die Umbrella-Build-Pins müssen
+  erhalten bleiben. Gemeinsame Änderungen benötigen Review und explizite Konfliktauflösung.
+- **`a-townchain/Cargo.toml`:** ebenfalls `SHARED_OWNED`, weil beide Seiten die
+  Datei geändert haben. Die zeitliche Richtung „Umbrella neuer“ aus der Inventur ist kein
+  hinreichender Ownership-Nachweis.
 - **Zwei Umbrella-Änderungen in `atc-wallet` (`src/lib.rs`, `src/tx.rs`):**
   `UMBRELLA_OWNED`. Unabhängig davon bleibt der Spiegel nach D4 wegen der archivierten
   Quelle `BLOCKED`. Ownership ist keine Sync-Freigabe.
+- **`a-townchain/CHANGELOG.md`:** `UNASSIGNED`; beide Seiten wurden am selben Tag
+  geändert. D2 behandelt Register-/Changelog-Dateien zusätzlich als `BLOCKED`.
 - **Generierte Register und `.atc/`:** `UNASSIGNED` und `BLOCKED`, bis
   Generierungsautorität, Quellverantwortung und Änderungsprozess nachgewiesen sind.
 
+Die 170 Abweichungen werden semantisch so klassifiziert: 104 `SOURCE_OWNED`, 12
+`UMBRELLA_OWNED`, 53 `SHARED_OWNED` und 1 `UNASSIGNED`. Die Inventurzahl von 13
+„Umbrella neuer“ enthält `a-townchain/Cargo.toml`; diese Datei wird aufgrund beidseitiger
+Änderungen als `SHARED_OWNED` reklassifiziert. Damit ergeben 52 Build-Pins plus das
+Root-Manifest 53 Shared-Dateien.
+
 Ownership wird im Mapping versioniert und reviewpflichtig geändert. Ein Sync darf keine
 Ownership-Änderung herbeiführen und Umbrella-eigene Änderungen nicht stillschweigend
-entfernen. Die konkrete Zuordnung aller 25 Spiegel und der noch nicht zugewiesenen Dateien
-wird in Phase A vervollständigt.
+entfernen.
 
 ### D4: Historienmodell für 5 Importe und 20 Kopien
 
@@ -272,12 +295,14 @@ Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 
 | Phase | Aufgabe | Verantwortlichkeit | Austrittskriterium |
 |---|---|---|---|
-| A | 25 Zuordnungsverträge nach D1 erstellen und validieren. Die 20 Kopien erhalten **keine** automatische Sync-Freigabe. | Architektur- und Repository-Owner | 25 von 25 Verträgen vorhanden und validiert, archivierte Quellen als `EXCLUDED` oder `BLOCKED` geführt |
+| A | 25 Spiegelverträge in `governance/subtree-mapping.json` erfassen; Source-/Target-SHAs, Owner-Evidenz, D2-Allow-/Exclusion-Regeln und D3-Ownership binden. | Architektur- und Repository-Owner | 25 Datensätze, 25 Source-HEAD-SHAs, 25 Zielpfade und 25 Owner-Nachweise; 16 explizite Pfad-Allowlists, 9 gesperrte Quellen; alle Restpfade `UNMAPPED`; Owner-Review abgeschlossen; **keine** Sync-Freigabe |
 | B | Konfliktregeln und Konfliktverantwortung festlegen (D5); Migration je `LEGACY_COPY` planen | Architektur-Owner | D5 dokumentiert, Konfliktverantwortliche benannt, Migrationsplan je `LEGACY_COPY` |
 | C | Erst danach Workflow-Implementierung, CI-Integration und kontrollierter Betrieb (D6, D7, D8) | Workflow-Owner | ein Lauf mit Exit 0, protokollierten SHAs, unverändertem `main` außerhalb freigegebener Präfixe |
 
 Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase A und B sind
-keine Workflow-Frage und dürfen nicht dorthin delegiert werden.
+keine Workflow-Frage und dürfen nicht dorthin delegiert werden. Der aktuelle Phase-A-Datensatz
+ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesenen Residuals
+`IN_PROGRESS`.
 
 ## 7. Was bis zur Annahme gilt
 
