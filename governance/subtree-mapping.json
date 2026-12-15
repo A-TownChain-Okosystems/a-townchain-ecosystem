@@ -1,0 +1,4341 @@
+{
+  "mapping_id": "ATC-ECOSYSTEM-SUBTREE-MAPPING-001",
+  "mapping_version": "2026-12-15.1",
+  "schema_version": "1.0.0",
+  "status": "PHASE_A_CONTRACT_REGISTER_NO_SYNC_AUTHORIZATION",
+  "authority": "a-townchain-ecosystem governance/subtree-mapping.json",
+  "normative_ssot": "A-TownChain-Okosystems/atc-standards",
+  "decisions": {
+    "adr": "ADR-0002",
+    "d1": "DECIDED",
+    "d2": "DECIDED",
+    "d3": "DECIDED",
+    "d4": "DECIDED",
+    "d5": "OPEN",
+    "d7": "OPEN",
+    "d8": "OPEN"
+  },
+  "evidence": {
+    "inventory_pr": 289,
+    "inventory_head_sha": "7b7bc5696fa9089f1d551dc28dadbab1c8d120c2",
+    "inventory_path": "docs/decisions/EXEC-SUBTREE-MAPPING-INVENTORY-2026-12-15.md",
+    "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+    "source_head_binding": "All 25 full source HEAD SHAs were fetched from each repository's main branch and match the 10-character source SHA recorded in PR #289.",
+    "ownership_basis": "All 25 source repositories expose .atc/ownership.yaml with architecture.team=ShivaCoreDev and maintainers=[ShivaCoreDev, aurora-superagent]."
+  },
+  "policy": {
+    "default_d2": "UNMAPPED",
+    "default_d3": "UNASSIGNED",
+    "allow_requires_explicit_prefix_or_file": true,
+    "new_directory_policy": "BLOCKED_UNTIL_MAPPING_REVIEW",
+    "new_file_policy": "ALLOW_ONLY_WITHIN_APPROVED_PREFIX_AND_APPLICABLE_OWNERSHIP_RULE",
+    "global_path_rules": [
+      {
+        "id": "D2-ATC-METADATA",
+        "pattern": ".atc/**",
+        "action": "BLOCKED",
+        "reason": "Governance metadata authority and lifecycle not yet contracted."
+      },
+      {
+        "id": "D2-GITHUB-METADATA",
+        "pattern": ".github/**",
+        "action": "UNMAPPED",
+        "reason": "Only the explicitly excluded atc-standards workflow tree has a ratified special rule; other GitHub metadata requires per-path review."
+      },
+      {
+        "id": "D2-GENERATED-REGISTERS",
+        "patterns": [
+          "**/FILE_REGISTER*.md",
+          "**/STATUS.md",
+          "**/CHANGELOG.md",
+          "**/MILESTONES.md",
+          "**/REALITY_STATUS.md",
+          "**/DECISIONS_REGISTER.md",
+          "**/ENGINEERING_AUDIT.md",
+          "**/AGENT_MANIFEST.md"
+        ],
+        "action": "BLOCKED",
+        "reason": "Generated/register-like documents have unresolved generation authority."
+      },
+      {
+        "id": "D2-BUILD-ARTIFACTS",
+        "patterns": [
+          "**/target/**",
+          "**/dist/**",
+          "**/node_modules/**",
+          "**/.venv/**",
+          "**/__pycache__/**",
+          "**/.next/**",
+          "**/coverage/**",
+          "**/build/**"
+        ],
+        "action": "EXCLUDE",
+        "reason": "Baseline safety exclusions; inventory found zero hits for the usual generated directories and two files under build/."
+      },
+      {
+        "id": "D2-LOCKFILES",
+        "patterns": [
+          "**/Cargo.lock",
+          "**/package-lock.json"
+        ],
+        "action": "UNMAPPED",
+        "reason": "Inventory left lockfiles as ALLOW-or-EXCLUDE; no ratified decision yet."
+      },
+      {
+        "id": "D2-ATC-STANDARDS-WORKFLOWS",
+        "scope": "atc-standards",
+        "pattern": ".github/workflows/**",
+        "action": "EXCLUDE",
+        "reason": "Ratified D2 decision; umbrella has newer workflow files in this mirror."
+      },
+      {
+        "id": "D2-ATC-STANDARDS-REGISTRY",
+        "scope": "atc-standards",
+        "pattern": "registry/**",
+        "action": "BLOCKED",
+        "reason": "Normative SSOT registry includes generated views and requires a separate controlled contract."
+      },
+      {
+        "id": "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "scope": "a-townchain",
+        "patterns": [
+          "apps/atc-contracts/**",
+          "components/contracts/**"
+        ],
+        "action": "BLOCKED",
+        "reason": "Parallel contract copies; canonical copy not resolved."
+      }
+    ],
+    "phase_gate": "No mirror may synchronize until Phase B (D5, D7, D8) and subsequent Phase C authorization."
+  },
+  "ownership_reconciliation": {
+    "inventory_direction_counts": {
+      "source_newer": 104,
+      "umbrella_newer": 13,
+      "shared_build_pins": 52,
+      "unassigned_same_day": 1
+    },
+    "d3_semantic_ownership_counts": {
+      "SOURCE_OWNED": 104,
+      "UMBRELLA_OWNED": 12,
+      "SHARED_OWNED": 53,
+      "UNASSIGNED": 1
+    },
+    "correction": "The inventory's 13 'umbrella newer' paths include a-townchain/Cargo.toml. Its content is maintained on both sides and D3 classifies it SHARED_OWNED, not UMBRELLA_OWNED. Therefore the 52 build-pin manifests plus this root manifest produce 53 SHARED_OWNED paths; the remaining 12 are UMBRELLA_OWNED.",
+    "shared_owned_paths": [
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-animation/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-assets/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-audio/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-ecs/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-physics/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-platform/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-renderer/Cargo.toml",
+      "a-townchain/ai/genesis-engine/modules/atc-genesis-ui/Cargo.toml",
+      "a-townchain/apps/atc-marketplace/modules/atc-assets/Cargo.toml",
+      "a-townchain/apps/atc-marketplace/modules/atc-marketplace/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-circuits/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-core/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-crypto/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-prover/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-sdk/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-verifier/Cargo.toml",
+      "a-townchain/components/zkp/crates/zkp-vm/Cargo.toml",
+      "a-townchain-os/kai-os/ai/Cargo.toml",
+      "a-townchain-os/kai-os/cli/Cargo.toml",
+      "a-townchain-os/kai-os/health/Cargo.toml",
+      "a-townchain-os/kai-os/integration/Cargo.toml",
+      "a-townchain-os/kai-os/keyring/Cargo.toml",
+      "a-townchain-os/kai-os/network/Cargo.toml",
+      "a-townchain-os/kai-os/node/Cargo.toml",
+      "a-townchain-os/kai-os/pkg/Cargo.toml",
+      "a-townchain-os/kai-os/runtime/Cargo.toml",
+      "a-townchain-os/kai-os/state/Cargo.toml",
+      "a-townchain-os/kai-os/syncd/Cargo.toml",
+      "atc-algorithm/Cargo.toml",
+      "atc-marketplace/modules/atc-assets/Cargo.toml",
+      "atc-marketplace/modules/atc-marketplace/Cargo.toml",
+      "atc-mining/Cargo.toml",
+      "atc-node/Cargo.toml",
+      "atc-sdk/modules/atc-cli/Cargo.toml",
+      "atc-sdk/modules/atc-sdk/rust/Cargo.toml",
+      "atc-vm/Cargo.toml",
+      "atc-wallet/Cargo.toml",
+      "atc-zkp/crates/zkp-circuits/Cargo.toml",
+      "atc-zkp/crates/zkp-core/Cargo.toml",
+      "atc-zkp/crates/zkp-crypto/Cargo.toml",
+      "atc-zkp/crates/zkp-prover/Cargo.toml",
+      "atc-zkp/crates/zkp-sdk/Cargo.toml",
+      "atc-zkp/crates/zkp-verifier/Cargo.toml",
+      "atc-zkp/crates/zkp-vm/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-animation/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-assets/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-audio/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-ecs/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-physics/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-platform/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-renderer/Cargo.toml",
+      "genesis-engine/modules/atc-genesis-ui/Cargo.toml",
+      "a-townchain/Cargo.toml"
+    ],
+    "umbrella_owned_paths": [
+      "a-townchain/.github/dependabot.yml",
+      "a-townchain/ecosystem/integration/Cargo.toml",
+      "atc-standards/.github/workflows/allocation-gate.yml",
+      "atc-standards/.github/workflows/code-quality-matrix-live.yml",
+      "atc-standards/.github/workflows/code-quality.yml",
+      "atc-standards/.github/workflows/dependency-review.yml",
+      "atc-standards/.github/workflows/maintenance-conformance.yml",
+      "atc-standards/.github/workflows/regenerate-views.yml",
+      "atc-standards/.github/workflows/registry-consistency.yml",
+      "atc-standards/.github/workflows/version-gate.yml",
+      "atc-wallet/src/lib.rs",
+      "atc-wallet/src/tx.rs"
+    ],
+    "unassigned_paths": [
+      "a-townchain/CHANGELOG.md"
+    ]
+  },
+  "protocol_risk": {
+    "id": "ATC-SUPPLY-CAP-21M-VS-360M",
+    "status": "BLOCKED_RESIDUAL_REQUIRES_SEPARATE_SSOT_REVIEW",
+    "affected_files": 10,
+    "distribution": {
+      "atc_contracts": 4,
+      "a_townchain_apps_atc_contracts": 3,
+      "a_townchain_components_contracts": 3
+    },
+    "known_paths": [
+      "atc-contracts/modules/atc-contracts/atc8300/atc8300.atc",
+      "atc-contracts/governance/governance_contract.atc",
+      "atc-contracts/exec_chain/tests/vectors/t03.json"
+    ],
+    "remaining_paths": "Seven affected file paths are not individually enumerated in PR #289; they remain UNMAPPED and must not be inferred.",
+    "sync_effect": "No automatic correction or synchronization. The 21M/360M discrepancy requires file-level inventory, normative SSOT confirmation, and implementation/test evidence."
+  },
+  "mirror_contracts": [
+    {
+      "source_repository": "A-TownChain-Okosystems/a-townchain",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
+      "source_tree_sha": "f5ad6b0a12ff79898cd69979bc05c3442f4a52c8",
+      "target_path": "components/a-townchain",
+      "sync_model": "SUBTREE_FULL_HISTORY",
+      "history_status": "IMPORTED",
+      "historical_sync_model": "SUBTREE_FULL_HISTORY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "25e4f40a809bb0b500e7122506b5e41a7d5ba75d",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "ai/**",
+          "apps/**",
+          "components/**",
+          "docs/**",
+          "ecosystem/**",
+          "kernel/**",
+          "modules/**",
+          "specs/**",
+          "standards/**",
+          "tooling/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "CONSOLIDATION_PLAN.md",
+          "ECOSYSTEM_RUNBOOK.md",
+          "Cargo.toml",
+          "smart_contract_registry.atc",
+          "smart_contracts.atc",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "ai/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "apps/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "components/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "ecosystem/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "kernel/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "specs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "standards/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tooling/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONSOLIDATION_PLAN.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ECOSYSTEM_RUNBOOK.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "smart_contract_registry.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "smart_contracts.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-animation/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-assets/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-audio/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-ecs/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-physics/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-platform/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-renderer/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "ai/genesis-engine/modules/atc-genesis-ui/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "apps/atc-marketplace/modules/atc-assets/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "apps/atc-marketplace/modules/atc-marketplace/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-circuits/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-core/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-crypto/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-prover/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-sdk/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-verifier/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "components/zkp/crates/zkp-vm/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Both source and umbrella changed the root Cargo manifest."
+          },
+          {
+            "patterns": [
+              ".github/dependabot.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              "ecosystem/integration/Cargo.toml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              "CHANGELOG.md"
+            ],
+            "owner": "UNASSIGNED",
+            "evidence": "Same-day edits on both sides; no direction or authority established."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/a-townchain-os",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "8dbbb5ddfad1c170b30f3307fd9a646426d05b97",
+      "source_tree_sha": "99fae8f2468c5654309119056c41e50f1a976016",
+      "target_path": "components/a-townchain-os",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "1dcd81fd82cfb1476999b3752312aae550cd4f7f",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "kai-os/**",
+          "packaging/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md",
+          "SPEC-DRAFT-AIP-001.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "kai-os/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "packaging/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SPEC-DRAFT-AIP-001.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "kai-os/ai/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/cli/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/health/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/integration/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/keyring/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/network/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/node/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/pkg/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/runtime/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/state/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "kai-os/syncd/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/a-townchain-os-docs",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "a77d811d733b54b81903d67486f1b9f1ec0609d8",
+      "source_tree_sha": "acbff631ff778524dbb7089b541687cebbb9afb6",
+      "target_path": "components/a-townchain-os-docs",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "9e41a54ac2ee9243c64e2cf6c04c1a22bda158c4",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "aistudio/**",
+          "atclang/**",
+          "atcpkg/**",
+          "backend/**",
+          "blockchain/**",
+          "core/**",
+          "devnet/**",
+          "gateway/**",
+          "integrations/**",
+          "mobile/**",
+          "module-docs/**",
+          "modules/**",
+          "monitoring/**",
+          "reports/**",
+          "scripts/**",
+          "shivaos/**",
+          "tests/**",
+          "tools/**",
+          "wiki/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "AAA_ASSET_SYSTEM_v1.md",
+          "ATCLANG_FIRST.md",
+          "ATC_ARCHITECTURE_REFERENCE_MODEL.md",
+          "ATC_OS_ARCHITECTURE_REFERENCE_MODEL.md",
+          "ATC_VM_ARCHITECTURE_REFERENCE_MODEL.md",
+          "ECOSYSTEM.md",
+          "GENESIS_BUS_ARCHITECTURE.md",
+          "GENESIS_CIVILIZATION_PLATFORM_v4.md",
+          "GENESIS_COMMUNICATION_LAYER_v2.md",
+          "GENESIS_FRANCHISE_FACTORY_v1.md",
+          "GENESIS_FRANCHISE_FACTORY_v2.md",
+          "MASTER_OVERVIEW.md",
+          "NAMING_CONVENTIONS.md",
+          "SPRINT_ROADMAP.md",
+          "TODO.md",
+          "VERSION",
+          "MASTER_OVERVIEW-001.json",
+          "start.atc"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "aistudio/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "atclang/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "atcpkg/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "backend/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "blockchain/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "core/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "devnet/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "gateway/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "integrations/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "mobile/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "module-docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "monitoring/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "reports/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "scripts/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "shivaos/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "wiki/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "AAA_ASSET_SYSTEM_v1.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ATCLANG_FIRST.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ATC_ARCHITECTURE_REFERENCE_MODEL.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ATC_OS_ARCHITECTURE_REFERENCE_MODEL.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ATC_VM_ARCHITECTURE_REFERENCE_MODEL.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ECOSYSTEM.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GENESIS_BUS_ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GENESIS_CIVILIZATION_PLATFORM_v4.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GENESIS_COMMUNICATION_LAYER_v2.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GENESIS_FRANCHISE_FACTORY_v1.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GENESIS_FRANCHISE_FACTORY_v2.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "MASTER_OVERVIEW.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "NAMING_CONVENTIONS.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SPRINT_ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "TODO.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "VERSION"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "MASTER_OVERVIEW-001.json"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "start.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-algorithm",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "f25b43383433766c43df6c5c494ecb70cdb4a4b7",
+      "source_tree_sha": "bce31cbd81b9c4a9dfc65b0b77fcd29727ea4c13",
+      "target_path": "components/atc-algorithm",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "4feadb7f0fe439b322d0d0f6329e8a7a7d9abebf",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "schemas/**",
+          "specs/**",
+          "src/**",
+          "tests/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md",
+          "Cargo.toml",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "schemas/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "specs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "src/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-compute",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "89d833edf338085d6141b0c703ebf92a0db83a5e",
+      "source_tree_sha": "e140d5a5bc884bd56d037296397c0de879adea94",
+      "target_path": "components/atc-compute",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "48512f089d16a5a9d5c2382998cfba4426527c04",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "src/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "src/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-contracts",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
+      "source_tree_sha": "df8357efe06d00e8dd741cf42cee001a7ef2fe30",
+      "target_path": "components/atc-contracts",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "90bf186b93f6fa5e4836fdf73ed9d1679eaf06a3",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "atc8300/**",
+          "atcoin/**",
+          "base/**",
+          "bridge/**",
+          "contracts/**",
+          "docs/**",
+          "examples/**",
+          "exec_chain/**",
+          "governance/**",
+          "modules/**",
+          "standards/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "COMPONENT_PLAN.md",
+          "DEPLOYMENT.md",
+          "TESTPLAN.md",
+          "smart_contract_registry.atc",
+          "smart_contracts.atc"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "atc8300/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "atcoin/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "base/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "bridge/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "contracts/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "examples/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "exec_chain/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "governance/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "standards/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "COMPONENT_PLAN.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "DEPLOYMENT.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "TESTPLAN.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "smart_contract_registry.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "smart_contracts.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "MAPPED_WITH_PROTOCOL_RISK_HOLD"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-explorer",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "c4da05304f214bb68bd942e7705c96c35d9a18ae",
+      "source_tree_sha": "9aa7f3c6f2f90c33c0a92646a5ff5ce9964347ff",
+      "target_path": "components/atc-explorer",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "68341b520e173fd456be4bd053a6e35adeebd9f9",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-indexer",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
+      "source_tree_sha": "382a3bb7e4d0ab12338344a01890fe5a38b1655d",
+      "target_path": "components/atc-indexer",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "c3901a13410360650c01760f8f15af72c2927d56",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-interop",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "5905fca02274704a00bdf708948180bc211a46d3",
+      "source_tree_sha": "1d0dbc1c6ce05ad26b0808ba4e663758a9fa5b51",
+      "target_path": "components/atc-interop",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "af73af3c55aa986309ff0067670465d643bcf474",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-launchpad",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9",
+      "source_tree_sha": "cd5df3ac7997edf9d5fa808c6c33cb09efd889a3",
+      "target_path": "components/atc-launchpad",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "4593916afdf6f0c02770c2196490dc44a359aab0",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "src/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "src/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-marketplace",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "3e5e945cd342a18d7f4196714f3bfea491ed7711",
+      "source_tree_sha": "4a65f54c66082bca4f1a7901e31b49f2c5acc470",
+      "target_path": "components/atc-marketplace",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "45c514d5b29127deeaaaccaaf532921e01ca6023",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "modules/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "modules/atc-assets/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-marketplace/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-mining",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "227f2d700307191f59596c5a78ccfd3a4b657aa9",
+      "source_tree_sha": "84535a74f93d5cd674b7d54195dacf741f1e9033",
+      "target_path": "components/atc-mining",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "44d9bc09881b65f73fe7ec47033219fbe44f25db",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-node",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "821d049efc5b592e4728b36b64038d4ce5e7d2c6",
+      "source_tree_sha": "d100109595ef03d1c77682d4eed2e2cc354e11b7",
+      "target_path": "components/atc-node",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "0c610cb010287e75beda63dbc2d675c2f4185f44",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "src/**",
+          "tests/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "src/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-oracle",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8",
+      "source_tree_sha": "2fce137a779ca392551c1e9d2ee44027ea17ae8a",
+      "target_path": "components/atc-oracle",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "fd10c6aa6fbaa925231eff759c5377d4f49f5daf",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-sdk",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "d898d77caad857f632f13bd6a81ba9b22dc2d67f",
+      "source_tree_sha": "474c1216fe9aa9b5af8470c10b12f1ba67319d65",
+      "target_path": "components/atc-sdk",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "e86d59ee958f502fdac1e3afec35a3057a9405d4",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "modules/**",
+          "tests/**",
+          "typescript/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "COMPONENT_PLAN.md",
+          "api_client.atc",
+          "client.atc",
+          "contract_bindings.atc",
+          "event_subscriber.atc",
+          "types.atc",
+          "utils.atc"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "typescript/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "COMPONENT_PLAN.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "api_client.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "client.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "contract_bindings.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "event_subscriber.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "types.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "utils.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "modules/atc-cli/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-sdk/rust/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-shivacore",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "d817de2deccb348f7f3bc82eb13ec015992aa7b8",
+      "source_tree_sha": "23798545d06b1b5e1ce1425c3ae47916e8ed4790",
+      "target_path": "components/atc-shivacore",
+      "sync_model": "BLOCKED",
+      "history_status": "IMPORTED",
+      "historical_sync_model": "SUBTREE_FULL_HISTORY",
+      "source_authority_status": "NON_CANONICAL_OR_FROZEN_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "71aa50ad708cb04ec733cb13b89e712ef422111c",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Known non-canonical/frozen source; canonical remapping is not authorized in this phase."
+        }
+      ],
+      "canonical_successor_candidate": {
+        "repository": "A-TownChain-Okosystems/globus-os",
+        "source_path": "modules/atc-shivacore/kernel",
+        "status": "REVIEW_REQUIRED_NOT_REBOUND"
+      },
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-standards",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "6b814d8415d4a785016e100caa44a33b1c1509e3",
+      "source_tree_sha": "1c61d1fe9465d83e28f1915522d0dc2896da2573",
+      "target_path": "components/atc-standards",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "934fa9c88f4a39125f4632f43594993fbe2d050f",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "approval/**",
+          "atc/**",
+          "ats/**",
+          "audits/**",
+          "change-requests/**",
+          "contracts/**",
+          "docs/**",
+          "evidence/**",
+          "governance/**",
+          "legal/**",
+          "licenses/**",
+          "licensing/**",
+          "profiles/**",
+          "protocols/**",
+          "references/**",
+          "schemas/**",
+          "sdk/**",
+          "security/**",
+          "standards/**",
+          "templates/**",
+          "tests/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md",
+          "INDEX.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "approval/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "atc/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "ats/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "audits/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "change-requests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "contracts/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "evidence/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "governance/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "legal/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "licenses/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "licensing/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "profiles/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "protocols/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "references/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "schemas/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "sdk/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "security/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "standards/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "templates/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "INDEX.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              ".github/workflows/allocation-gate.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/code-quality-matrix-live.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/code-quality.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/dependency-review.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/maintenance-conformance.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/regenerate-views.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/registry-consistency.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              ".github/workflows/version-gate.yml"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-storage",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "230746c1dc5e4c1355c2707368de50d6c1008660",
+      "source_tree_sha": "307d3d2a179de1ed5d82618dfbe78f072ba6d4c0",
+      "target_path": "components/atc-storage",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "1842c535c5fe0896a3d0e83b825a5cc46e5accfb",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": []
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-vm",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "21132a49355eb5fd6ea4b8a7b4e4deb5d9be60f0",
+      "source_tree_sha": "d60af19553baf4ff88a3098c81a683d77ba7096e",
+      "target_path": "components/atc-vm",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "NON_CANONICAL_OR_FROZEN_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "8b516775a4e31086a215b1dec6e863f0f60dae83",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Known non-canonical/frozen source; canonical remapping is not authorized in this phase."
+        }
+      ],
+      "canonical_successor_candidate": {
+        "repository": "A-TownChain-Okosystems/a-townchain",
+        "source_path": "components/vm",
+        "status": "REVIEW_REQUIRED_NOT_REBOUND"
+      },
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-wallet",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "812a31d292364304c72cae8be6f448c130d7428e",
+      "source_tree_sha": "2f624447b95a9ad723bf2e1369bf8e541bc427b5",
+      "target_path": "components/atc-wallet",
+      "sync_model": "BLOCKED",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "ARCHIVED_HISTORICAL_SOURCE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "b060dd1f60b9661896f2c88409eb62573400fbbb",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "src/lib.rs",
+              "src/tx.rs"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289: two umbrella-only edits; D4 still blocks the archived source."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "src/lib.rs"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          },
+          {
+            "patterns": [
+              "src/tx.rs"
+            ],
+            "owner": "UMBRELLA_OWNED",
+            "evidence": "PR #289 content/direction audit; source pull must not overwrite."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS",
+        "D4-ARCHIVED-SOURCE-BLOCK",
+        "G0-NONCANONICAL-SOURCE-BLOCK",
+        {
+          "pattern": "**",
+          "action": "BLOCKED",
+          "reason": "Archived source per D4."
+        }
+      ],
+      "canonical_successor_candidate": {
+        "repository": "A-TownChain-Okosystems/a-townchain",
+        "source_path": "components/wallet",
+        "status": "REVIEW_REQUIRED_NOT_REBOUND"
+      },
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "BLOCKED"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atc-zkp",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "40606f1eceb4bfe2b79e9e07601727b76f27f547",
+      "source_tree_sha": "84c7a5fb88f1c14754d087e188f4903eb10621eb",
+      "target_path": "components/atc-zkp",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "f989661c42fd8e275c995f4ef92cd43f5891f455",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "crates/**",
+          "docs/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "crates/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "crates/zkp-circuits/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-core/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-crypto/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-prover/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-sdk/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-verifier/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "crates/zkp-vm/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/atclang",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "d27766782cf9bad6f34c900c86c5002eea9212f7",
+      "source_tree_sha": "7a6b4708998089ca7188d5f58581dbf6dc193262",
+      "target_path": "components/atclang",
+      "sync_model": "SUBTREE_FULL_HISTORY",
+      "history_status": "IMPORTED",
+      "historical_sync_model": "SUBTREE_FULL_HISTORY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "7f1be68cae5750b5a5ffd6482f045cc404f60aa1",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "crates/**",
+          "docs/**",
+          "examples/**",
+          "specs/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "crates/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "examples/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "specs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/aurora-ai",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "e05b172b9fe65a5fd7b5e27f8c77558422e67cf6",
+      "source_tree_sha": "4be0d7d56f4fd897aef57a59587ebbd53917c799",
+      "target_path": "components/aurora-ai",
+      "sync_model": "SUBTREE_FULL_HISTORY",
+      "history_status": "IMPORTED",
+      "historical_sync_model": "SUBTREE_FULL_HISTORY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "36cf35bcc92c983f6e6afe1eda927079453f2d2f",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "modules/**",
+          "schemas/**",
+          "sdk/**",
+          "tests/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "GOVERNANCE.md"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "schemas/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "sdk/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GOVERNANCE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/genesis-chronicles",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9",
+      "source_tree_sha": "7d5bb27b6eb8a034b0dee0a45ecd71c3b891eebd",
+      "target_path": "components/genesis-chronicles",
+      "sync_model": "LEGACY_COPY",
+      "history_status": "NOT_PRESENT",
+      "historical_sync_model": "LEGACY_COPY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "d4c76ff4cf277e15a276d8201b6da9548d7adec0",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "api/**",
+          "contracts/**",
+          "docs/**",
+          "engine/**",
+          "modules/**",
+          "tests/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "COMPONENT_PLAN.md",
+          "GAME_SPEC.md",
+          "battle_system.atc",
+          "breeding.atc",
+          "genesis_chronicles_contract.atc",
+          "leaderboard.atc",
+          "marketplace_contract.atc"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "api/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "contracts/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "engine/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tests/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "COMPONENT_PLAN.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "GAME_SPEC.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "battle_system.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "breeding.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "genesis_chronicles_contract.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "leaderboard.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "marketplace_contract.atc"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    },
+    {
+      "source_repository": "A-TownChain-Okosystems/genesis-engine",
+      "source_path": ".",
+      "default_branch": "main",
+      "source_head_sha": "3c2be8c11c00bf5b6a1a4de87760004e9c5d35ef",
+      "source_tree_sha": "f0dda75a1594dff540f3146fcec1aa99ccd8dc19",
+      "target_path": "components/genesis-engine",
+      "sync_model": "SUBTREE_FULL_HISTORY",
+      "history_status": "IMPORTED",
+      "historical_sync_model": "SUBTREE_FULL_HISTORY",
+      "source_authority_status": "SOURCE_IDENTITY_BOUND_CANONICALITY_REVIEW_REMAINS_A_PHASE_A_GATE",
+      "repository_owner": "ShivaCoreDev",
+      "repository_maintainers": [
+        "ShivaCoreDev",
+        "aurora-superagent"
+      ],
+      "repository_owner_evidence": {
+        "path": ".atc/ownership.yaml",
+        "blob_sha": "8c2b1ed69dbff4fa7af4a19cd0d947adbaa01b27",
+        "owner_field": "architecture.team",
+        "maintainers_field": "maintainers"
+      },
+      "d2": {
+        "default": "UNMAPPED",
+        "allow_prefixes": [
+          "docs/**",
+          "franchise_factory/**",
+          "modules/**",
+          "tools/**"
+        ],
+        "allow_root_files": [
+          "README.md",
+          "ARCHITECTURE.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "SECURITY.md",
+          "ROADMAP.md",
+          "Cargo.toml"
+        ],
+        "directory_additions_require_review": true,
+        "unlisted_paths": "UNMAPPED"
+      },
+      "file_ownership": {
+        "default": "UNASSIGNED",
+        "rules": [
+          {
+            "patterns": [
+              "docs/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "franchise_factory/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "modules/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "tools/**"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Observed directory in source tree at bound source_tree_sha."
+          },
+          {
+            "patterns": [
+              "README.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ARCHITECTURE.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "CONTRIBUTING.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "LICENSE"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "SECURITY.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "ROADMAP.md"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Exact root file observed in source tree."
+          },
+          {
+            "patterns": [
+              "**/Cargo.toml"
+            ],
+            "owner": "SOURCE_OWNED",
+            "evidence": "Canonical source owns package metadata except explicit SHARED_OWNED overrides."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-animation/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-assets/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-audio/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-ecs/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-physics/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-platform/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-renderer/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          },
+          {
+            "patterns": [
+              "modules/atc-genesis-ui/Cargo.toml"
+            ],
+            "owner": "SHARED_OWNED",
+            "evidence": "Umbrella-only rust-version pin retained alongside source-owned package metadata."
+          }
+        ]
+      },
+      "exclusions": [
+        "D2-ATC-METADATA",
+        "D2-GITHUB-METADATA",
+        "D2-GENERATED-REGISTERS",
+        "D2-BUILD-ARTIFACTS",
+        "D2-LOCKFILES",
+        "D2-ATC-STANDARDS-WORKFLOWS",
+        "D2-ATC-STANDARDS-REGISTRY",
+        "D2-A-TOWNCHAIN-DUPLICATE-CONTRACTS"
+      ],
+      "canonical_successor_candidate": null,
+      "sync_authorization": "NONE_PHASE_C_NOT_AUTHORIZED",
+      "contract_status": "PHASE_A_MAPPED_PENDING_PHASE_B"
+    }
+  ]
+}
