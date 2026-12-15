@@ -1506,6 +1506,24 @@
           "blob_sha": "5a51ae11b96645181a965445db343e499ba0b9d9",
           "size": 259,
           "classification": "CHANGELOG"
+        },
+        {
+          "path": "components/a-townchain/ai/genesis-engine/modules/atc-genesis-engine/VISION_EVOLUTION_LOG.md",
+          "blob_sha": "68532d112fe2daf1aa5e39131f03d3f1c8c363f7",
+          "size": 9030,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "components/genesis-engine/modules/atc-genesis-engine/VISION_EVOLUTION_LOG.md",
+          "blob_sha": "68532d112fe2daf1aa5e39131f03d3f1c8c363f7",
+          "size": 9030,
+          "classification": "HISTORICAL_LOG"
+        },
+        {
+          "path": "docs/reports/ENTWICKLER_TAGEBUCH_2026.md",
+          "blob_sha": "7b202bfd763f2895d996ce9611846f21b3eae313",
+          "size": null,
+          "classification": "YEARLY_REPORT"
         }
       ]
     },
