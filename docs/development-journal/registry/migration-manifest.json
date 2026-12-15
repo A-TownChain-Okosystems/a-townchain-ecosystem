@@ -21,7 +21,7 @@
       "binary files",
       "source-code files not matching documentation extensions",
       "KMS generated records",
-      "mirror-orphans subtree"
+      "mirror-orphans subtree except explicitly registered LEGACY_MIRROR provenance candidates"
     ],
     "note": "Path/name-based candidate discovery. Every candidate requires content review before import."
   },
@@ -55,13 +55,13 @@
       "batch": 1,
       "path": "docs/development-journal/registry/inventory-batch-01.json",
       "repository_count": 6,
-      "source_blob_sha": "b29313f6b49541086d3197580b0929a97e73e930"
+      "source_blob_sha": "ee22b94791ac9690c252735981e342d80260a403"
     },
     {
       "batch": 2,
       "path": "docs/development-journal/registry/inventory-batch-02.json",
       "repository_count": 7,
-      "source_blob_sha": "79fadd99cbc26641090d2196e6aad02f5a7402d5"
+      "source_blob_sha": "d1249694a458b3cccf865a709dc352f2710d225c"
     },
     {
       "batch": 3,
@@ -79,7 +79,7 @@
       "batch": 5,
       "path": "docs/development-journal/registry/inventory-batch-05.json",
       "repository_count": 6,
-      "source_blob_sha": "b42d7ddaa8fab79a0a21973044d3e0fa8067f342"
+      "source_blob_sha": "d67c9b4b6a56427aa547e82d7f3e25179b650c2c"
     }
   ],
   "repositories": [
