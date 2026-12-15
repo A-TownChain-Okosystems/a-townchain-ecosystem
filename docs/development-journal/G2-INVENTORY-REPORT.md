@@ -1,3 +1,5 @@
+> **Revalidation notice — 2026-12-15:** This report is a historical inventory snapshot generated on 2026-12-06. Its central-repository baseline (`e62731060eb784238e6a244ec0e2a866d8e1a45d`) is no longer current; `main` is now `68dca501df7f76696535e074c04efe53d8b54c5a`. The 33 repository HEADs, recursive tree SHAs and candidate blob references have not yet been re-fetched as one current G2 snapshot. Therefore the counts below remain historical observations, **not current G2 evidence**. G2 revalidation is required before content classification or any G3 migration authorization.
+
 # KAI Developer Journal — G2 Repository Inventory
 
 **Inventory:** `KAI-DJ-G2-2026-12-06`  
