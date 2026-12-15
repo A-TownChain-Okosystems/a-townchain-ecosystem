@@ -1,3 +1,70 @@
+# G2 Inventory Revalidation — 2026-12-15
+
+## Result
+
+<badge>HEAD/TREE REVALIDATED — CANDIDATE DISCOVERY OPEN</badge>
+
+Live revalidation was performed against the default branch `main` of all 33 repositories in the organization scope.
+
+| Control | Result |
+|---|---:|
+| Repositories | 33 / 33 |
+| Active / archived | 26 / 7 |
+| Recursive Git trees fetched | 33 / 33 |
+| Truncated trees | 0 |
+| Total tree entries | 43,051 |
+| Existing candidate paths rechecked | 708 |
+| Candidate paths unchanged | 705 |
+| Candidate blobs modified | 2 |
+| Candidate path absent from current main but retained as PR source | 1 |
+| Candidate content reviews completed | 0 |
+
+All 33 repository HEADs and root tree SHAs are recorded in `registry/migration-manifest.json` and the five inventory batch files. All trees returned `truncated=false`.
+
+## Current baseline
+
+- Central repository `main`: `68dca501df7f76696535e074c04efe53d8b54c5a`
+- Journal PR base: `68dca501df7f76696535e074c04efe53d8b54c5a`
+- Inventory generated: `2026-12-15`
+- Candidate entries: 708
+- Unique candidate blobs: 224
+- Duplicate blob groups: 146
+- Duplicate path occurrences: 630
+- Duplicate extra copies: 484
+
+## Candidate delta against current recursive trees
+
+| Repository | Path | Result | Current blob SHA |
+|---|---|---|---|
+| `a-townchain-os-docs` | `MILESTONES.md` | MODIFIED | `40db80d136e9e5ed7d0496d908aefe08cbedd722` |
+| `a-townchain-ecosystem` | `components/aurora-ai/CHANGELOG.md` | MODIFIED | `2addb00420245ee25961f41dd022b02759acb268` |
+| `a-townchain-ecosystem` | `docs/reports/ENTWICKLER_TAGEBUCH_2026.md` | NOT ON MAIN — SUPPLEMENTAL PR SOURCE | PR #267 head `bca5998778bfb6bc639e37951ffbfa722f9b3aa0` |
+
+The PR #267 yearly report is intentionally retained as a supplemental, unmerged source. It is not counted as a current-main file and must not be treated as merged project history.
+
+The two changed blobs have been updated in the consolidated manifest and their respective inventory batches. Duplicate groups and summary counts were recomputed from the refreshed 708-entry manifest. Batch blob SHAs are rebound in the manifest.
+
+## Scope limitation — G2 remains OPEN
+
+This pass verifies the current repository HEADs, recursive root trees, and all previously registered candidate paths. It does **not** yet prove that the original path/name discovery rules were rerun across all 43,051 tree entries and that no newly eligible candidate path was missed. The discovery rule implementation must be made reproducible and executed before G2 can close.
+
+No candidate content has been reviewed for migration suitability. No migration, automatic capture, or source-repository modification was performed.
+
+## Required next actions
+
+1. Reproduce the path/name-based candidate discovery rules against all 33 complete recursive trees.
+2. Emit a complete new candidate set and compare it with the 708 registered entries.
+3. Classify any NEW or REMOVED paths and validate all blob SHA references.
+4. Review the two modified documents and the supplemental PR #267 report.
+5. Run the journal validator and required CI against the final PR HEAD.
+6. Keep G3 migration and G4 automatic capture blocked until separate authorization.
+
+## Decision
+
+**G2 status: PARTIALLY REVALIDATED — OPEN.** HEAD/tree evidence is refreshed and existing candidate references are reconciled. Candidate discovery completeness and content review remain outstanding.
+
+---
+
 > **Revalidation notice — 2026-12-15:** This report is a historical inventory snapshot generated on 2026-12-06. Its central-repository baseline (`e62731060eb784238e6a244ec0e2a866d8e1a45d`) is no longer current; `main` is now `68dca501df7f76696535e074c04efe53d8b54c5a`. The 33 repository HEADs, recursive tree SHAs and candidate blob references have not yet been re-fetched as one current G2 snapshot. Therefore the counts below remain historical observations, **not current G2 evidence**. G2 revalidation is required before content classification or any G3 migration authorization.
 
 # KAI Developer Journal — G2 Repository Inventory
