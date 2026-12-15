@@ -64,8 +64,9 @@ Der Fehler tritt beim **ersten** Aufruf der Sync-Funktion auf, also bei
 erfolgreich gepullt. Der Abbruch erfolgt vor jeder Inhaltsänderung; der Push-Schritt wurde
 in keinem Lauf erreicht.
 
-Die 42 `cancelled`-Läufe sind Folge der Concurrency-Gruppe `ecosystem-subtree-sync` bei
-`push`-Auslösung, nicht eigenständige Befunde.
+Die 42 abgebrochenen Läufe besitzen keinen Job und wurden in der Warteschlange verworfen
+(Zeitraum 19.09. bis 21.09.2026, Concurrency-Gruppe `ecosystem-subtree-sync`). Sie sind
+keine eigenständigen Befunde; ausgewertet werden die 60 fehlgeschlagenen Läufe.
 
 ## 3. Ursache
 
