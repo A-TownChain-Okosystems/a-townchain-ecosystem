@@ -778,6 +778,12 @@
           "blob_sha": "52a459f2f0dc97b81c9b700a8b0761a618a64630",
           "size": 231,
           "classification": "CHANGELOG"
+        },
+        {
+          "path": "docs/archive/mirror-orphans/a-townchain-os-docs/docs/archive/monorepo-full/src/modules/atc-genesis-engine/VISION_EVOLUTION_LOG.md",
+          "blob_sha": "68532d112fe2daf1aa5e39131f03d3f1c8c363f7",
+          "size": 9030,
+          "classification": "LEGACY_MIRROR"
         }
       ]
     },
