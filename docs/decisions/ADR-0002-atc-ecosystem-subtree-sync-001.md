@@ -2,13 +2,15 @@
 
 **Canonical Source Mapping, Mirror Ownership and Synchronization Policy**
 
-- **Status:** Proposed (Owner-Entscheid ausstehend)
+- **Status:** Proposed. **D1, D4 und D6 sind am 15.12.2026 durch Owner-Direktive
+  entschieden.** D2, D3, D5, D7 und D8 bleiben offen. Die Annahme des ADR als Ganzes
+  (Status `Accepted`) ist damit ausdrücklich **nicht** ausgesprochen.
 - **Entscheider:** Owner
 - **Datum:** 2026-12-15
 - **Evidenz:** `docs/ci/SUBTREE-SYNC-ROOT-CAUSE-2026-12-15.md` (PR #287, RC-14)
 - **Verhältnis zu ADR-0001:** Klausel 2 (Sync-Kommando) wird durch D4, D5 und D6 ersetzt,
-  sobald dieser ADR angenommen ist. Bis dahin bleibt ADR-0001 formal gültig und faktisch
-  nicht ausführbar.
+  sobald der ADR als Ganzes angenommen ist. Bis dahin bleibt ADR-0001 formal gültig und
+  faktisch nicht ausführbar.
 - **Geltungsbereich:** `a-townchain-ecosystem`, Verzeichnis `components/`, sowie alle
   Mechanismen, die Inhalte aus kanonischen Repositories dorthin übertragen.
 
@@ -31,187 +33,242 @@ behebt. Es liegen drei unabhängige Blocker vor:
    Historienbezug, ohne Aussage über erlaubte Verzeichnisse.
 2. **Historien und Ownership:** `components/` ist kein passiver Quellcode-Spiegel. Belegt:
    `components/genesis-engine/modules/atc-genesis-animation/Cargo.toml` enthält
-   `rust-version = "1.100"`, das kanonische Repository nicht. 8818 Dateien existieren nur in
-   den Quellen, 170 Blobs weichen ab, 0 Dateien nur im Spiegel. Ohne Ownership-Modell ist
-   nicht entscheidbar, was Drift und was bewusste Teilspiegelung ist.
+   `rust-version = "1.100"`, das kanonische Repository nicht.
 3. **Veröffentlichung:** Der Push-Schritt `git push origin HEAD:main` kollidiert mit dem
    Branchschutz (`required_approving_review_count = 1`). Derselbe Fehlermodus ist bei RC-5
    belegt (`GH006`).
 
-Zusätzlich: 7 der 25 Spiegel verweisen auf archivierte Quellrepositories, ohne dass ein
-Ausschluss dokumentiert ist.
-
-Die bisherige Empfehlung, nur den ungültigen Parameter zu entfernen, ist damit überholt. Sie
-hätte einen Mechanismus aktiviert, der Inhalte in 25 Spiegel überträgt, deren Zuordnung und
-Ownership nicht geklärt sind.
+**Messgrundlage, dauerhaft zu berücksichtigen.** Die Blob-Analyse über alle 25 Spiegel
+ergibt 8818 Dateien nur in den Quellen, 170 abweichende Blobs und 0 Dateien ausschließlich im
+Spiegel. Diese Zahlen sind keine Drift-Aussage: 8818 Dateien nur in den Quellen sind **nicht
+automatisch Drift**, sie können bewusste Teilspiegelung oder Ausschluss sein. Die 170
+abweichenden Blobs sind konkret zu untersuchen. 7 der 25 Spiegel stammen aus archivierten
+Quellrepositories.
 
 ## 2. Grundsatz
 
 > Kein automatischer Repository-Sync ohne nachgewiesene Source-Zuordnung, geklärte
 > Datei-Ownership und reproduzierbare SHA-Evidenz.
 
-Dieser Grundsatz ist die Leitregel dieses ADR. Jede Entscheidung unten ist eine Anwendung
-davon. Fehlt eine der drei Voraussetzungen, wird **nicht** synchronisiert.
+Fehlt eine der drei Voraussetzungen, wird **nicht** synchronisiert.
 
-## 3. Entscheidungspunkte
+## 3. Leitsätze
 
-Jeder Punkt ist eine offene Entscheidung des Owners. Die Empfehlung ist als Empfehlung
-markiert, nicht als Entscheidung.
+- **Standalone First, Native Implementation, Ecosystem Second.** Die Entwicklung findet in
+  den kanonischen Repositories statt. Der Umbrella integriert, er implementiert nicht.
+- **Keine zweite Implementierung und keine parallele SSOT.** Eine Wahrheit je
+  Funktionalität gilt auch für die Zuordnung: ein Spiegel, eine Quelle, eine Autorität.
+- **Keine automatische Synchronisation ohne nachgewiesenen Vertrag.**
+- **Die Annahme dieses ADR ist keine Freigabe zur Workflow-Änderung.** Sie ist die
+  Voraussetzung dafür, dass eine Workflow-Änderung überhaupt beantragt werden darf.
 
-### D1: Canonical Source pro Spiegel
+## 4. Entscheidungspunkte
 
-**Frage:** Wie wird festgelegt und nachgewiesen, welches Repository die Quelle eines Spiegels
-ist?
+### D1: Mapping-Autorität
 
-- **Option A:** Namensgleichheit als Vertrag festschreiben und `MIGRATION_MANIFEST.yaml` auf
-  25 Einträge erweitern.
-- **Option B:** Eine eigene Mapping-Datei als einzige Autorität (zum Beispiel
-  `components.map.yaml`) mit Quelle, erlaubten Verzeichnissen, Ausschlüssen und Eigentümer.
-- **Option C:** Spiegel auflösen, kanonische Repositories bleiben alleinige Ablage.
+**Status: ENTSCHIEDEN (Owner, 15.12.2026).**
 
-**Empfehlung:** Option B, mit Verweis auf `MIGRATION_MANIFEST.yaml` als Import-Historie.
-Namensgleichheit ist heute die einzige Verbindung und damit ungeprüft.
+Eine zentrale, versionierte Mapping-Datei im `a-townchain-ecosystem` ist die technische
+Autorität für die Spiegelzuordnung. Jeder Spiegel erhält **genau eine** explizite
+Canonical-Source-Zuordnung mit mindestens diesen Feldern:
 
-**Auswirkung bei Annahme:** Kein Sync für Präfixe ohne Eintrag (siehe D8).
+| Feld | Inhalt |
+|---|---|
+| `source_repository` | kanonisches Repository, Organisation und Name |
+| `default_branch` | Default-Branch der Quelle |
+| `source_path` | Pfad in der Quelle |
+| `target_path` | Zielpfad im Umbrella, zum Beispiel `components/<name>` |
+| `source_head_sha` | gebundene Quell-SHA des letzten belegten Stands |
+| `sync_model` | `SUBTREE_FULL_HISTORY`, `LEGACY_COPY`, `EXCLUDED` oder `BLOCKED` |
+| `history_status` | belegt, nicht belegt oder nicht vorhanden |
+| `file_ownership` | Muster und Dateien, die dem Umbrella gehören |
+| `exclusions` | Pfade, die nicht synchronisiert werden |
+| `repository_owner` | verantwortlicher Repository-Owner |
+
+Festlegungen:
+
+- Das Mapping ist die technische Autorität. Workflow-Konfigurationen lesen das Mapping und
+  definieren **keine eigene** Zuordnung.
+- `atc-standards` bleibt normative SSOT für Standards und Architekturvorgaben. Das Mapping
+  regelt Spiegelzuordnung, nicht Normativität.
+- Das bestehende `MIGRATION_MANIFEST.yaml` wird **nicht** zu einer zweiten
+  Mapping-Autorität ausgebaut. Es bleibt Import-Historie und Beleg.
+- Fehlervermeidung: Manifest, Mapping-Datei und Workflow-Konfiguration dürfen nicht
+  unabhängig voneinander dieselbe Zuordnung definieren.
+- Unbekannte oder widersprüchliche Zuordnungen führen zu `BLOCKED`, **niemals** zu
+  automatischer Auflösung.
 
 ### D2: Erlaubte und ausgeschlossene Verzeichnisse
 
-**Frage:** Welche Inhalte eines kanonischen Repositories dürfen in den Spiegel übertragen
-werden?
+**Status: OFFEN.**
 
 Zu entscheiden ist mindestens: `.github/workflows/`, Build-Artefakte (`target/`, `dist/`,
 `node_modules/`), generierte Register (`FILE_REGISTER.md`, Kataloge), Archiv- und
-Legacy-Verzeichnisse, Secrets-Dateien.
-
-**Empfehlung:** Positivliste je Spiegel, Ausschlüsse explizit und begründet. Generierte
-Register und Workflow-Definitionen nicht spiegeln, solange sie im Umbrella eigene Gates
-auslösen.
+Legacy-Verzeichnisse, Secrets-Dateien. Die Ausschlussfelder aus D1 (`exclusions`) sind ohne
+diese Entscheidung nicht befüllbar.
 
 ### D3: Umbrella-eigene Änderungen
 
-**Frage:** Wie bleiben Änderungen, die nur im Umbrella existieren, identifizierbar und
-erhalten?
+**Status: OFFEN.**
 
-- **Option A:** Verbot. Jede Änderung muss im kanonischen Repository erfolgen.
-- **Option B:** Ownership-Register je Datei oder Pfadmuster, das umbrella-eigene Inhalte
-  ausweist und vom Sync ausnimmt.
-- **Option C:** Overlay-Mechanismus mit eigenem Manifest, das die abweichenden Dateien führt.
+Zu entscheiden ist, wie Änderungen, die nur im Umbrella existieren, identifizierbar und
+erhalten bleiben. Der belegte Fall `rust-version = "1.100"` zeigt, dass solche Änderungen
+existieren und derzeit nicht verzeichnet sind. Ohne diese Entscheidung ist das Feld
+`file_ownership` aus D1 nicht befüllbar.
 
-**Empfehlung:** Option B. Der belegte Fall `rust-version = "1.100"` zeigt, dass
-umbrella-eigene Änderungen existieren und derzeit nicht verzeichnet sind. Option C ist eine
-mögliche Weiterentwicklung, aber ohne Register nicht prüfbar.
+### D4: Historienmodell für 5 Importe und 20 Kopien
 
-**Auswirkung bei Annahme:** Dateien ohne Eintrag gelten als kanonisch und dürfen überschrieben
-werden; Dateien mit Eintrag sind geschützt und ein Konflikt wird gemeldet.
+**Status: ENTSCHIEDEN (Owner, 15.12.2026).**
 
-### D4: Historienmodell
+**Historie erhalten, nicht künstlich rekonstruieren.**
 
-**Frage:** Wie werden die 20 Kopien und die 5 Subtree-Importe behandelt?
+| Bestand | Entscheidung |
+|---|---|
+| 5 echte Subtree-Importe | Historie und Import-Metadaten erhalten |
+| 20 einfache Kopien | Als `LEGACY_COPY` klassifizieren |
+| 7 Kopien aus archivierten Quellen | `BLOCKED` bis zur expliziten Owner-Entscheidung |
+| Fehlender Historiennachweis | Keine automatische Pull-Freigabe |
 
-- **Option A:** Alle 25 als `git subtree` mit voller Historie neu importieren. Vereinheitlicht
-  das Modell, erzeugt aber einen großen, einmaligen Umbau.
-- **Option B:** 5 Subtree-Importe bleiben, 20 Kopien werden ausdrücklich als "Snapshot ohne
-  Historie" deklariert und dürfen nur als Ganzes ersetzt werden, nicht gemerged.
-- **Option C:** Spiegel auflösen, Monorepo als alleinige Ablage.
+Für die 20 Kopien gilt:
 
-**Empfehlung:** Option B als Zwischenschritt, Option A nur für Spiegel, die künftig aktiv
-weiterentwickelt werden. Option C ist eine Grundsatzfrage, die über diesen ADR hinausgeht.
+- Kein künstlicher Import-Commit.
+- Keine nachträgliche Behauptung einer vorhandenen Subtree-Historie.
+- Keine pauschale Löschung oder Überschreibung.
+- Migration nur nach Prüfung von Ownership, Drift und Quellhistorie.
+- Bis zur Migration ausschließlich kontrollierte Bestandsführung.
 
-**Auswirkung:** Ein `pull` auf ein Präfix ohne Historie ist unzulässig und muss als Fehler
-gemeldet werden, nicht stillschweigend versucht werden.
+Die fünf importierten Spiegel sind ebenfalls **nicht automatisch
+synchronisationsfähig**: seit September fehlt ein erfolgreicher Pull als Betriebsnachweis.
+
+`LEGACY_COPY` ist zunächst ein historischer Zustand, **kein** dauerhaft akzeptierter
+Synchronisationsvertrag.
 
 ### D5: Konfliktstrategie
 
-**Frage:** Was passiert, wenn Quelle und Spiegel dieselbe Datei unterschiedlich enthalten?
+**Status: OFFEN.**
 
-- **Option A:** Fail-closed. Der Lauf bricht ab, der Konflikt wird berichtet.
-- **Option B:** Auflösung nach Ownership: geschützte Dateien bleiben, ungeschützte folgen der
-  Quelle.
-- **Option C:** Pauschale Bevorzugung einer Seite.
+Zu entscheiden ist, was passiert, wenn Quelle und Spiegel dieselbe Datei unterschiedlich
+enthalten. Ausgeschlossen ist eine pauschale Bevorzugung einer Seite: `-X theirs` darf nicht
+ersatzlos durch eine andere Pauschale ersetzt werden (`--strategy-option=theirs`,
+`git checkout --theirs`, `rsync`-Overlay ohne Konflikterkennung). Nicht aufgelöste
+Ownership-Konflikte dürfen nicht zu einem Sync führen.
 
-**Empfehlung:** Option B, mit Option A als Rückfall für alle Fälle ohne Ownership-Eintrag.
-**Option C ist ausgeschlossen.** `-X theirs` darf nicht ersatzlos durch eine andere Pauschale
-ersetzt werden (`--strategy-option=theirs`, `git checkout --theirs`, `rsync`-Overlay ohne
-Konflikterkennung).
+### D6: Veröffentlichungsweg
 
-### D6: Branchschutzkonformer Veröffentlichungsmechanismus
+**Status: ENTSCHIEDEN (Owner, 15.12.2026).**
 
-**Frage:** Wie gelangen synchronisierte Inhalte auf `main`?
+**PR-basierte Veröffentlichung unter Beibehaltung des Branchschutzes.** Verbindlicher Ablauf:
 
-- **Option A:** Der Sync erzeugt einen Branch und einen Pull Request. Ein Mensch merged.
-- **Option B:** Dokumentierte, eng begrenzte Ausnahme für einen Sync-Automaten mit
-  nachgewiesenen Pflicht-Checks.
-- **Option C:** Kein Automatismus. Sync wird als manueller Vorgang mit PR gefahren.
+1. Source-HEAD und Target-HEAD erfassen.
+2. Synchronisationsänderung reproduzierbar erzeugen.
+3. Datei-Ownership und Konflikte prüfen.
+4. SHA-gebundene Evidenz erzeugen.
+5. CI- und Governance-Prüfungen ausführen.
+6. Änderungen als Pull Request veröffentlichen.
+7. Review durch den zuständigen Repository-Owner.
+8. Merge ausschließlich über den bestehenden branchgeschützten Weg.
 
-**Empfehlung:** Option A. Sie erhält den Branchschutz und die PR-Pflicht und ist mit RC-5
-konsistent.
+Nicht zulässig:
 
-**Auswirkung:** `git push origin HEAD:main` entfällt in jedem Fall.
+- Direkte Pushes auf geschützte Default-Branches.
+- Pauschale Überschreibung von Zielverzeichnissen.
+- Automatisches Merge ohne erforderliche Reviews.
+- Sync bei fehlender Source-Zuordnung.
+- Sync bei nicht aufgelösten Ownership-Konflikten.
+
+Ein fehlgeschlagener oder nicht reproduzierbarer Lauf muss `BLOCKED` melden.
 
 ### D7: SHA-basierte Synchronisationsevidenz
 
-**Frage:** Welche Evidenz muss ein Sync-Lauf erzeugen?
+**Status: OFFEN.**
 
-Mindestens zu protokollieren und im Ergebnis auszuweisen: Quell-HEAD je Spiegel, Ziel-HEAD vor
-und nach dem Lauf, Liste der geänderten Pfade, Konfliktliste, Zustand je Spiegel.
-
-**Empfehlung:** Ein Zustand je Spiegel aus `IN_SYNC`, `DRIFT`, `UNMAPPED`, `BLOCKED`,
-`EXCLUDED`, geführt in einem generierten Bericht. `IN_SYNC` nur bei identischen Blob-SHAs für
-alle Dateien im Geltungsbereich.
+Zu entscheiden ist, welche Evidenz ein Lauf erzeugen muss und wie die Zustände geführt werden.
+Mindestens zu protokollieren: Quell-HEAD je Spiegel, Ziel-HEAD vor und nach dem Lauf, Liste
+der geänderten Pfade, Konfliktliste, Zustand je Spiegel. Vorgesehen sind die Zustände
+`IN_SYNC`, `DRIFT`, `UNMAPPED`, `BLOCKED`, `EXCLUDED`. Ohne diese Entscheidung ist die
+Evidenzstufe aus D6 Schritt 4 nicht definiert.
 
 ### D8: Verhalten bei fehlender oder veralteter Zuordnung
 
-**Frage:** Was passiert, wenn ein Präfix keinen Vertrag hat oder der Vertrag nicht zum
-Repository passt?
+**Status: OFFEN.**
 
-**Empfehlung:** Fail-closed und sichtbar. Kein Eintrag bedeutet `UNMAPPED`, es wird nicht
-synchronisiert. Ein Eintrag mit nicht mehr existierender Quelle oder abweichendem
-Standard-Branch bedeutet `BLOCKED`, der Lauf wird nicht gestartet. Namensgleichheit darf
-keinen Vertrag ersetzen. Archivierte Quellrepositories sind `EXCLUDED` mit Begründung.
+Zu entscheiden ist das Verhalten, wenn ein Präfix keinen Vertrag hat oder der Vertrag nicht
+zur Quelle passt. Der Grundsatz aus Abschnitt 2 legt bereits fest, dass in beiden Fällen
+nicht synchronisiert wird. Offen ist die genaue Zustandsführung und Meldung. Namensgleichheit
+darf keinen Vertrag ersetzen.
 
-## 4. Phasen
+## 5. Entscheidungsstand
+
+| Entscheidung | Festlegung | Status |
+|---|---|---|
+| D1 | Zentrale Mapping-Datei als technische Autorität | ENTSCHIEDEN 15.12.2026 |
+| D2 | Erlaubte und ausgeschlossene Verzeichnisse | OFFEN |
+| D3 | Umbrella-eigene Änderungen und Ownership | OFFEN |
+| D4 | 5 Importe erhalten, 20 Kopien als `LEGACY_COPY` kontrolliert migrieren | ENTSCHIEDEN 15.12.2026 |
+| D5 | Konfliktstrategie | OFFEN |
+| D6 | PR-basierte, branchgeschützte Veröffentlichung | ENTSCHIEDEN 15.12.2026 |
+| D7 | SHA-basierte Synchronisationsevidenz | OFFEN |
+| D8 | Verhalten bei fehlender oder veralteter Zuordnung | OFFEN |
+
+Der ADR bleibt insgesamt `Proposed`. Drei entschiedene Punkte ergeben noch keine
+angenommene Richtlinie, weil D2 und D3 die Felder `exclusions` und `file_ownership` aus D1
+überhaupt erst befüllbar machen.
+
+## 6. Phasen
 
 Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 
 | Phase | Aufgabe | Verantwortlichkeit | Austrittskriterium |
 |---|---|---|---|
-| A | Zuordnungsverträge für 25 Spiegel nach D1, D2, D8 | Architektur- und Repository-Owner | 25 von 25 mit Vertrag, archivierte Quellen als `EXCLUDED` |
-| B | Historien- und Ownership-Modell nach D3, D4 | Architektur-Owner | Entscheidung je Spiegel, Ownership-Register angelegt |
-| C | Synchronisation nach D5, D6, D7: Veröffentlichungsweg, Konfliktstrategie, Evidenz, Regressionstest | Workflow-Owner | ein Lauf mit Exit 0, protokollierten SHAs, unverändertem `main` außerhalb freigegebener Präfixe |
+| A | 25 Zuordnungsverträge nach D1 erstellen und validieren. Die 20 Kopien erhalten **keine** automatische Sync-Freigabe. | Architektur- und Repository-Owner | 25 von 25 Verträgen vorhanden und validiert, archivierte Quellen als `EXCLUDED` oder `BLOCKED` geführt |
+| B | Historie, Ownership, Konfliktregeln und Migration verbindlich festlegen (D2, D3, D5) | Architektur-Owner | Entscheidungen dokumentiert, Ownership-Register angelegt, Migrationsplan je `LEGACY_COPY` |
+| C | Erst danach Workflow-Implementierung, CI-Integration und kontrollierter Betrieb (D6, D7, D8) | Workflow-Owner | ein Lauf mit Exit 0, protokollierten SHAs, unverändertem `main` außerhalb freigegebener Präfixe |
 
 Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase A und B sind
 keine Workflow-Frage und dürfen nicht dorthin delegiert werden.
 
-## 5. Was bis zur Annahme gilt
+## 7. Was bis zur Annahme gilt
 
 - **Kein automatischer Sync.** Der Workflow bleibt ohne Auslöser. Er wird nicht repariert und
   nicht aktiviert.
+- **Keine Workflow-Änderung.** Auch die drei entschiedenen Punkte sind keine Freigabe für
+  einen Eingriff in `.github/workflows/`.
 - **Keine pauschale Spiegelbereinigung.** Die 8818 nur in den Quellen vorhandenen Dateien
   werden nicht als Drift behandelt und nicht gelöscht oder überschrieben.
-- **Keine Bewertung als Workflow-Bug.** RC-14 bleibt `BLOCKED`, bis dieser ADR angenommen ist.
+- **Keine Bewertung als Workflow-Bug.** RC-14 bleibt ein Architektur- und Vertragsproblem und
+  `BLOCKED`, bis die Richtlinie angenommen ist.
 - **Register unverändert.** RC-1 bis RC-13 und PR #286 bleiben unangetastet, keine
   rückwirkende Umnummerierung.
 - **Evidenz bleibt Evidenz.** Der Befundbericht `docs/ci/SUBTREE-SYNC-ROOT-CAUSE-2026-12-15.md`
-  wird als eigenständige Evidenzänderung separat reviewt.
+  (PR #287) wird als eigenständige Evidenzänderung separat reviewt.
+- **Q2.1 entfällt.** F401 ist kanonisch behoben; RC-14 dokumentiert die fehlende
+  Hub-Übernahme.
 
-## 6. Konsequenzen
+## 8. Konsequenzen
 
 - Ohne Annahme dieses ADR bleibt der Hub auf dem Stand manueller Einzelkorrekturen. Das ist
   der heutige Zustand und ausdrücklich besser als ein unkontrollierter Sync.
-- Mit Annahme entsteht Arbeit in Phase A: 25 Verträge und eine Ausschlussliste für 7
-  archivierte Quellen. Diese Arbeit ist Voraussetzung, nicht Nebenbedingung.
+- Mit D1 entsteht Arbeit in Phase A: 25 Verträge, ein Ausschlussfeld je Spiegel und eine
+  Ausschlussliste für 7 archivierte Quellen. Diese Arbeit ist Voraussetzung, nicht
+  Nebenbedingung.
+- Mit D4 bleibt der Hub für 20 Spiegel zunächst reine Bestandsführung. Es gibt dort bis zur
+  Migration keinen Mechanismus, der Inhalte überträgt. Das wird nicht als gelöst dargestellt.
+- Mit D6 entfällt `git push origin HEAD:main` in jedem Fall. Jede Synchronisation wird zu
+  einem reviewpflichtigen PR und damit zu einem Vorgang mit menschlicher Abnahme.
 - Die Gates, die über Spiegel laufen (RC-1, RC-2, RC-8), bleiben bis Phase C von manuellen
-  Nachbesserungen abhängig. Das wird nicht als gelöst dargestellt.
-- Die Einordnung von RC-1, RC-2 und RC-8 als Folgeerscheinung von RC-14 bleibt offen, bis der
-  SHA- und Dateivergleich vorliegt.
+  Nachbesserungen abhängig. Die Einordnung als Folgeerscheinung von RC-14 bleibt offen, bis
+  der SHA- und Dateivergleich vorliegt.
 
-## 7. Entscheidungsbedarf des Owners
+## 9. Offener Entscheidungsbedarf
 
-1. D1: Mapping-Datei als Autorität (Option B) oder Manifest-Erweiterung (Option A)?
-2. D4: Bleiben 20 Kopien als deklarierte Snapshots (Option B) oder werden alle Spiegel auf
-   Subtree umgestellt (Option A)?
-3. D6: Sync über PR (Option A) oder dokumentierte Automaten-Ausnahme (Option B)?
-4. Grundsatzfrage außerhalb dieses ADR: Sollen die 25 Spiegel langfristig bestehen bleiben,
-   wenn das Monorepo die alleinige Entwicklungsablage ist?
+Vor Phase A sind D2 und D3 zu entscheiden, weil sie die Felder `exclusions` und
+`file_ownership` aus D1 befüllen. Vor Phase C sind D5, D7 und D8 zu entscheiden.
 
-Ohne Antwort auf 1 bis 3 kann Phase A nicht beginnen.
+1. D2: Welche Verzeichnisse und Dateiklassen sind je Spiegel ausgeschlossen?
+2. D3: Wie werden umbrella-eigene Änderungen verzeichnet und geschützt?
+3. D5: Welche Konfliktstrategie gilt, und wer entscheidet im Konfliktfall?
+4. D7: Welche Zustände und welche Evidenz führt ein Lauf?
+5. D8: Wie werden `UNMAPPED` und `BLOCKED` gemeldet und nachgehalten?
+
+Zusätzlich außerhalb dieses ADR: Sollen die 25 Spiegel langfristig bestehen bleiben, wenn das
+Monorepo die alleinige Entwicklungsablage ist?
