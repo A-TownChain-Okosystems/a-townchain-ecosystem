@@ -51,6 +51,20 @@ The first manifest-to-batch comparison exposed five candidate records present in
 
 A subsequent structural comparison passed: 33/33 repositories represented, 708/708 candidate tuples matched between manifest and batches, all five batch blob SHAs matched, zero truncated trees, and no duplicate candidate IDs. This validates registry/batch consistency, not candidate-discovery completeness or content suitability.
 
+## Candidate discovery probe — blocking finding
+
+A diagnostic basename-pattern probe was run against three complete current trees using patterns inferred from the existing classification labels. It is intentionally **not** treated as the final discovery algorithm and its results were not added to the inventory.
+
+| Repository | Registered candidates | Broad probe matches | Difference |
+|---|---:|---:|---:|
+| `a-townchain-os-docs` | 116 | 341 | +225 |
+| `a-townchain` | 224 | 637 | +413 |
+| `atc-shivacore` | 5 | 9 | +4 |
+
+This over-selection demonstrates that the current manifest's statement "path/name-based candidate discovery" is insufficient to reproduce the 708-entry selection. The present exclusions do not explain why many similarly named archive, wiki, legacy and module documents are omitted. These additional matches are **unclassified scope candidates**, not automatically approved journal entries.
+
+**Blocking decision:** do not bulk-add these matches. Define and ratify exact inclusion/exclusion rules (including archive, wiki, legacy mirror, nested module, issue, release-note and supplemental-PR handling), then rerun the deterministic scanner across all 33 complete trees. G2 cannot close until the scanner reproduces an explainable candidate set and every delta is reviewed.
+
 ## Scope limitation — G2 remains OPEN
 
 This pass verifies the current repository HEADs, recursive root trees, and all previously registered candidate paths. It does **not** yet prove that the original path/name discovery rules were rerun across all 43,051 tree entries and that no newly eligible candidate path was missed. The discovery rule implementation must be made reproducible and executed before G2 can close.
@@ -68,7 +82,7 @@ No candidate content has been reviewed for migration suitability. No migration, 
 
 ## Decision
 
-**G2 status: PARTIALLY REVALIDATED — OPEN.** HEAD/tree evidence is refreshed and existing candidate references are reconciled. Candidate discovery completeness and content review remain outstanding.
+**G2 status: DISCOVERY RULESET BLOCKED — OPEN.** HEAD/tree evidence is refreshed and existing candidate references are reconciled. Candidate discovery completeness and content review remain outstanding.
 
 ---
 
