@@ -273,7 +273,7 @@ Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 | Phase | Aufgabe | Verantwortlichkeit | Austrittskriterium |
 |---|---|---|---|
 | A | 25 Zuordnungsverträge nach D1 erstellen und validieren. Die 20 Kopien erhalten **keine** automatische Sync-Freigabe. | Architektur- und Repository-Owner | 25 von 25 Verträgen vorhanden und validiert, archivierte Quellen als `EXCLUDED` oder `BLOCKED` geführt |
-| B | Historie, Ownership, Konfliktregeln und Migration verbindlich festlegen (D2, D3, D5) | Architektur-Owner | Entscheidungen dokumentiert, Ownership-Register angelegt, Migrationsplan je `LEGACY_COPY` |
+| B | Konfliktregeln und Konfliktverantwortung festlegen (D5); Migration je `LEGACY_COPY` planen | Architektur-Owner | D5 dokumentiert, Konfliktverantwortliche benannt, Migrationsplan je `LEGACY_COPY` |
 | C | Erst danach Workflow-Implementierung, CI-Integration und kontrollierter Betrieb (D6, D7, D8) | Workflow-Owner | ein Lauf mit Exit 0, protokollierten SHAs, unverändertem `main` außerhalb freigegebener Präfixe |
 
 Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase A und B sind
