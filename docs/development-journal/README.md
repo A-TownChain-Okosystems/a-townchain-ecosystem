@@ -1,4 +1,4 @@
-> **Status notice — 2026-12-15:** PR #268 remains a draft proposal. The G2 inventory dated 2026-12-06 is historical and its 33 repository HEAD/tree/blob references require a fresh organization-wide revalidation. The current `main` baseline is `68dca501df7f76696535e074c04efe53d8b54c5a`. No historical migration or automatic event capture is authorized by this PR.
+> **Status notice — 2026-12-15:** PR #268 remains OPEN / DRAFT. All 33 repository HEADs and recursive trees have been refreshed against current default branches; existing candidate references have been reconciled. G2 remains OPEN because the path/name-based discovery rules must still be rerun reproducibly across all 43,051 tree entries and candidate content review is outstanding. Current central `main`: `68dca501df7f76696535e074c04efe53d8b54c5a`. No historical migration or automatic event capture is authorized.
 
 # KAI Developer Journal
 
