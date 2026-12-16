@@ -314,7 +314,7 @@ ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesene
 
 Das Einzelreview-Arbeitsblatt für alle 25 Verträge liegt in
 `docs/decisions/PHASE-A-OWNER-REVIEW-PACKET-2026-12-16.md`. Es enthält keine vorweggenommenen
-Owner-Entscheidungen; PR #288 hatte zum Erstellungszeitpunkt 0 Reviews und 0 Kommentare.
+Owner-Entscheidungen. PR #288 erhielt am 2026-12-16 um 06:08:52 UTC genau ein allgemeines `APPROVED`-Review von `ShivaCoreDev`; daraus folgt keine 25-fache Einzelannahme.
 
 ## 7. Was bis zur Annahme gilt
 
