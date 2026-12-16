@@ -32,7 +32,9 @@ Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständig
 - Commit-Tree: `2a0d91a9b88e05e0a23ac592f375232beacd71a8`.
 - Die drei in PR #288 erwarteten Dateien sind auf `main` vorhanden.
 - Die Mapping-Evidenz `target_repository_head_sha` und die 11 Supply-Cap-Pfadnachweise sind auf diesen Mainline-HEAD neu gebunden. Der Commit enthält ausschließlich die drei Governance-Dateien; die referenzierten Contract-Mirror-Pfade wurden durch diesen Merge nicht verändert.
-- Die 25 Source-HEADs wurden in diesem Revalidierungslauf noch nicht erneut von allen 25 Quell-Repositories abgerufen. Der Source-HEAD-/Tree-SHA-Abgleich bleibt deshalb ein offener Abschluss-Gate.
+- Alle 25 Source-Repositories wurden erneut über ihren Branch `main` geprüft: 25/25 Source-HEAD-SHAs stimmen exakt; 25/25 Source-Tree-SHAs stimmen exakt; 0 Drift, 0 Abruffehler.
+- Ziel-Repository `main` steht auf `52cbab0d4e693d334b0703ab86d04c7eec8809e3`; der Commit-Tree ist `2a0d91a9b88e05e0a23ac592f375232beacd71a8`. GitHub meldet die Commit-Signatur als verifiziert.
+- Die SHA-Revalidierung ist damit für alle 25 Source-Identitäten und den Target-Mainline-Stand abgeschlossen. Die inhaltlichen Owner-Einzelentscheidungen und Residual-Auflösungen bleiben davon getrennt offen.
 
 **Review-Abgrenzung:** Das eine allgemeine PR-Review ist kein Ersatz für die 25 Einzelentscheidungen. Alle 25 Vertragsfelder bleiben `PENDING`.
 
