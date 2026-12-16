@@ -19,12 +19,31 @@
     "inventory_pr": 289,
     "inventory_head_sha": "7b7bc5696fa9089f1d551dc28dadbab1c8d120c2",
     "inventory_path": "docs/decisions/EXEC-SUBTREE-MAPPING-INVENTORY-2026-12-15.md",
-    "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+    "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
     "source_head_binding": "All 25 full source HEAD SHAs were fetched from each repository's main branch and match the 10-character source SHA recorded in PR #289.",
     "ownership_basis": "All 25 source repositories have a root CODEOWNERS rule '* @ShivaCoreDev' (atc-standards has an expanded comment but the same rule). All 25 .atc/ownership.yaml files declare architecture.team=ShivaCoreDev and maintainers=[ShivaCoreDev, aurora-superagent]. Both blob SHAs are bound per mirror.",
     "target_path_validation": {
-      "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
-      "verified": "All 25 components/<name> target directories exist in components/ at the bound target main HEAD."
+      "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
+      "verified": "All 25 components/<name> target directories were previously verified; target mainline HEAD has been revalidated after PR #291."
+    },
+    "source_revalidation": {
+      "checked_at_utc": "2026-12-16T06:11:00Z",
+      "branch": "main",
+      "contracts_checked": 25,
+      "source_head_matches": 25,
+      "source_tree_matches": 25,
+      "drift": 0,
+      "errors": 0,
+      "method": "GitHub branch main commit SHA and commit tree SHA fetched independently for each source repository and compared with the contract-bound values.",
+      "result": "ALL_25_SOURCE_HEAD_AND_TREE_BINDINGS_MATCH"
+    },
+    "target_revalidation": {
+      "branch": "main",
+      "target_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
+      "target_tree_sha": "d644eb721cbd800181cab2758ec9a2278a531276",
+      "commit_signature_verified": true,
+      "commit_signature_reason": "valid",
+      "result": "TARGET_MAINLINE_HEAD_VERIFIED_AFTER_PR_291"
     }
   },
   "policy": {
@@ -238,7 +257,7 @@
         "kind": "MAX_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/atc-contracts",
         "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -253,7 +272,7 @@
         "kind": "TEST_MAX_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/atc-contracts",
         "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -268,7 +287,7 @@
         "kind": "TEST_VECTOR",
         "source_repository": "A-TownChain-Okosystems/atc-contracts",
         "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -283,7 +302,7 @@
         "kind": "GOVERNANCE_TOTAL_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/atc-contracts",
         "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -298,7 +317,7 @@
         "kind": "GOVERNANCE_TOTAL_SUPPLY_DUPLICATE_PATH",
         "source_repository": "A-TownChain-Okosystems/atc-contracts",
         "source_head_sha": "72c4fa27427b02d1c55e1802978c59b78dc2d266",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -313,7 +332,7 @@
         "kind": "TEST_MAX_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -328,7 +347,7 @@
         "kind": "TEST_VECTOR",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -343,7 +362,7 @@
         "kind": "GOVERNANCE_TOTAL_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -358,7 +377,7 @@
         "kind": "TEST_MAX_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -373,7 +392,7 @@
         "kind": "TEST_VECTOR",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       },
@@ -388,7 +407,7 @@
         "kind": "GOVERNANCE_TOTAL_SUPPLY",
         "source_repository": "A-TownChain-Okosystems/a-townchain",
         "source_head_sha": "43815cc87abe0d5d8b09cec7416d7041093ae991",
-        "target_repository_head_sha": "68dca501df7f76696535e074c04efe53d8b54c5a",
+        "target_repository_head_sha": "b2454f8df4e1fc24bd41e50b2a946f5ab569b09f",
         "comparison": "SOURCE_360M_VS_TARGET_21M",
         "status": "BLOCKED_RESIDUAL"
       }
