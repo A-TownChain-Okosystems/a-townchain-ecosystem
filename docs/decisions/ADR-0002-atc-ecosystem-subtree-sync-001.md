@@ -265,15 +265,20 @@ darf keinen Vertrag ersetzen.
 
 ### Separater Protokollbefund aus PR #289 (nicht Teil der Sync-Freigabe)
 
-Zehn Dateien im Umbrella führen einen Supply-Cap von 21 Mio. ATC, während die Quelle
-360 Mio. ATC als `canonical L1 cap` ausweist. Dieser Befund ist eine normative
-Protokollabweichung und darf nicht durch einen automatischen Sync „repariert“ werden.
+Elf physische Pfadinstanzen in den drei Spiegelbäumen führen einen Supply-Cap von 21 Mio. ATC,
+während die jeweils gebundenen Source-Blobs 360 Mio. ATC als `canonical L1 cap` ausweisen.
+Die elf Pfade entsprechen zehn eindeutigen Repository+Blob-Instanzen: zwei Pfade im
+`atc-contracts`-Repository referenzieren denselben Governance-Blob. Die frühere Angabe
+„zehn Dateien“ zählte diese Blob-Instanzen und nicht alle physischen Pfade. Die frühere
+Angabe von sieben fehlenden Pfaden war unvollständig; acht zusätzliche Pfadinstanzen
+wurden einzeln erfasst.
 
-Die zehn Dateien sind separat mit Pfad und Blob-SHA zu erfassen, nach Funktion
-(Standard, Implementierung, Dokumentation oder historisches Artefakt) zu klassifizieren
-und gegen die normative SSOT zu prüfen. Bis zur Korrektur und Verifikation bleiben die
-betroffenen Werte `RESIDUAL` beziehungsweise `BLOCKED`. Die 360-Mio.-Angabe ist mit
-der bestehenden normativen Protokollfestlegung konsistent; PR #289 allein ersetzt jedoch
+Alle elf Pfad- und Source-/Target-Blob-SHAs sind in `governance/subtree-mapping.json`
+unter `protocol_risk.affected_path_evidence` gebunden. Die betroffenen Pfade sind nach
+Funktion (Implementierung, Governance und Testvektor) klassifiziert und bleiben
+`BLOCKED_RESIDUAL`. Dieser Befund ist eine normative Protokollabweichung und darf nicht
+durch einen automatischen Sync „repariert“ werden. Die 360-Mio.-Angabe ist mit der
+bestehenden normativen Protokollfestlegung konsistent; die Pfadprüfung ersetzt jedoch
 nicht den erforderlichen SSOT- und Implementierungsnachweis. Dieser Befund erteilt keine
 D2-Synchronisationsfreigabe.
 
@@ -306,6 +311,10 @@ Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase
 keine Workflow-Frage und dürfen nicht dorthin delegiert werden. Der aktuelle Phase-A-Datensatz
 ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesenen Residuals
 `IN_PROGRESS`.
+
+Das Einzelreview-Arbeitsblatt für alle 25 Verträge liegt in
+`docs/decisions/PHASE-A-OWNER-REVIEW-PACKET-2026-12-16.md`. Es enthält keine vorweggenommenen
+Owner-Entscheidungen; PR #288 hatte zum Erstellungszeitpunkt 0 Reviews und 0 Kommentare.
 
 ## 7. Was bis zur Annahme gilt
 
