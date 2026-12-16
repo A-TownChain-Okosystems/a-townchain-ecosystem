@@ -20,7 +20,7 @@ Live-Prüfung von PR #288 am 2026-12-16:
 
 Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständigkeit. Sie belegen keine Zustimmung zu diesem Mapping. Eine allgemeine PR-Review darf nicht automatisch als Annahme aller 25 Einzelverträge interpretiert werden.
 
-**Sperren bleiben aktiv:** `sync_authorization=false` für alle 25 Verträge. Phase A bleibt `IN_PROGRESS`. Phase B ist nicht begonnen; Phase C ist `NOT AUTHORIZED`.
+**Sperren bleiben aktiv:** `sync_authorization=NONE_PHASE_C_NOT_AUTHORIZED` für alle 25 Verträge. Phase A bleibt `IN_PROGRESS`. Phase B ist nicht begonnen; Phase C ist `NOT AUTHORIZED`.
 
 ## 2. Zulässige Einzelentscheidungen
 
@@ -626,7 +626,7 @@ Phase A darf erst geschlossen werden, wenn alle folgenden Punkte nachgewiesen si
 4. 11/11 Supply-Cap-Pfadinstanzen mit Source-/Target-Blob-SHA erfasst; separate Protokollabweichung weiterhin gesperrt, bis SSOT und Implementierung verifiziert sind.
 5. Jedes `UNMAPPED`/`UNASSIGNED`-Residual entschieden oder ausdrücklich als gesperrt akzeptiert.
 6. Source-HEADs, Source-Tree-SHAs, Target-HEAD und Blob-Evidenz unmittelbar vor Abschluss erneut geprüft.
-7. Keine implizite Sync-Freigabe aus einer Owner-Review; `sync_authorization=false` bleibt bestehen.
+7. Keine implizite Sync-Freigabe aus einer Owner-Review; `sync_authorization=NONE_PHASE_C_NOT_AUTHORIZED` bleibt bestehen.
 
 ## 8. Phasengrenzen
 
