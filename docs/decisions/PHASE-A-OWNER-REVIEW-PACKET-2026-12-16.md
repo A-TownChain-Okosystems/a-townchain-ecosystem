@@ -22,6 +22,43 @@ Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständig
 
 **Sperren bleiben aktiv:** `sync_authorization=NONE_PHASE_C_NOT_AUTHORIZED` für alle 25 Verträge. Phase A bleibt `IN_PROGRESS`. Phase B ist nicht begonnen; Phase C ist `NOT AUTHORIZED`.
 
+## Owner-Entscheidung – begründete Empfehlung (keine Owner-Freigabe)
+
+Auf ausdrückliche Nutzeranweisung wurde für jeden Vertrag eine risikobasierte Empfehlung erstellt. Diese Empfehlung ist eine Entscheidungsvorlage und **keine vorgetäuschte Owner-Freigabe**. Die verbindlichen Felder `Owner-Entscheidung`, Reviewer, Zeitpunkt und Evidenz bleiben `PENDING`, bis der autorisierte Repository-Owner sie bestätigt.
+
+| ID | Repository | Empfohlene Disposition | Begründung / Auflage |
+|---|---|---|---|
+| A-01 | `a-townchain` | `ACCEPT_AS_MAPPED` | D2/D3-Regeln sind nachvollziehbar; SHARED_OWNED-Dateien bleiben geteilt. CHANGELOG.md bleibt UNASSIGNED und darf nicht synchronisiert werden. |
+| A-02 | `a-townchain-os` | `ACCEPT_AS_MAPPED` | Legacy-Copy-Vertrag mit enger D2-Allowlist. KAI-OS-/Installer-Rolle ist kein separater Kernel; keine Ausweitung auf nicht gelistete Pfade. |
+| A-03 | `a-townchain-os-docs` | `ACCEPT_AS_MAPPED` | Dokumentationsspiegel mit expliziter Allowlist; neue Verzeichnisse und nicht gelistete Pfade bleiben gesperrt. |
+| A-04 | `atc-algorithm` | `ACCEPT_AS_MAPPED` | Legacy-Copy mit begrenzter Allowlist; keine algorithmische Implementierung aus diesem Mapping heraus autorisieren. |
+| A-05 | `atc-compute` | `ACCEPT_AS_MAPPED` | Begrenzte Allowlist und klare Source-Ownership; Änderungen bleiben auf gelistete Pfade beschränkt. |
+| A-06 | `atc-contracts` | `BLOCK` | 11 physische Pfadinstanzen mit 21M/360M-Supply-Cap-Konflikt. Kein Mapping-Acceptance, bis normative SSOT-, Implementierungs- und Testauflösung nachgewiesen ist. |
+| A-07 | `atc-explorer` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-08 | `atc-indexer` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-09 | `atc-interop` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-10 | `atc-launchpad` | `ACCEPT_AS_MAPPED` | Begrenzte D2-Allowlist und Source-Ownership; keine implizite Erweiterung auf neue Pfade. |
+| A-11 | `atc-marketplace` | `ACCEPT_AS_MAPPED` | Explizite Source-/Shared-Ownership-Regeln; Shared-Dateien bleiben geteilt und müssen getrennt geprüft werden. |
+| A-12 | `atc-mining` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-13 | `atc-node` | `ACCEPT_AS_MAPPED` | Begrenzte D2-Allowlist; Shared-Ownership bleibt erhalten. CI-Fehler sind separat und ändern nicht die Mapping-Autorität. |
+| A-14 | `atc-oracle` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-15 | `atc-sdk` | `ACCEPT_AS_MAPPED` | Explizite Allowlist und Shared-Ownership; fehlendes Cargo-Manifest/CI-Matrix-Problem ist separat zu beheben, nicht durch Mapping-Ausweitung. |
+| A-16 | `atc-shivacore` | `CONFIRM_BLOCKED` | Nicht-kanonischer/frozen Spiegel; kanonischer Kernel liegt unter globus-os/modules/atc-shivacore/kernel. Keine automatische Neubindung. |
+| A-17 | `atc-standards` | `ACCEPT_AS_MAPPED` | Nur explizit erlaubte Nicht-Registry-Pfade. Normative registry/** und ausgeschlossene Workflows bleiben unangetastet; atc-standards bleibt normative SSOT. |
+| A-18 | `atc-storage` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe. |
+| A-19 | `atc-vm` | `CONFIRM_BLOCKED` | Nicht-kanonischer/frozen Spiegel; kanonischer VM-Pfad liegt in a-townchain/components/vm. Keine automatische Neubindung. |
+| A-20 | `atc-wallet` | `CONFIRM_BLOCKED` | Archivierte historische Quelle; kanonischer Wallet-Pfad liegt in a-townchain/components/wallet. Keine automatische Neubindung. |
+| A-21 | `atc-zkp` | `ACCEPT_AS_MAPPED` | Explizite crates/docs/tools-Allowlist und Shared-Ownership; neue Pfade bleiben Review-pflichtig. |
+| A-22 | `atclang` | `ACCEPT_AS_MAPPED` | Full-history-Import mit expliziter D2-Allowlist; Source-Ownership für gelistete Pfade. |
+| A-23 | `aurora-ai` | `ACCEPT_AS_MAPPED` | Full-history-Import mit enger Allowlist; Runtime-Ownership bleibt aurora-ai, normative Standards bleiben atc-standards. |
+| A-24 | `genesis-chronicles` | `ACCEPT_AS_MAPPED` | Legacy-Copy mit begrenzter Allowlist; keine parallele Runtime-SSOT daraus ableiten. |
+| A-25 | `genesis-engine` | `ACCEPT_AS_MAPPED` | Full-history-Import; Genesis Engine bleibt Runtime-SSOT. Eingebettete Franchise-Factory-Kopie bleibt nicht Production-SSOT. |
+
+**Verteilung:** 15 `ACCEPT_AS_MAPPED`, 1 `BLOCK`, 9 `CONFIRM_BLOCKED`. Keine `REVISE_MAPPING`-Empfehlung. Bei den 15 Annahmen gilt ausschließlich die bestehende D2-Allowlist und D3-Zuordnung; alle Exclusions, UNMAPPED-/UNASSIGNED-Pfade und Shared-Ownership-Grenzen bleiben verbindlich. 
+
+**Nicht freigegeben:** Sync, Workflow-Aktivierung, Änderung von Quell-Repositories oder automatische Kanonizitäts-Neubindung. Phase B bleibt bis zur formellen Phase-A-Freigabe geschlossen.
+
+
 ## 2. Zulässige Einzelentscheidungen
 
 | Entscheidung | Bedeutung | Wirkung |
