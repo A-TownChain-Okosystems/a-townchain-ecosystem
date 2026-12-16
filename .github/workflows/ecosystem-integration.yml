@@ -35,9 +35,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
       - name: Check workspace
-        run: cargo check --workspace --all-targets
+        run: cargo check --manifest-path components/a-townchain/Cargo.toml --workspace --all-targets
       - name: Test workspace
-        run: cargo test --workspace --all-targets
+        run: cargo test --manifest-path components/a-townchain/Cargo.toml --workspace --all-targets
 
   integration:
     name: Ecosystem contract tests
