@@ -18,10 +18,13 @@ jobs:
           # Do not build the legacy top-level components/atc-vm snapshot as production VM.
           - name: a-townchain-vm
             manifest: components/a-townchain/components/vm/Cargo.toml
+          # Canonical SDK lives in the imported a-townchain L1 subtree (registry SCR-0127).
+          # Do not build the legacy top-level components/atc-sdk snapshot.
           - name: atc-sdk
-            manifest: components/atc-sdk/Cargo.toml
-          - name: atc-indexer
-            manifest: components/atc-indexer/Cargo.toml
+            manifest: components/a-townchain/components/sdk/Cargo.toml
+          # atc-indexer entry removed 2026-12-15: the hub snapshot holds no Cargo.toml
+          # (0 Rust/TOML files) and the canonical subtree path is absent as well.
+          # Source repo atc-indexer is archived. Re-add only with an existing manifest.
           - name: atc-mining
             manifest: components/atc-mining/Cargo.toml
           - name: atc-node
