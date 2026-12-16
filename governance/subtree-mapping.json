@@ -25,6 +25,25 @@
     "target_path_validation": {
       "target_repository_head_sha": "52cbab0d4e693d334b0703ab86d04c7eec8809e3",
       "verified": "All 25 components/<name> target directories exist in components/ at the bound target main HEAD."
+    },
+    "source_revalidation": {
+      "checked_at_utc": "2026-12-16T06:11:00Z",
+      "branch": "main",
+      "contracts_checked": 25,
+      "source_head_matches": 25,
+      "source_tree_matches": 25,
+      "drift": 0,
+      "errors": 0,
+      "method": "GitHub branch main commit SHA and commit tree SHA fetched independently for each source repository and compared with the contract-bound values.",
+      "result": "ALL_25_SOURCE_HEAD_AND_TREE_BINDINGS_MATCH"
+    },
+    "target_revalidation": {
+      "checked_at_utc": "2026-12-16T06:10:15Z",
+      "branch": "main",
+      "target_head_sha": "52cbab0d4e693d334b0703ab86d04c7eec8809e3",
+      "target_tree_sha": "2a0d91a9b88e05e0a23ac592f375232beacd71a8",
+      "commit_signature_verified": true,
+      "result": "TARGET_MAINLINE_HEAD_VERIFIED"
     }
   },
   "policy": {
