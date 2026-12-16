@@ -51,4 +51,4 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Run integration crate
-        run: cargo test -p atc-ecosystem-integration --all-targets
+        run: cargo test --manifest-path components/a-townchain/ecosystem/integration/Cargo.toml --all-targets
