@@ -309,8 +309,7 @@ Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 
 Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase A und B sind
 keine Workflow-Frage und dürfen nicht dorthin delegiert werden. Der aktuelle Phase-A-Datensatz
-ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesenen Residuals
-`IN_PROGRESS`.
+ist angelegt. PR #288 wurde am 2026-12-16 um 06:10:15 UTC gemergt (Merge-Commit `52cbab0d4e693d334b0703ab86d04c7eec8809e3`). Die allgemeine PR-Freigabe ersetzt keine 25 Einzelentscheidungen. Phase A bleibt bis zur dokumentierten Einzelprüfung und Klärung der ausgewiesenen Residuals `IN_PROGRESS`.
 
 Das Einzelreview-Arbeitsblatt für alle 25 Verträge liegt in
 `docs/decisions/PHASE-A-OWNER-REVIEW-PACKET-2026-12-16.md`. Es enthält keine vorweggenommenen
