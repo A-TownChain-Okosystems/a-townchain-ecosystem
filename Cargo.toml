@@ -30,17 +30,18 @@ exclude = [
   # Canonical crates own independent nested Cargo workspaces.
   "components/a-townchain/components/algorithm",
   "components/a-townchain/components/vm",
+  "components/atc-node",
+  "components/atc-mining",
+  "components/atc-wallet",
   # Eigenstaendige Pakete ohne Root-Workspace-Mitgliedschaft; explizit aus dem
   # Umbrella-Workspace ausnehmen, damit Cargo sie als Standalone-Crates prueft.
   "components/aurora-ai/modules/atc-aurora-memory",
   "components/atc-launchpad",
   "components/atc-interop/modules/atc-bridge",
 ]
-members = [
-  "components/atc-mining",
-  "components/atc-node",
-  "components/atc-wallet",
-]
+# The top-level atc-* directories are legacy snapshots. Production workspace
+# ownership is under components/a-townchain; do not build duplicate packages.
+members = []
 
 [workspace.package]
 edition = "2024"
