@@ -12,15 +12,29 @@
 Dieses Dokument ist ein **Review-Arbeitsblatt**, keine Owner-Freigabe und keine Sync-Autorisierung.
 
 Live-Prüfung von PR #288 am 2026-12-16:
-- PR: OPEN, nicht gemergt.
-- Angeforderter Reviewer: `ShivaCoreDev`.
-- Eingereichte Reviews: 0.
-- PR-Kommentare: 0.
-- Daraus folgt: **0/25 Owner-Entscheidungen nachgewiesen**.
+- PR: `MERGED` am 2026-12-16 um 06:10:15 UTC.
+- Merge-Methode: Squash; Merge-Commit: `52cbab0d4e693d334b0703ab86d04c7eec8809e3`.
+- Eingereichte Reviews: 1 allgemeines `APPROVED`-Review von `ShivaCoreDev` am 2026-12-16 um 06:08:52 UTC.
+- Review-Body: leer; keine 25 separaten Vertragsentscheidungen enthalten.
+- Daraus folgt: **0/25 Owner-Einzelentscheidungen nachgewiesen**.
 
 Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständigkeit. Sie belegen keine Zustimmung zu diesem Mapping. Eine allgemeine PR-Review darf nicht automatisch als Annahme aller 25 Einzelverträge interpretiert werden.
 
 **Sperren bleiben aktiv:** `sync_authorization=NONE_PHASE_C_NOT_AUTHORIZED` für alle 25 Verträge. Phase A bleibt `IN_PROGRESS`. Phase B ist nicht begonnen; Phase C ist `NOT AUTHORIZED`.
+
+
+
+## 1a. Mainline-Revalidierung nach PR #288
+
+- Geprüfter Branch: `main`
+- Mainline-HEAD: `52cbab0d4e693d334b0703ab86d04c7eec8809e3`
+- Commit-Signatur: GitHub API meldet `verified=true`, Grund `valid`.
+- Commit-Tree: `2a0d91a9b88e05e0a23ac592f375232beacd71a8`.
+- Die drei in PR #288 erwarteten Dateien sind auf `main` vorhanden.
+- Die Mapping-Evidenz `target_repository_head_sha` und die 11 Supply-Cap-Pfadnachweise sind auf diesen Mainline-HEAD neu gebunden. Der Commit enthält ausschließlich die drei Governance-Dateien; die referenzierten Contract-Mirror-Pfade wurden durch diesen Merge nicht verändert.
+- Die 25 Source-HEADs wurden in diesem Revalidierungslauf noch nicht erneut von allen 25 Quell-Repositories abgerufen. Der Source-HEAD-/Tree-SHA-Abgleich bleibt deshalb ein offener Abschluss-Gate.
+
+**Review-Abgrenzung:** Das eine allgemeine PR-Review ist kein Ersatz für die 25 Einzelentscheidungen. Alle 25 Vertragsfelder bleiben `PENDING`.
 
 ## 2. Zulässige Einzelentscheidungen
 
