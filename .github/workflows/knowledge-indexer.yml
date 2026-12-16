@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
   issues: read
 
 concurrency:
@@ -44,11 +44,19 @@ jobs:
           assert reg["indexer"]["generated_record_count"]==len(ids)
           print("Validated",len(ids),"generated records.")
           PY
-      - name: Commit indexed knowledge
-        run: |
-          git config user.name "A-TownChain Knowledge Indexer"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/knowledge-system/records/generated docs/knowledge-system/registry.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(kms): update repository knowledge index"
-          git push
+      - name: Publish indexed knowledge through pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: automation/knowledge-index
+          delete-branch: true
+          add-paths: |
+            docs/knowledge-system/records/generated/**
+            docs/knowledge-system/registry.json
+          commit-message: "chore(kms): update repository knowledge index"
+          title: "chore(kms): refresh repository knowledge index"
+          body: |
+            Automated knowledge-index update from workflow run ${{ github.run_id }}.
+            Source commit: ${{ github.sha }}
+            Generated records and registry were validated before this pull request was opened.

@@ -18,14 +18,12 @@ jobs:
           # Do not build the legacy top-level components/atc-vm snapshot as production VM.
           - name: a-townchain-vm
             manifest: components/a-townchain/components/vm/Cargo.toml
-          - name: atc-sdk
-            manifest: components/atc-sdk/Cargo.toml
-          - name: atc-indexer
-            manifest: components/atc-indexer/Cargo.toml
-          - name: atc-mining
-            manifest: components/atc-mining/Cargo.toml
-          - name: atc-node
-            manifest: components/atc-node/Cargo.toml
+          - name: a-townchain-sdk
+            manifest: components/a-townchain/components/sdk/Cargo.toml
+          - name: a-townchain-mining
+            manifest: components/a-townchain/components/mining/Cargo.toml
+          - name: a-townchain-node
+            manifest: components/a-townchain/components/node/Cargo.toml
           - name: atc-governance
             manifest: components/a-townchain/modules/atc-governance/Cargo.toml
     steps:
@@ -41,11 +39,25 @@ jobs:
         run: cargo test --manifest-path ${{ matrix.manifest }} --all-targets
       - name: Clippy
         run: cargo clippy --manifest-path ${{ matrix.manifest }} --all-targets -- -D warnings
+  indexer-typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate canonical TypeScript indexer package
+        working-directory: components/a-townchain/apps/atc-indexer/modules/atc-analytics
+        run: |
+          npm ci
+          npm test --if-present
+          npm run build --if-present
+
   sdk-e2e:
     runs-on: ubuntu-latest
     needs: rust-components
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run full blockchain E2E gate
-        run: cargo test --manifest-path components/atc-sdk/Cargo.toml --test e2e
+      - name: Run canonical SDK CLI devnet integration test
+        run: cargo test --manifest-path components/a-townchain/components/sdk/modules/atc-cli/Cargo.toml --test devnet_integration -- --nocapture
