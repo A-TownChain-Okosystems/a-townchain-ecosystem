@@ -309,12 +309,11 @@ Die Reihenfolge ist bindend. Phase C beginnt nicht vor A und B.
 
 Phase C wird gemeinsam mit RC-3 und RC-5 an den Workflow-Owner adressiert. Phase A und B sind
 keine Workflow-Frage und dürfen nicht dorthin delegiert werden. Der aktuelle Phase-A-Datensatz
-ist angelegt, bleibt aber bis zum Owner-Review und zur Klärung der ausgewiesenen Residuals
-`IN_PROGRESS`.
+ist angelegt. PR #288 wurde am 2026-12-16 um 06:10:15 UTC gemergt (Merge-Commit `52cbab0d4e693d334b0703ab86d04c7eec8809e3`). Die allgemeine PR-Freigabe ersetzt keine 25 Einzelentscheidungen. Phase A bleibt bis zur dokumentierten Einzelprüfung und Klärung der ausgewiesenen Residuals `IN_PROGRESS`.
 
 Das Einzelreview-Arbeitsblatt für alle 25 Verträge liegt in
 `docs/decisions/PHASE-A-OWNER-REVIEW-PACKET-2026-12-16.md`. Es enthält keine vorweggenommenen
-Owner-Entscheidungen; PR #288 hatte zum Erstellungszeitpunkt 0 Reviews und 0 Kommentare.
+Owner-Entscheidungen. PR #288 erhielt am 2026-12-16 um 06:08:52 UTC genau ein allgemeines `APPROVED`-Review von `ShivaCoreDev`; daraus folgt keine 25-fache Einzelannahme.
 
 ## 7. Was bis zur Annahme gilt
 
@@ -361,3 +360,8 @@ D5, D7 und D8 zu entscheiden.
 
 Zusätzlich außerhalb dieses ADR: Sollen die 25 Spiegel langfristig bestehen bleiben, wenn das
 Monorepo die alleinige Entwicklungsablage ist?
+
+
+## 9. Mainline-Revalidierung nach PR #291
+
+PR #291 wurde am 2026-12-16 um 06:22:17 UTC gemergt. Der aktuelle `main`-HEAD vor der Konsolidierung von PR #290 ist `b2454f8df4e1fc24bd41e50b2a946f5ab569b09f`, Tree `d644eb721cbd800181cab2758ec9a2278a531276`. GitHub meldet die Commit-Signatur als verifiziert (`verified=true`, Grund `valid`). Die PR-#290-Source-Revalidierung bleibt als separater Messlauf dokumentiert: 25/25 Source-HEAD- und 25/25 Source-Tree-Bindungen stimmen, 0 Drift, 0 Fehler (Prüfzeitpunkt 06:11:00 UTC). Die Target-Bindung ist auf den aktuellen Mainline-Stand aktualisiert. Diese Evidenz bestätigt keine Owner-Einzelentscheidungen und autorisiert weder Phase B noch Phase C oder einen Sync.

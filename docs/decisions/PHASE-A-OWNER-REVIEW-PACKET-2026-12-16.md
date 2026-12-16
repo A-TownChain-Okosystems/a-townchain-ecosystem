@@ -11,16 +11,29 @@
 
 Dieses Dokument ist ein **Review-Arbeitsblatt**, keine Owner-Freigabe und keine Sync-Autorisierung.
 
-Live-Prüfung von PR #288 am 2026-12-16:
-- PR: OPEN, nicht gemergt.
-- Angeforderter Reviewer: `ShivaCoreDev`.
-- Eingereichte Reviews: 0.
-- PR-Kommentare: 0.
-- Daraus folgt: **0/25 Owner-Entscheidungen nachgewiesen**.
+Merge-Nachweis PR #288 (GitHub-Live-Prüfung, 2026-12-16):
+- PR: `MERGED` am 2026-12-16 um 06:10:15 UTC; Squash-Merge-Commit: `52cbab0d4e693d334b0703ab86d04c7eec8809e3`.
+- Eingereichte Reviews: 1 allgemeines `APPROVED`-Review von `ShivaCoreDev` am 06:08:52 UTC; Review-Body leer.
+- Das allgemeine PR-Review enthält keine 25 separaten Vertragsentscheidungen.
+- Daraus folgt weiterhin: **0/25 Owner-Einzelentscheidungen nachgewiesen**.
 
 Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständigkeit. Sie belegen keine Zustimmung zu diesem Mapping. Eine allgemeine PR-Review darf nicht automatisch als Annahme aller 25 Einzelverträge interpretiert werden.
 
 **Sperren bleiben aktiv:** `sync_authorization=NONE_PHASE_C_NOT_AUTHORIZED` für alle 25 Verträge. Phase A bleibt `IN_PROGRESS`. Phase B ist nicht begonnen; Phase C ist `NOT AUTHORIZED`.
+
+
+## 1a. Mainline-Revalidierung nach PR #288 und PR #291
+
+- Aktueller Ziel-Branch: `main`.
+- Mainline-HEAD vor dieser Konsolidierung: `b2454f8df4e1fc24bd41e50b2a946f5ab569b09f`.
+- Mainline-Tree: `d644eb721cbd800181cab2758ec9a2278a531276`.
+- PR #291 ist am 2026-12-16 um 06:22:17 UTC gemergt; sein Merge-Commit ist der aktuelle Mainline-HEAD.
+- GitHub meldet die Signatur dieses Mainline-Commits als `verified=true`, Grund `valid`.
+- Die drei Governance-Dateien aus PR #288/#290/#291 bleiben von den 25 referenzierten Contract-Mirror-Pfaden getrennt; die Konsolidierung ändert keine Mirror-Implementierungen.
+- Zusätzliche Live-Nachprüfung während der PR-#290-Konsolidierung nach PR #291: alle 25 Source-Branches erneut direkt über GitHub abgefragt; 25/25 HEAD-SHAs und 25/25 Tree-SHAs stimmen mit den gebundenen Werten überein; 0 Drift, 0 Fehler.
+- Source-Revalidierung aus dem dokumentierten Lauf 2026-12-16 06:11:00 UTC: 25/25 Source-HEAD-SHAs und 25/25 Source-Tree-SHAs stimmen mit den gebundenen Werten überein; 0 Drift, 0 Fehler.
+- Die Target-Evidenz wurde auf den unmittelbar vor dieser Konsolidierung geprüften Mainline-HEAD und Tree-SHA aktualisiert.
+- **Abgrenzung:** SHA-Identität und Mainline-Integrität ersetzen weder Owner-Einzelentscheidungen noch die Behandlung der 11 `BLOCKED_RESIDUAL`-Pfadinstanzen.
 
 ## Owner-Entscheidung – begründete Empfehlung (keine Owner-Freigabe)
 
