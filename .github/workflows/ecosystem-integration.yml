@@ -22,6 +22,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Checkout normative ATC Standards SSOT
+        uses: actions/checkout@v4
+        with:
+          repository: A-TownChain-Okosystems/atc-standards
+          ref: 6b814d8415d4a785016e100caa44a33b1c1509e3
+          path: .atc-standards
+          persist-credentials: false
+      - name: Stage normative contract registry for source tests
+        run: |
+          mkdir -p components/a-townchain/standards/contracts/registry
+          cp .atc-standards/contracts/registry/contracts.yaml components/a-townchain/standards/contracts/registry/contracts.yaml
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Cache Cargo
