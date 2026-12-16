@@ -30,6 +30,7 @@ Die `CODEOWNERS`- und `.atc/ownership.yaml`-Blobs belegen deklarierte Zuständig
 - PR #291 ist am 2026-12-16 um 06:22:17 UTC gemergt; sein Merge-Commit ist der aktuelle Mainline-HEAD.
 - GitHub meldet die Signatur dieses Mainline-Commits als `verified=true`, Grund `valid`.
 - Die drei Governance-Dateien aus PR #288/#290/#291 bleiben von den 25 referenzierten Contract-Mirror-Pfaden getrennt; die Konsolidierung ändert keine Mirror-Implementierungen.
+- Zusätzliche Live-Nachprüfung während der PR-#290-Konsolidierung nach PR #291: alle 25 Source-Branches erneut direkt über GitHub abgefragt; 25/25 HEAD-SHAs und 25/25 Tree-SHAs stimmen mit den gebundenen Werten überein; 0 Drift, 0 Fehler.
 - Source-Revalidierung aus dem dokumentierten Lauf 2026-12-16 06:11:00 UTC: 25/25 Source-HEAD-SHAs und 25/25 Source-Tree-SHAs stimmen mit den gebundenen Werten überein; 0 Drift, 0 Fehler.
 - Die Target-Evidenz wurde auf den unmittelbar vor dieser Konsolidierung geprüften Mainline-HEAD und Tree-SHA aktualisiert.
 - **Abgrenzung:** SHA-Identität und Mainline-Integrität ersetzen weder Owner-Einzelentscheidungen noch die Behandlung der 11 `BLOCKED_RESIDUAL`-Pfadinstanzen.

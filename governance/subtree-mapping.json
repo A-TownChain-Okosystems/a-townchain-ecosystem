@@ -44,6 +44,16 @@
       "commit_signature_verified": true,
       "commit_signature_reason": "valid",
       "result": "TARGET_MAINLINE_HEAD_VERIFIED_AFTER_PR_291"
+    },
+    "post_pr_291_source_revalidation": {
+      "branch": "main",
+      "contracts_checked": 25,
+      "source_head_matches": 25,
+      "source_tree_matches": 25,
+      "drift": 0,
+      "errors": 0,
+      "method": "Fresh GitHub branch-main lookups for each of the 25 source repositories during PR #290 consolidation; full commit SHA and commit tree SHA compared against the contract-bound values.",
+      "result": "ALL_25_SOURCE_HEAD_AND_TREE_BINDINGS_MATCH_AFTER_PR_291"
     }
   },
   "policy": {
