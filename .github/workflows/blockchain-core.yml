@@ -20,10 +20,10 @@ jobs:
             manifest: components/a-townchain/components/vm/Cargo.toml
           - name: a-townchain-sdk
             manifest: components/a-townchain/components/sdk/Cargo.toml
-          - name: atc-mining
-            manifest: components/atc-mining/Cargo.toml
-          - name: atc-node
-            manifest: components/atc-node/Cargo.toml
+          - name: a-townchain-mining
+            manifest: components/a-townchain/components/mining/Cargo.toml
+          - name: a-townchain-node
+            manifest: components/a-townchain/components/node/Cargo.toml
           - name: atc-governance
             manifest: components/a-townchain/modules/atc-governance/Cargo.toml
     steps:
