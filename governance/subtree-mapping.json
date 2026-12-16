@@ -790,6 +790,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "D2/D3-Regeln sind nachvollziehbar; SHARED_OWNED-Dateien bleiben geteilt. CHANGELOG.md bleibt UNASSIGNED und darf nicht synchronisiert werden.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -1028,6 +1036,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Legacy-Copy-Vertrag mit enger D2-Allowlist. KAI-OS-/Installer-Rolle ist kein separater Kernel; keine Ausweitung auf nicht gelistete Pfade.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -1437,6 +1453,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Dokumentationsspiegel mit expliziter Allowlist; neue Verzeichnisse und nicht gelistete Pfade bleiben gesperrt.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -1629,6 +1653,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Legacy-Copy mit begrenzter Allowlist; keine algorithmische Implementierung aus diesem Mapping heraus autorisieren.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -1782,6 +1814,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Begrenzte Allowlist und klare Source-Ownership; Änderungen bleiben auf gelistete Pfade beschränkt.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2037,7 +2077,15 @@
         ],
         "architecture_team": "ShivaCoreDev"
       },
-      "protocol_risk_ref": "ATC-SUPPLY-CAP-21M-VS-360M"
+      "protocol_risk_ref": "ATC-SUPPLY-CAP-21M-VS-360M",
+      "owner_review_recommendation": {
+        "disposition": "BLOCK",
+        "rationale": "11 physische Pfadinstanzen mit 21M/360M-Supply-Cap-Konflikt. Kein Mapping-Acceptance, bis normative SSOT-, Implementierungs- und Testauflösung nachgewiesen ist.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
+      }
     },
     {
       "source_repository": "A-TownChain-Okosystems/atc-explorer",
@@ -2106,6 +2154,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2175,6 +2231,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2244,6 +2308,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2381,6 +2453,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Begrenzte D2-Allowlist und Source-Ownership; keine implizite Erweiterung auf neue Pfade.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2540,6 +2620,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Explizite Source-/Shared-Ownership-Regeln; Shared-Dateien bleiben geteilt und müssen getrennt geprüft werden.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2618,6 +2706,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2786,6 +2882,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Begrenzte D2-Allowlist; Shared-Ownership bleibt erhalten. CI-Fehler sind separat und ändern nicht die Mapping-Autorität.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -2856,6 +2960,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3071,6 +3183,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Explizite Allowlist und Shared-Ownership; fehlendes Cargo-Manifest/CI-Matrix-Problem ist separat zu beheben, nicht durch Mapping-Ausweitung.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3144,6 +3264,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Nicht-kanonischer/frozen Spiegel; kanonischer Kernel liegt unter globus-os/modules/atc-shivacore/kernel. Keine automatische Neubindung.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3507,6 +3635,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Nur explizit erlaubte Nicht-Registry-Pfade. Normative registry/** und ausgeschlossene Workflows bleiben unangetastet; atc-standards bleibt normative SSOT.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3577,6 +3713,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; keine Sync- oder Reaktivierungsfreigabe.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3660,6 +3804,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Nicht-kanonischer/frozen Spiegel; kanonischer VM-Pfad liegt in a-townchain/components/vm. Keine automatische Neubindung.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3765,6 +3917,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "CONFIRM_BLOCKED",
+        "rationale": "Archivierte historische Quelle; kanonischer Wallet-Pfad liegt in a-townchain/components/wallet. Keine automatische Neubindung.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -3967,6 +4127,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Explizite crates/docs/tools-Allowlist und Shared-Ownership; neue Pfade bleiben Review-pflichtig.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -4128,6 +4296,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Full-history-Import mit expliziter D2-Allowlist; Source-Ownership für gelistete Pfade.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -4297,6 +4473,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Full-history-Import mit enger Allowlist; Runtime-Ownership bleibt aurora-ai, normative Standards bleiben atc-standards.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -4514,6 +4698,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Legacy-Copy mit begrenzter Allowlist; keine parallele Runtime-SSOT daraus ableiten.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     },
     {
@@ -4723,6 +4915,14 @@
           "aurora-superagent"
         ],
         "architecture_team": "ShivaCoreDev"
+      },
+      "owner_review_recommendation": {
+        "disposition": "ACCEPT_AS_MAPPED",
+        "rationale": "Full-history-Import; Genesis Engine bleibt Runtime-SSOT. Eingebettete Franchise-Factory-Kopie bleibt nicht Production-SSOT.",
+        "recommended_by": "ChatGPT at user direction",
+        "recommendation_only": true,
+        "owner_decision_status": "PENDING",
+        "recommended_at_utc": "2026-12-16T06:17:03.317Z"
       }
     }
   ],
@@ -4749,5 +4949,15 @@
       "resolve the 10-file supply-cap discrepancy through normative SSOT evidence",
       "complete Phase B D5/D7/D8 before any Phase C implementation"
     ]
+  },
+  "owner_review_recommendation_summary": {
+    "recommended_at_utc": "2026-12-16T06:17:03.317Z",
+    "total": 25,
+    "ACCEPT_AS_MAPPED": 15,
+    "BLOCK": 1,
+    "CONFIRM_BLOCKED": 9,
+    "REVISE_MAPPING": 0,
+    "owner_approval_status": "NOT_GRANTED",
+    "rationale": "Risk-based recommendations prepared at the user's request. These are decision recommendations, not repository-owner approvals. The explicit owner decision fields remain PENDING until an authorized owner records acceptance."
   }
 }
