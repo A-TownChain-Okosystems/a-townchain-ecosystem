@@ -1,41 +1,33 @@
-name: L1 Network E2E
+name: L1 Node Integration
 
 on:
   push:
-    branches:
-      - main
-      - feat/atc-wallet-rust-l1-integration
+    branches: [main]
   pull_request:
+    branches: [main]
     paths:
-      - "components/atc-wallet/**"
-      - "components/atc-node/**"
+      - "components/a-townchain/components/node/**"
+      - "components/a-townchain/components/wallet/**"
       - ".github/workflows/l1-network-e2e.yml"
 
 permissions:
   contents: read
 
 jobs:
-  tx-block-reward-state-finality-e2e:
+  tx-block-state-integration:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — tx → block → reward → state → finality → recovery
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test l1_transaction_lifecycle_e2e -- --nocapture
+      - name: Validate canonical node transaction/block state tests
+        run: cargo test --manifest-path components/a-townchain/components/node/Cargo.toml --test tx_block_tests -- --nocapture
 
-  wallet-node-process-e2e:
+  two-node-devnet-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — wallet → atc-node → mempool → block → state
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test wallet_node_process_e2e -- --nocapture
-
-  persistent-atc-node-multi-process-e2e:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — persistent atc-node A/B consensus
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test persistent_multi_node_consensus_e2e -- --nocapture
-
+      - name: Validate canonical two-node devnet and gossip sync
+        run: cargo test --manifest-path components/a-townchain/components/node/Cargo.toml --test two_node_devnet -- --nocapture
