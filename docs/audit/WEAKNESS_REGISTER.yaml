@@ -1,0 +1,160 @@
+schema_version: "1.0"
+audit_id: "KAI-WEAKNESS-2026-12-07"
+status: "INITIAL_LIVE_GITHUB_TRIAGE"
+observed_at: "2026-12-07"
+scope: "33 organization repositories; issue/PR and selected architecture/standard files"
+counts:
+  repositories: 33
+  active: 26
+  archived: 7
+  open_p0_issues: 13
+  open_p1_issues: 10
+  open_pull_requests_returned: 100
+  pull_request_count_note: "Search returned the first 100 matches; this is not a verified total."
+head_sha_status: "NOT_VERIFIED_FOR_ALL_REPOSITORIES"
+findings:
+  - id: "KAI-W-001"
+    severity: "P0"
+    domain: "cryptography / transaction protocol"
+    title: "Conflicting normative transaction signature contract"
+    evidence:
+      - "atc-standards#53"
+      - "a-townchain#31"
+      - "atc-standards/standards/os/ATC-STD-600.md blob 7f08b2f1a9047f8843fb977ca8bdf48b9438439d"
+    detail: "The current frozen ATC-STD-600 v1.3.0 §5.2 explicitly requires Ed25519 over ATC-TX-DOMAIN-V2. Open P0 issues request a governed reconciliation to secp256k1 for TX/Account while retaining separate Ed25519 identity domains. The current standard must not be silently treated as already updated."
+    required_action: "Ratify purpose-specific TX/Account, Identity, and Consensus key contracts; define signing bytes, prehash, encoding, key formats, migration/compatibility and conformance vectors through the standards lifecycle."
+    release_gate: true
+  - id: "KAI-W-002"
+    severity: "P0"
+    domain: "kernel / repository ownership"
+    title: "ShivaCore ownership contradiction between ecosystem architecture and canonical implementation"
+    evidence:
+      - "a-townchain-ecosystem/README.md blob 85eff5532d5baec29b0b08c24eab24045fc21636"
+      - "a-townchain-ecosystem/ARCHITECTURE.md blob ea3a93cdb6f66eb33caf8fd7715e184fd524b27e"
+      - "atc-shivacore/README.md blob 61bef10493254d9c851f6d2afee33ab701b217fa"
+    detail: "Ecosystem README and atc-shivacore README identify globus-os/modules/atc-shivacore/kernel as the canonical kernel source. Ecosystem ARCHITECTURE.md still maps L0 to atc-shivacore as a primary repository. Governance ownership and architecture mapping therefore disagree."
+    required_action: "Update canonical repository mapping and registry to globus-os; explicitly classify atc-shivacore as support/specification/governance only. Verify no active duplicate kernel implementation remains."
+    release_gate: true
+  - id: "KAI-W-003"
+    severity: "P0"
+    domain: "VM / execution ownership"
+    title: "ATC-VM ownership contradiction"
+    evidence:
+      - "a-townchain-ecosystem/README.md blob 85eff5532d5baec29b0b08c24eab24045fc21636"
+      - "a-townchain-ecosystem/ARCHITECTURE.md blob ea3a93cdb6f66eb33caf8fd7715e184fd524b27e"
+    detail: "README identifies a-townchain/components/vm as the canonical VM source; ARCHITECTURE.md maps ATC-VM to atc-vm. These statements cannot both define implementation SSOT."
+    required_action: "Ratify one VM SSOT, update registry, architecture, build/test ownership and integration snapshot policy. Keep legacy repository frozen or archive only after migration evidence and explicit approval."
+    release_gate: true
+  - id: "KAI-W-004"
+    severity: "P0"
+    domain: "blockchain consensus / runtime"
+    title: "Deterministic runtime, persistence and multi-node consensus evidence incomplete"
+    evidence:
+      - "a-townchain#70"
+      - "a-townchain-ecosystem/README.md L1 Integration Contract"
+    detail: "The chain's documented end-to-end contract requires transaction-to-mempool, proposal, validation, deterministic state transition, validator voting, weighted finality, durable persistence and restart recovery. Open P1 #70 explicitly requests verification of deterministic runtime, persistence and multi-node consensus."
+    required_action: "Produce exact-SHA multi-node tests, signed validator vote/QC verification, state-root binding, commit-before-persist semantics and restart/recovery evidence."
+    release_gate: true
+  - id: "KAI-W-005"
+    severity: "P0"
+    domain: "ShivaCore TCB"
+    title: "Kernel TCB completion not demonstrated"
+    evidence:
+      - "globus-os#45"
+    detail: "Open P0 explicitly covers architecture delta, VMM, build, hardware and evidence completion."
+    required_action: "Close architecture delta; prove isolation and memory invariants; run QEMU and supported physical-hardware tests; bind every claim to exact source SHA and CI/test artifacts."
+    release_gate: true
+  - id: "KAI-W-006"
+    severity: "P0"
+    domain: "CI / audit evidence"
+    title: "Evidence retrieval must fail closed"
+    evidence:
+      - "globus-os#63"
+      - "atc-engineering#2"
+      - "atc-engineering#31"
+    detail: "Open P0 work calls out rejection of empty/incomplete GitHub evidence, missing fleet-read token configuration, and CI-first engineering gate requirements."
+    required_action: "Require complete paginated API results, explicit permission/error states, exact SHA, workflow run/job/step/log and artifact digests. Empty or partial responses must never be reported as a clean audit."
+    release_gate: true
+  - id: "KAI-W-007"
+    severity: "P0"
+    domain: "organization governance"
+    title: "Organization-wide component/function census remains open"
+    evidence:
+      - "atc-engineering#13"
+      - "a-townchain-ecosystem#87"
+    detail: "Open P0 issues require a machine-readable org-wide component census and systematic closure of missing protocols, runtimes and standard library coverage."
+    required_action: "Complete per-repository component inventory, source ownership, implementation status, dependency graph and missing-contract matrix."
+    release_gate: true
+  - id: "KAI-W-008"
+    severity: "P0"
+    domain: "automation governance"
+    title: "PR gate remediation and workflow permission blockers"
+    evidence:
+      - "a-townchain#117"
+      - "atc-engineering#10"
+      - "atc-engineering#12"
+    detail: "Open P0 items include a workflow-scope permission requirement and machine-readable PR comment/red-gate remediation automation."
+    required_action: "Correct least-privilege workflow permissions and implement auditable, non-destructive remediation with human approval for privileged or semantic changes."
+    release_gate: true
+  - id: "KAI-W-009"
+    severity: "P0"
+    domain: "dependency governance"
+    title: "Organization dependency graph unavailable or not activated"
+    evidence:
+      - "atc-algorithm#3"
+      - "atc-launchpad#3"
+    detail: "Open owner-action P0 issues report dependency graph activation as a blocker to the P0 gate."
+    required_action: "Enable dependency graph at organization/repository scope where supported; document exclusions and prove dependency inventory coverage."
+    release_gate: true
+  - id: "KAI-W-010"
+    severity: "P0"
+    domain: "repository governance / private fleet"
+    title: "Fleet audit completeness depends on token scope and repository visibility"
+    evidence:
+      - "atc-engineering#2"
+      - "demo-repository is private in repository inventory"
+    detail: "A P0 issue requests ATC_FLEET_READ_TOKEN for complete private-repository fleet audit. Current accessible inventory includes one private repository, so public-only assumptions are unsafe."
+    required_action: "Verify least-privilege token scope, private repository coverage, pagination and explicit inaccessible-repository reporting; never persist token material in repository artifacts."
+    release_gate: true
+  - id: "KAI-W-011"
+    severity: "P1"
+    domain: "Aurora runtime and tool security"
+    title: "Aurora isolated runtime and policy-bound tool execution"
+    evidence: ["aurora-ai#35"]
+    detail: "Open P1 covers isolated model inference and policy-bound tool execution."
+    required_action: "Separate inference from privileged execution; enforce capability-scoped, fail-closed action execution and audit every side effect."
+  - id: "KAI-W-012"
+    severity: "P1"
+    domain: "GlobusOS services and recovery"
+    title: "Userspace boot, service manager, storage, networking and recovery"
+    evidence: ["globus-os#57"]
+    detail: "Open P1 tracks core OS service integration and recovery."
+    required_action: "Demonstrate end-to-end boot to userspace, service dependency ordering, storage/network functionality and tested recovery."
+  - id: "KAI-W-013"
+    severity: "P1"
+    domain: "ATCLang / reference VM"
+    title: "Reference VM security and production boundary"
+    evidence: ["atclang#12", "atclang#9"]
+    detail: "Open P1s identify reference VM security and fail-closed Python crypto/auth/network stubs."
+    required_action: "Ensure Python reference tooling cannot be mistaken for production TCB; reject unsupported crypto/auth/network operations by default."
+  - id: "KAI-W-014"
+    severity: "P1"
+    domain: "GlobusOS LKM"
+    title: "LKM dependency ordering and import/export correctness"
+    evidence: ["globus-os#20", "globus-os#19", "globus-os#18"]
+    detail: "Open P1s identify dependency ordering, fail-closed imports, incorrect export registration and placeholder dependency graph API."
+    required_action: "Implement deterministic owned dependency API, strict import/export separation and negative tests."
+  - id: "KAI-W-015"
+    severity: "P1"
+    domain: "ATC-VM execution security"
+    title: "Gas metering and canonical bytecode verification"
+    evidence: ["atc-vm#8"]
+    detail: "Open P1 explicitly requires enforced gas metering and canonical bytecode verification."
+    required_action: "Reject malformed/noncanonical bytecode; enforce deterministic metering with boundary and adversarial tests."
+  - id: "KAI-W-016"
+    severity: "P1"
+    domain: "ZKP / evidence"
+    title: "Evidence binding and ZKP placeholder boundary"
+    evidence: ["a-townchain#20"]
+    detail: "Open P1 identifies evidence binding and placeholder boundaries."
+    required_action: "Separate implemented cryptographic primitives from stubs/placeholders and bind claims to reproducible proof-verification tests."
