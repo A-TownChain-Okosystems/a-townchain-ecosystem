@@ -40,7 +40,7 @@ jobs:
         run: cargo test --workspace --all-targets
 
   integration:
-    name: Ecosystem contract tests
+    name: Canonical SDK-to-node TCP integration
     runs-on: ubuntu-latest
     needs: rust-workspace
     steps:
@@ -50,5 +50,7 @@ jobs:
           fetch-depth: 0
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Run integration crate
-        run: cargo test -p atc-ecosystem-integration --all-targets
+      - name: Verify canonical integration test exists
+        run: test -f components/a-townchain/components/sdk/modules/atc-cli/tests/devnet_integration.rs
+      - name: Run real SDK-to-node TCP integration test
+        run: cargo test --manifest-path components/a-townchain/components/sdk/modules/atc-cli/Cargo.toml --test devnet_integration

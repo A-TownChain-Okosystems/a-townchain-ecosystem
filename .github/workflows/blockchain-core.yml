@@ -14,18 +14,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # ATC-VM is canonical inside the imported a-townchain L1 subtree.
-          # Do not build the legacy top-level components/atc-vm snapshot as production VM.
-          - name: a-townchain-vm
-            manifest: components/a-townchain/components/vm/Cargo.toml
-          - name: atc-sdk
-            manifest: components/atc-sdk/Cargo.toml
-          - name: atc-indexer
-            manifest: components/atc-indexer/Cargo.toml
-          - name: atc-mining
-            manifest: components/atc-mining/Cargo.toml
+          # Canonical Rust source is imported from the a-townchain repository.
+          # Legacy top-level ecosystem snapshots are intentionally not built here.
           - name: atc-node
-            manifest: components/atc-node/Cargo.toml
+            manifest: components/a-townchain/components/node/Cargo.toml
+          - name: atc-mining
+            manifest: components/a-townchain/components/mining/Cargo.toml
+          - name: atc-sdk-core
+            manifest: components/a-townchain/components/sdk/Cargo.toml
+          - name: atc-sdk-rust
+            manifest: components/a-townchain/components/sdk/modules/atc-sdk/rust/Cargo.toml
+          - name: atc-sdk-cli
+            manifest: components/a-townchain/components/sdk/modules/atc-cli/Cargo.toml
+          - name: atc-vm
+            manifest: components/a-townchain/components/vm/Cargo.toml
           - name: atc-governance
             manifest: components/a-townchain/modules/atc-governance/Cargo.toml
     steps:
@@ -33,19 +35,24 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Verify manifest exists
+        run: test -f "${{ matrix.manifest }}"
       - name: Format
-        run: cargo fmt --manifest-path ${{ matrix.manifest }} -- --check
+        run: cargo fmt --manifest-path "${{ matrix.manifest }}" -- --check
       - name: Check
-        run: cargo check --manifest-path ${{ matrix.manifest }} --all-targets
+        run: cargo check --manifest-path "${{ matrix.manifest }}" --all-targets
       - name: Test
-        run: cargo test --manifest-path ${{ matrix.manifest }} --all-targets
+        run: cargo test --manifest-path "${{ matrix.manifest }}" --all-targets
       - name: Clippy
-        run: cargo clippy --manifest-path ${{ matrix.manifest }} --all-targets -- -D warnings
+        run: cargo clippy --manifest-path "${{ matrix.manifest }}" --all-targets -- -D warnings
+
   sdk-e2e:
     runs-on: ubuntu-latest
     needs: rust-components
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run full blockchain E2E gate
-        run: cargo test --manifest-path components/atc-sdk/Cargo.toml --test e2e
+      - name: Verify SDK-to-node integration test exists
+        run: test -f components/a-townchain/components/sdk/modules/atc-cli/tests/devnet_integration.rs
+      - name: Run real TCP SDK-to-node integration test
+        run: cargo test --manifest-path components/a-townchain/components/sdk/modules/atc-cli/Cargo.toml --test devnet_integration
