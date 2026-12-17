@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/A-TownChain-Okosystems/a-townchain-ecosystem/docs/development-journal/schemas/migration-review.schema.json",
+  "title": "KAI Developer Journal Migration Review Batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_batch_id",
+    "reviewed_at",
+    "review_scope",
+    "events",
+    "reconciliation"
+  ],
+  "properties": {
+    "review_batch_id": {
+      "type": "string",
+      "pattern": "^KAI-DJ-G2-REVIEW-[0-9]{3,}$"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_policy": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "repository",
+          "source_commit_sha",
+          "source_commit_url",
+          "disposition",
+          "evidence"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^KAI-DJ-EVT-[A-Z0-9-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[^/]+/[^/]+$"
+          },
+          "source_commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "source_commit_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_blob_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "commit_author": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_author_identity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occurred_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "event_date_claim": {
+            "type": "string"
+          },
+          "event_date_basis": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "IMPORT",
+              "LINK_ONLY",
+              "EXCLUDE",
+              "BLOCKED"
+            ]
+          },
+          "decision_reason": {
+            "type": "string"
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "duplicate_group_id": {
+            "type": "string"
+          },
+          "canonical_source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "related_candidate_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "head_sha",
+                "conclusion"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "workflow_run",
+                    "job",
+                    "step",
+                    "check_run",
+                    "test_report",
+                    "artifact",
+                    "manual_review"
+                  ]
+                },
+                "workflow": {
+                  "type": "string"
+                },
+                "run_id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "head_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "conclusion": {
+                  "type": "string",
+                  "enum": [
+                    "success",
+                    "failure",
+                    "cancelled",
+                    "skipped",
+                    "neutral",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "job_id": {
+                  "type": "string"
+                },
+                "job_name": {
+                  "type": "string"
+                },
+                "step_name": {
+                  "type": "string"
+                },
+                "artifact_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "claims_not_promoted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "journal_status_ceiling": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events_reviewed",
+        "import_candidates",
+        "blocked_events"
+      ],
+      "properties": {
+        "events_reviewed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "import_candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "main_modified": {
+          "type": "boolean"
+        },
+        "historical_source_files_modified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

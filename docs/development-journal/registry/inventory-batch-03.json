@@ -1,0 +1,235 @@
+{
+  "inventory_version": "KAI-DJ-G2-1",
+  "batch": 3,
+  "repository_count": 7,
+  "generated_at": "2026-12-06",
+  "repositories": [
+    {
+      "repository": "atc-indexer",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "7f3da49f30464471c8c1597ed59f6223050e79e4",
+      "tree_sha": "382a3bb7e4d0ab12338344a01890fe5a38b1655d",
+      "tree_truncated": false,
+      "tree_entries": 76,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "6d30e5264cfb1a9d5ae92b60bbad651f5b5bb34c",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "a21e81bb62c0673f3cdd7e5b8a51e2aff0a14b84",
+          "size": 436,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "3229a14cafc24facc677bc087ec6fbf82d60c980",
+          "size": 574,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-analytics/CHANGELOG.md",
+          "blob_sha": "2cecad21afa94ce9e135850edf4640cc38261023",
+          "size": 642,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-mining",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "227f2d700307191f59596c5a78ccfd3a4b657aa9",
+      "tree_sha": "84535a74f93d5cd674b7d54195dacf741f1e9033",
+      "tree_truncated": false,
+      "tree_entries": 58,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "06769aac394724f2463511e673444db5029986bd",
+          "size": 927,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "20eecf058298f43cd053b4c262ab5a97dd3be9a6",
+          "size": 1426,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "d78887f85ed019fd8cb7d5bf94c5018e9cc45190",
+          "size": 1677,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-interop",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "5905fca02274704a00bdf708948180bc211a46d3",
+      "tree_sha": "1d0dbc1c6ce05ad26b0808ba4e663758a9fa5b51",
+      "tree_truncated": false,
+      "tree_entries": 86,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "2566c557820367b17b90ca96c1c957effe863edf",
+          "size": 428,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "798fae4bb50a645881db723d11860526a4794170",
+          "size": 443,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "ac6d560fe9593db73a10e214ab1dee8d014a1cca",
+          "size": 577,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-bridge/CHANGELOG.md",
+          "blob_sha": "946fe74e2b05e93328d91dd568170091966c1f3e",
+          "size": 238,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "genesis-chronicles",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "361dbc0a9e4340713c63894d5f4fb8e5bf031fb9",
+      "tree_sha": "7d5bb27b6eb8a034b0dee0a45ecd71c3b891eebd",
+      "tree_truncated": false,
+      "tree_entries": 117,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "57ed527b5a9b11fe39fa8c89451afca0d7c111fa",
+          "size": 249,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "507febd25b309994796b320d18c141e6e38b3386",
+          "size": 492,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "971c3c12d7cbfcd56626101c3132c482a1c692e6",
+          "size": 1215,
+          "classification": "STATUS_SNAPSHOT"
+        },
+        {
+          "path": "modules/atc-game/CHANGELOG.md",
+          "blob_sha": "db408ed9aa24819f359b52eb1c8c47e84da30137",
+          "size": 610,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "modules/genesis-chronicles/CHANGELOG.md",
+          "blob_sha": "57ed527b5a9b11fe39fa8c89451afca0d7c111fa",
+          "size": 249,
+          "classification": "CHANGELOG"
+        }
+      ]
+    },
+    {
+      "repository": "atc-oracle",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "8087d34ddb8c2d40a60178e8f3b4c52ea67d52a8",
+      "tree_sha": "2fce137a779ca392551c1e9d2ee44027ea17ae8a",
+      "tree_truncated": false,
+      "tree_entries": 53,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "cda21f6bf19a349651ec108f89c1591c9750f7a6",
+          "size": 469,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "33b34800e5ea13f4e600d5c325eb8551de1f4816",
+          "size": 421,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "6cf5ffe06668313045d850960c04c9ca01e5f97f",
+          "size": 679,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-storage",
+      "lifecycle": "archived",
+      "default_branch": "main",
+      "head_sha": "230746c1dc5e4c1355c2707368de50d6c1008660",
+      "tree_sha": "307d3d2a179de1ed5d82618dfbe78f072ba6d4c0",
+      "tree_truncated": false,
+      "tree_entries": 59,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "e85122ee8cb54c971f9c6673c81d2920816e88a4",
+          "size": 770,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "1c519363bebd2c26fc1e38093b9ae80d51539540",
+          "size": 745,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "0782e52eed9d58d97af75e50c6685e278454d0d3",
+          "size": 629,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    },
+    {
+      "repository": "atc-launchpad",
+      "lifecycle": "active",
+      "default_branch": "main",
+      "head_sha": "83067c0bd13e8d2f0db81bbd2e203e3da9ae94d9",
+      "tree_sha": "cd5df3ac7997edf9d5fa808c6c33cb09efd889a3",
+      "tree_truncated": false,
+      "tree_entries": 55,
+      "candidate_files": [
+        {
+          "path": "CHANGELOG.md",
+          "blob_sha": "257ae4069741c5d5848c7569febb38b28cc3eec9",
+          "size": 688,
+          "classification": "CHANGELOG"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob_sha": "e10cdb16f30ac73a04356cdbcac4426407c5f26c",
+          "size": 716,
+          "classification": "ROADMAP"
+        },
+        {
+          "path": "STATUS.md",
+          "blob_sha": "1148a4fb0e09c6549cf6aec1961f032521defe4b",
+          "size": 856,
+          "classification": "STATUS_SNAPSHOT"
+        }
+      ]
+    }
+  ]
+}
