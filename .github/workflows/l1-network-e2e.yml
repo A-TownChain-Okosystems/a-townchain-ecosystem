@@ -1,4 +1,4 @@
-name: L1 Network E2E
+name: L1 Network Smoke (full E2E coverage pending)
 
 on:
   push:
@@ -14,28 +14,15 @@ on:
 permissions:
   contents: read
 
+# Only the two_node_devnet integration target currently exists in atc-node.
+# Transaction lifecycle, wallet process and persistent multi-node E2E targets
+# are not present and must not be referenced as if they were implemented.
 jobs:
-  tx-block-reward-state-finality-e2e:
+  existing-two-node-devnet-smoke:
+    name: Existing two-node devnet smoke (not full L1 E2E)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — tx → block → reward → state → finality → recovery
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test l1_transaction_lifecycle_e2e -- --nocapture
-
-  wallet-node-process-e2e:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — wallet → atc-node → mempool → block → state
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test wallet_node_process_e2e -- --nocapture
-
-  persistent-atc-node-multi-process-e2e:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Cargo test — persistent atc-node A/B consensus
-        run: cargo test --manifest-path components/atc-node/Cargo.toml --test persistent_multi_node_consensus_e2e -- --nocapture
-
+      - name: Run existing two-node devnet integration tests
+        run: cargo test --manifest-path components/atc-node/Cargo.toml --test two_node_devnet -- --nocapture

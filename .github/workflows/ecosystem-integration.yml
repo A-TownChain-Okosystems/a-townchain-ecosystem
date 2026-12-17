@@ -39,16 +39,6 @@ jobs:
       - name: Test workspace
         run: cargo test --workspace --all-targets
 
-  integration:
-    name: Ecosystem contract tests
-    runs-on: ubuntu-latest
-    needs: rust-workspace
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-      - name: Run integration crate
-        run: cargo test -p atc-ecosystem-integration --all-targets
+# The legacy integration/ crate is deliberately excluded from the workspace:
+# its manifest still points to removed/nonexistent component paths. Do not run
+# it as a package test until that crate is rebuilt against canonical packages.
