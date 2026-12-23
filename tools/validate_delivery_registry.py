@@ -215,6 +215,13 @@ def main() -> int:
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
+        mutated = copy.deepcopy(document)
+        mutated["components"][0]["status"] = "VERIFIED"
+        mutated["components"][0]["verification_level"] = "VERIFIED"
+        mutated["components"][0]["evidence_run_refs"] = [{"repository": "owner/repo", "workflow": "ci.yml", "run_id": 1, "run_attempt": 1}]
+        mutated["components"][0]["verification_attestation"] = {"api_verified": True, "artifact_digests_verified": True, "checked_at": "2026-12-23T00:00:00Z", "verifier_workflow_run": "owner/repo/actions/runs/1"}
+        if not validate(mutated, schema):
+            errors.append("self-test failed: VERIFIED was accepted while API verifier is disabled")
         print("PASS: schema and semantic negative self-tests")
         return 0
     if errors:
