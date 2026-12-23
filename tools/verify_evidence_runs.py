@@ -114,9 +114,25 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
     _require(run_ref.get("conclusion") == "success", "declared run conclusion is not success")
     if run_ref.get("event"):
         _require(run.get("event") == run_ref["event"], "GitHub workflow event differs from evidence")
-    if run_ref.get("ref"):
-        _require(run.get("head_branch") == run_ref["ref"] or run.get("head_branch") is not None,
-                 "workflow run ref/branch is missing")
+    event = run_ref.get("event")
+    declared_ref = run_ref.get("ref")
+    if event == "push" and isinstance(declared_ref, str) and declared_ref.startswith("refs/heads/"):
+        _require(run.get("head_branch") == declared_ref.removeprefix("refs/heads/"),
+                 "GitHub workflow branch differs from declared ref")
+    if event == "pull_request":
+        pull_requests = run.get("pull_requests") or []
+        if source.get("head_sha") or source.get("merge_commit_sha"):
+            _require(bool(pull_requests), "PR evidence has no associated pull request in GitHub run metadata")
+            for pr_ref in pull_requests:
+                number = pr_ref.get("number")
+                _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
+                pr = client.get_json(f"{base}/pulls/{number}")
+                if source.get("head_sha"):
+                    _require((pr.get("head") or {}).get("sha", "").lower() == source["head_sha"].lower(),
+                             "PR head SHA differs from evidence source.head_sha")
+                if source.get("merge_commit_sha"):
+                    _require((pr.get("merge_commit_sha") or "").lower() == source["merge_commit_sha"].lower(),
+                             "PR merge commit SHA differs from evidence source.merge_commit_sha")
 
     artifacts = record.get("artifacts")
     _require(isinstance(artifacts, list) and len(artifacts) > 0,
