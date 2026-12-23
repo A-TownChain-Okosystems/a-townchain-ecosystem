@@ -99,6 +99,7 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
     workflow = client.get_json(f"{base}/actions/workflows/{workflow_id}")
     _require(workflow.get("id") == workflow_id, "GitHub workflow ID does not match evidence")
     _require(workflow.get("path") == workflow_path, "GitHub workflow path does not match evidence")
+    _require(workflow.get("name") == run_ref.get("workflow"), "GitHub workflow name does not match ledger workflow identity")
 
     run = client.get_json(f"{base}/actions/runs/{run_id}/attempts/{attempt}")
     _require(run.get("id") == run_id, "GitHub workflow run ID does not match evidence")
@@ -120,19 +121,26 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         _require(run.get("head_branch") == declared_ref.removeprefix("refs/heads/"),
                  "GitHub workflow branch differs from declared ref")
     if event == "pull_request":
+        _require(SHA1_RE.fullmatch(str(source.get("head_sha", ""))) is not None,
+                 "pull_request evidence requires source.head_sha")
         pull_requests = run.get("pull_requests") or []
-        if source.get("head_sha") or source.get("merge_commit_sha"):
-            _require(bool(pull_requests), "PR evidence has no associated pull request in GitHub run metadata")
-            for pr_ref in pull_requests:
-                number = pr_ref.get("number")
-                _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
-                pr = client.get_json(f"{base}/pulls/{number}")
-                if source.get("head_sha"):
-                    _require((pr.get("head") or {}).get("sha", "").lower() == source["head_sha"].lower(),
-                             "PR head SHA differs from evidence source.head_sha")
-                if source.get("merge_commit_sha"):
-                    _require((pr.get("merge_commit_sha") or "").lower() == source["merge_commit_sha"].lower(),
-                             "PR merge commit SHA differs from evidence source.merge_commit_sha")
+        _require(bool(pull_requests), "PR evidence has no associated pull request in GitHub run metadata")
+        matched = False
+        for pr_ref in pull_requests:
+            number = pr_ref.get("number")
+            _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
+            pr = client.get_json(f"{base}/pulls/{number}")
+            actual_head = (pr.get("head") or {}).get("sha", "").lower()
+            actual_merge = (pr.get("merge_commit_sha") or "").lower()
+            _require(actual_head == source["head_sha"].lower(),
+                     "PR head SHA differs from evidence source.head_sha")
+            if source.get("merge_commit_sha"):
+                _require(actual_merge == source["merge_commit_sha"].lower(),
+                         "PR merge commit SHA differs from evidence source.merge_commit_sha")
+            _require(tested_sha.lower() in {actual_head, actual_merge},
+                     "tested_sha is neither the PR head nor the GitHub merge commit SHA")
+            matched = True
+        _require(matched, "PR source identity could not be matched against GitHub")
 
     artifacts = record.get("artifacts")
     _require(isinstance(artifacts, list) and len(artifacts) > 0,
