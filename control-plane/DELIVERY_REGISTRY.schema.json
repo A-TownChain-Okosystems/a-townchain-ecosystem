@@ -688,7 +688,8 @@
                   "execution_count",
                   "outcomes",
                   "flaky_rate_pct",
-                  "environment_digest"
+                  "environment_digest",
+                  "seed_manifest_sha256"
                 ],
                 "properties": {
                   "test_id": {
