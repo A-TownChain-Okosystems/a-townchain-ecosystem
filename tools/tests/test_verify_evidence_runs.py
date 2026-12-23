@@ -8,12 +8,12 @@ class FakeGitHub:
     def __init__(self, run=None, workflow=None, artifact=None, archive=b"artifact"):
         self.run = run or {
             "id": 20, "run_attempt": 2, "workflow_id": 10,
-            "path": ".github/workflows/ci.yml",
+            "path": ".github/workflows/ci.yml", "name": "Test CI",
             "repository": {"full_name": "A-TownChain-Okosystems/example"},
-            "head_sha": "a" * 40, "conclusion": "success", "event": "push",
+            "head_sha": "a" * 40, "name": "Test CI", "conclusion": "success", "event": "push",
             "head_branch": "main",
         }
-        self.workflow = workflow or {"id": 10, "path": ".github/workflows/ci.yml"}
+        self.workflow = workflow or {"id": 10, "path": ".github/workflows/ci.yml", "name": "Test CI"}
         self.artifact = artifact or {
             "id": 30, "name": "evidence", "expired": False,
             "digest": __import__("hashlib").sha256(archive).hexdigest().join(("sha256:", "")),
@@ -28,6 +28,8 @@ class FakeGitHub:
             return self.run
         if path.endswith("/actions/artifacts/30"):
             return self.artifact
+        if path.endswith("/pulls/7"):
+            return {"head": {"sha": "c" * 40}, "merge_commit_sha": "a" * 40}
         raise AssertionError(f"unexpected API path: {path}")
 
     def get_bytes(self, path):
@@ -45,7 +47,7 @@ def fixture():
         "source": {"commit_sha": "a" * 40, "tree_sha": "b" * 40},
         "run": {
             "repository": "A-TownChain-Okosystems/example",
-            "workflow": "ci.yml", "workflow_id": 10,
+            "workflow": "Test CI", "workflow_id": 10,
             "workflow_path": ".github/workflows/ci.yml",
             "run_id": 20, "run_attempt": 2,
             "tested_sha": "a" * 40, "conclusion": "success",
@@ -95,6 +97,12 @@ class EvidenceVerifierTests(unittest.TestCase):
         artifact = FakeGitHub().artifact | {"digest": None}
         with self.assertRaisesRegex(VerificationError, "does not expose"):
             verify_record(fixture(), FakeGitHub(artifact=artifact))
+
+    def test_push_ref_mismatch_fails(self):
+        record = fixture()
+        record["run"]["ref"] = "refs/heads/release"
+        with self.assertRaisesRegex(VerificationError, "branch differs"):
+            verify_record(record, FakeGitHub())
 
 
 if __name__ == "__main__":
