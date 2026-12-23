@@ -245,7 +245,7 @@ def main() -> int:
         stable_sample = {
             "kind": "TEST_STABILITY",
             "source": {"commit_sha": "a" * 40},
-            "run": {"conclusion": "success"},
+            "run": {"conclusion": "success", "tested_sha": "a" * 40},
             "measurement": {
                 "execution_count": 20,
                 "outcomes": ["PASS"] * 20,
