@@ -5,7 +5,7 @@ from tools.verify_evidence_runs import VerificationError, verify_record, verify_
 
 
 class FakeGitHub:
-    def __init__(self, run=None, workflow=None, artifact=None, archive=b"artifact"):
+    def __init__(self, run=None, workflow=None, artifact=None, archive=b"artifact", commit=None):
         self.run = run or {
             "id": 20, "run_attempt": 2, "workflow_id": 10,
             "path": ".github/workflows/ci.yml",
@@ -20,10 +20,15 @@ class FakeGitHub:
             "workflow_run": {"id": 20, "head_sha": self.run.get("head_sha", "a" * 40)},
         }
         self.archive = archive
+        self.commit = commit or {
+            "sha": "a" * 40, "commit": {"tree": {"sha": "b" * 40}}, "parents": []
+        }
 
     def get_json(self, path):
         if path.endswith("/actions/workflows/10"):
             return self.workflow
+        if path.endswith("/commits/" + "a" * 40):
+            return self.commit
         if path.endswith("/actions/runs/20/attempts/2"):
             return self.run
         if path.endswith("/actions/artifacts/30"):
@@ -104,6 +109,11 @@ class EvidenceVerifierTests(unittest.TestCase):
         with self.assertRaisesRegex(VerificationError, "branch differs"):
             verify_record(record, FakeGitHub())
 
+    def test_commit_tree_sha_mismatch_fails(self):
+        commit = FakeGitHub().commit | {"commit": {"tree": {"sha": "f" * 40}}}
+        with self.assertRaisesRegex(VerificationError, "tree SHA"):
+            verify_record(fixture(), FakeGitHub(commit=commit))
+
     def test_pull_request_head_and_merge_shas_are_distinct_and_verified(self):
         record = fixture()
         record["source"]["head_sha"] = "c" * 40
@@ -112,7 +122,9 @@ class EvidenceVerifierTests(unittest.TestCase):
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/7/merge"
         run = FakeGitHub().run | {"head_sha": "c" * 40, "pull_requests": [{"number": 7}]}
-        self.assertEqual(1, len(verify_record(record, FakeGitHub(run=run))))
+        commit = {"sha": "a" * 40, "commit": {"tree": {"sha": "b" * 40}},
+                  "parents": [{"sha": "b" * 40}, {"sha": "c" * 40}]}
+        self.assertEqual(1, len(verify_record(record, FakeGitHub(run=run, commit=commit))))
 
     def test_pull_request_head_sha_mismatch_fails(self):
         record = fixture()
@@ -142,8 +154,9 @@ class EvidenceVerifierTests(unittest.TestCase):
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/7/merge"
         run = FakeGitHub().run | {"head_sha": "c" * 40, "pull_requests": [{"number": 7}]}
-        fake = FakeGitHub(run=run)
-        fake.get_json = lambda path: {"sha": "a" * 40, "parents": [{"sha": "e" * 40}, {"sha": "c" * 40}]} if path.endswith("/commits/" + "a" * 40) else FakeGitHub.get_json(fake, path)
+        commit = {"sha": "a" * 40, "commit": {"tree": {"sha": "b" * 40}},
+                  "parents": [{"sha": "e" * 40}, {"sha": "c" * 40}]}
+        fake = FakeGitHub(run=run, commit=commit)
         with self.assertRaisesRegex(VerificationError, "parents do not match"):
             verify_record(record, fake)
 
