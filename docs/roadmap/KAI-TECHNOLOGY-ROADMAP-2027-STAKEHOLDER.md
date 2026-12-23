@@ -1,7 +1,7 @@
 ---
 document_id: ATC-KAI-TECH-ROADMAP-2027-PUBLIC
 title: KAI / A-TownChain 2027 — Stakeholder Brief
-version: 1.0.0
+version: 1.1.0
 status: PROPOSED
 type: External communication summary
 source_document: KAI-TECHNOLOGY-ROADMAP-2027.md
@@ -38,7 +38,7 @@ created: 2026-12-23
 - **Validate interfaces early:** emulators, mocks and deterministic fixtures allow independent testing while hardware-dependent work continues. They do not replace physical-hardware or end-to-end acceptance.
 - **Prioritize the critical path:** kernel, interrupt, PCIe/DMA and storage dependencies are treated as explicit gates; compiler/VM integration precedes native contract E2E.
 - **Control scope:** the plan limits parallel delivery workstreams. Genesis content-pipeline expansion is optional follow-on scope; Aurora training uses explicit compute, data and checkpoint decisions.
-- **Publish evidence, not assumptions:** required CI, reproducible builds, security tests, recovery tests and hardware results are tied to exact source revisions.
+- **Publish evidence, not assumptions:** required CI, reproducible builds, security tests, recovery tests and hardware results are tied to exact source revisions. The detailed roadmap defines measurable flaky-test, per-target fuzzing and QEMU/physical-hardware minimums; unavailable physical evidence remains an explicit residual.
 
 ## What success means
 
