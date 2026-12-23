@@ -238,7 +238,7 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     print("PASS: DELIVERY_REGISTRY.json matches Draft 2020-12 schema and semantic invariants")
-    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; evidence_records={len(document.get("evidence_records", []))}")
+    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; evidence_records={len(document.get('evidence_records', []))}")
     return 0
 
 
