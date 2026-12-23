@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "registry_id": "ATC-DELIVERY-SSOT",
-  "updated_at": "2026-10-11T20:51:36Z",
+  "updated_at": "2026-12-23T00:00:00Z",
   "authority": {
     "repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
     "branch": "main",
@@ -30,7 +30,10 @@
       "last_verified_at"
     ],
     "missing_evidence_status": "RESIDUAL",
-    "merge_policy": "Never auto-merge; preserve required gates and branch protections."
+    "merge_policy": "Never auto-merge; preserve required gates and branch protections.",
+    "contract_id": "ATC-EVIDENCE-CONTRACT-001",
+    "contract_version": "1.0.0",
+    "verification_rule": "VERIFIED requires exact-SHA evidence run references, passing measurements for all required domains, and trusted API-backed run/artifact digest verification."
   },
   "documentation_index": [
     {
@@ -7408,5 +7411,15 @@
     "wiki_status": "RESIDUAL",
     "open_pr_census_status": "RESIDUAL",
     "status": "RESIDUAL"
-  }
+  },
+  "evidence_contract": {
+    "contract_id": "ATC-EVIDENCE-CONTRACT-001",
+    "contract_version": "1.0.0",
+    "run_ledger_standard": "ATC-EVIDENCE-RUN-LEDGER-001",
+    "enforcement_mode": "STRICT",
+    "required_artifact_digest": "sha256",
+    "exact_sha_required": true,
+    "verification_attestation_required": true
+  },
+  "evidence_records": []
 }
