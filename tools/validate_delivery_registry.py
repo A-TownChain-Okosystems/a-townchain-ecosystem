@@ -6,6 +6,7 @@ import copy
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from collections import Counter
 from pathlib import Path
 
@@ -45,7 +46,10 @@ def record_meets_minimum(record: dict) -> bool:
         return all(x == "PASS" for x in outcomes) and flaky == 0.0 and abs(float(m.get("flaky_rate_pct", -1)) - flaky) < 0.000001
     if kind == "FUZZING":
         minimum_seconds = 1800 if m.get("run_mode") == "PR" else 14400
-        return m.get("duration_seconds", 0) >= minimum_seconds and m.get("generated_cases", 0) >= 10000 and all(m.get(k, 0) == 0 for k in ("crash_count", "hang_count", "sanitizer_findings", "invariant_violations"))
+        property_counts = {x.get("invariant_id"): x.get("generated_cases", 0) for x in m.get("property_tests", [])}
+        changed = set(m.get("changed_invariant_ids", []))
+        property_ok = set(property_counts) == changed and all(property_counts.get(x, 0) >= 10000 for x in changed)
+        return m.get("duration_seconds", 0) >= minimum_seconds and m.get("generated_cases", 0) >= 0 and property_ok and all(m.get(k, 0) == 0 for k in ("crash_count", "hang_count", "sanitizer_findings", "invariant_violations"))
     if kind == "HARDWARE_QEMU":
         return m.get("boot_attempts", 0) > 0 and m.get("boot_successes", 0) == m.get("boot_attempts") and m.get("panic_count", 0) == 0 and m.get("reset_count", 0) == 0
     if kind == "HARDWARE_PHYSICAL":
@@ -73,6 +77,8 @@ def validate(document: object, schema: dict) -> list[str]:
         if "priority" in value and value["priority"] not in priorities:
             errors.append(f"{path}.priority is outside priority_enum: {value['priority']!r}")
         if value.get("status") == "VERIFIED":
+            if document.get("evidence_contract", {}).get("api_verifier_enabled") is not True:
+                errors.append(f"{path}: VERIFIED is disabled until trusted API verifier is enabled")
             if value.get("verification_level") != "VERIFIED":
                 errors.append(f"{path}: VERIFIED status requires verification_level=VERIFIED")
             refs = value.get("evidence_run_refs", [])
@@ -131,6 +137,16 @@ def validate(document: object, schema: dict) -> list[str]:
             errors.append(f"{path}: source.commit_sha must equal run.tested_sha")
         if run.get("repository") != record.get("owner", {}).get("repository"):
             errors.append(f"{path}: run repository must match evidence owner repository")
+        quarantine = m.get("quarantine")
+        if quarantine:
+            try:
+                expiry = datetime.fromisoformat(quarantine["expires_at"].replace("Z", "+00:00"))
+                created = datetime.fromisoformat(quarantine["created_at"].replace("Z", "+00:00"))
+                produced = datetime.fromisoformat(record["produced_at"].replace("Z", "+00:00"))
+                if expiry <= produced or expiry <= created:
+                    errors.append(f"{path}: quarantine is expired or has invalid time ordering")
+            except (KeyError, ValueError, TypeError):
+                errors.append(f"{path}: quarantine timestamps are invalid")
         for artifact in record.get("artifacts", []):
             if not SHA256_RE.fullmatch(str(artifact.get("sha256", ""))):
                 errors.append(f"{path}: artifact SHA-256 is missing or malformed")
@@ -145,6 +161,8 @@ def validate(document: object, schema: dict) -> list[str]:
             else:
                 resolved.extend(r for r in evidence if isinstance(r, dict) and run_key(r.get("run", {})) == run_key(ref))
         required = set(value.get("required_evidence_kinds", []))
+        if not required:
+            errors.append(f"{path}: VERIFIED requires explicit required_evidence_kinds")
         observed = {r.get("kind") for r in resolved}
         if required - observed:
             errors.append(f"{path}: missing required evidence kinds: {sorted(required - observed)}")
