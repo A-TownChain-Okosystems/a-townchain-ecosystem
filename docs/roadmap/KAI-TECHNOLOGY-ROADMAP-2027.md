@@ -203,7 +203,9 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
   4. Checkpointing, resume and deterministic metadata validation are tested.
   5. GPU-specific code is isolated behind a safe, reviewed adapter boundary.
   6. No paid GPU job, external publication or Hub push occurs without explicit authorization.
-- **Evidence:** configuration SHA, dataset and artifact digests, training logs, adapter tests and authorized job references.
+  7. Before a full run, compute capacity, dataset provenance/quality, tokenizer freeze and evaluation protocol are approved as explicit go/no-go gates.
+  8. Training checkpoints at 25%, 50% and 100% of the planned token/step budget produce a signed decision record: observed loss/training stability, throughput, data-quality signals, checkpoint integrity, evaluation-slice results, compute remaining and continue/stop decision. A failed gate stops or replans the run; it is not deferred to Q4.
+- **Evidence:** configuration SHA, dataset and artifact digests, training logs, adapter tests, checkpoint decision records and authorized job references.
 
 ### M09 — Aurora-LLM-1B model validation
 
@@ -217,7 +219,9 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
   4. Inference output is reproducible within explicitly documented numerical tolerances.
   5. Model provenance, training configuration and artifact digests are retained.
   6. A successful pipeline run alone is not described as proof of model quality or AGI/ASI capability.
-- **Evidence:** model/config/tokenizer digests, evaluation reports, benchmark scripts/results and reproducible inference tests.
+  7. Before training begins, evaluation datasets, baseline metrics, acceptance bands and stop conditions are registered; at 25% and 50%, checkpoint reviews decide continue/revise/stop, and at 100% a final evaluation is required. These percentages refer to the approved training budget, not an assumed quality score.
+  8. No quality, convergence or capability claim is made unless it is supported by the pre-registered evaluation protocol and independently reproducible results.
+- **Evidence:** model/config/tokenizer digests, evaluation reports, checkpoint decision records, benchmark scripts/results and reproducible inference tests.
 
 ### M10 — Genesis Engine and GFF integration
 
