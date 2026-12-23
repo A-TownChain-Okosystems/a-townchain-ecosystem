@@ -127,7 +127,7 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         _require(run.get("event") == run_ref["event"], "GitHub workflow event differs from evidence")
     event = run_ref.get("event")
     declared_ref = run_ref.get("ref")
-    if event == "push" and isinstance(declared_ref, str) and declared_ref.startswith("refs/heads/"):
+    if event != "pull_request" and isinstance(declared_ref, str) and declared_ref.startswith("refs/heads/"):
         _require(run.get("head_branch") == declared_ref.removeprefix("refs/heads/"),
                  "GitHub workflow branch differs from declared ref")
     if event == "pull_request":
