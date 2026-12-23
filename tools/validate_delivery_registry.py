@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Fail-closed structural and cross-record validation for the ATC delivery registry."""
+"""Fail-closed structural and semantic validation for the ATC delivery registry."""
 from __future__ import annotations
+
 import copy
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -11,6 +14,44 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "control-plane" / "DELIVERY_REGISTRY.json"
 SCHEMA = ROOT / "control-plane" / "DELIVERY_REGISTRY.schema.json"
+SHA1_RE = re.compile(r"^[a-fA-F0-9]{40}$")
+SHA256_RE = re.compile(r"^[a-fA-F0-9]{64}$")
+
+
+def run_key(value: dict) -> tuple:
+    return (value.get("repository"), value.get("workflow"), value.get("run_id"), value.get("run_attempt"))
+
+
+def _walk_dicts(value: object, path: str = "$"):
+    if isinstance(value, dict):
+        yield path, value
+        for key, child in value.items():
+            yield from _walk_dicts(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _walk_dicts(child, f"{path}[{index}]")
+
+
+def record_meets_minimum(record: dict) -> bool:
+    kind, m, run = record.get("kind"), record.get("measurement", {}), record.get("run", {})
+    if run.get("conclusion") != "success" or record.get("source", {}).get("commit_sha") != run.get("tested_sha"):
+        return False
+    if kind == "TEST_STABILITY":
+        outcomes = m.get("outcomes", [])
+        if len(outcomes) < 20 or m.get("execution_count") != len(outcomes):
+            return False
+        counts = Counter(outcomes)
+        flaky = round((len(outcomes) - max(counts.values(), default=0)) * 100.0 / len(outcomes), 6)
+        return all(x == "PASS" for x in outcomes) and flaky == 0.0 and abs(float(m.get("flaky_rate_pct", -1)) - flaky) < 0.000001
+    if kind == "FUZZING":
+        minimum_seconds = 1800 if m.get("run_mode") == "PR" else 14400
+        return m.get("duration_seconds", 0) >= minimum_seconds and m.get("generated_cases", 0) >= 10000 and all(m.get(k, 0) == 0 for k in ("crash_count", "hang_count", "sanitizer_findings", "invariant_violations"))
+    if kind == "HARDWARE_QEMU":
+        return m.get("boot_attempts", 0) > 0 and m.get("boot_successes", 0) == m.get("boot_attempts") and m.get("panic_count", 0) == 0 and m.get("reset_count", 0) == 0
+    if kind == "HARDWARE_PHYSICAL":
+        return m.get("cold_boot_attempts", 0) >= 100 and m.get("cold_boot_successes", 0) == m.get("cold_boot_attempts") and m.get("stress_duration_seconds", 0) >= 86400 and m.get("kernel_panic_count", 0) == 0 and m.get("data_integrity_error_count", 0) == 0
+    return False
+
 
 def validate(document: object, schema: dict) -> list[str]:
     errors: list[str] = []
@@ -18,44 +59,45 @@ def validate(document: object, schema: dict) -> list[str]:
     errors.extend(f"schema:{e.json_path}: {e.message}" for e in validator.iter_errors(document))
     if not isinstance(document, dict):
         return errors
-    statuses = document.get("status_enum")
-    priorities = document.get("priority_enum")
+    statuses, priorities = document.get("status_enum"), document.get("priority_enum")
     if not isinstance(statuses, list) or not statuses or any(not isinstance(x, str) for x in statuses):
         errors.append("status_enum must be a non-empty list of strings")
         statuses = []
     if not isinstance(priorities, list) or not priorities:
         errors.append("priority_enum must be a non-empty list")
         priorities = []
-    def walk(value: object, path: str = "$") -> None:
-        if isinstance(value, dict):
-            if "status" in value and value["status"] not in statuses:
-                errors.append(f"{path}.status is outside status_enum: {value['status']!r}")
-            if "priority" in value and value["priority"] not in priorities:
-                errors.append(f"{path}.priority is outside priority_enum: {value['priority']!r}")
-            for key, child in value.items():
-                walk(child, f"{path}.{key}")
-        elif isinstance(value, list):
-            for i, child in enumerate(value):
-                walk(child, f"{path}[{i}]")
-    walk(document)
+
+    for path, value in _walk_dicts(document):
+        if "status" in value and value["status"] not in statuses:
+            errors.append(f"{path}.status is outside status_enum: {value['status']!r}")
+        if "priority" in value and value["priority"] not in priorities:
+            errors.append(f"{path}.priority is outside priority_enum: {value['priority']!r}")
+        if value.get("status") == "VERIFIED":
+            if value.get("verification_level") != "VERIFIED":
+                errors.append(f"{path}: VERIFIED status requires verification_level=VERIFIED")
+            refs = value.get("evidence_run_refs", [])
+            if not refs:
+                errors.append(f"{path}: VERIFIED status requires evidence_run_refs")
+            attestation = value.get("verification_attestation", {})
+            if attestation.get("api_verified") is not True or attestation.get("artifact_digests_verified") is not True:
+                errors.append(f"{path}: VERIFIED requires API and artifact-digest verification attestation")
+
     for key in ("documentation_index", "roadmap", "milestones", "checkpoints", "components", "functions", "sprints", "todos", "repository_inventory", "repository_delivery_plans"):
         records = document.get(key)
-        if not isinstance(records, list):
-            continue
-        ids = [x.get("id") for x in records if isinstance(x, dict)]
-        if len(ids) != len(set(ids)):
-            errors.append(f"{key} contains duplicate IDs")
-    inventory = document.get("repository_inventory", [])
-    plans = document.get("repository_delivery_plans", [])
+        if isinstance(records, list):
+            ids = [x.get("id") for x in records if isinstance(x, dict)]
+            if len(ids) != len(set(ids)):
+                errors.append(f"{key} contains duplicate IDs")
+
+    inventory, plans = document.get("repository_inventory", []), document.get("repository_delivery_plans", [])
     if isinstance(inventory, list) and isinstance(plans, list):
         inv_repos = [x.get("repository") for x in inventory if isinstance(x, dict)]
         plan_repos = [x.get("repository") for x in plans if isinstance(x, dict)]
-        if len(inv_repos) != len(set(inv_repos)):
-            errors.append("repository_inventory contains duplicate repository names")
-        if len(plan_repos) != len(set(plan_repos)):
-            errors.append("repository_delivery_plans contains duplicate repository names")
+        if len(inv_repos) != len(set(inv_repos)) or len(plan_repos) != len(set(plan_repos)):
+            errors.append("repository inventory or delivery plans contain duplicate repository names")
         if set(inv_repos) != set(plan_repos):
             errors.append("repository inventory and delivery-plan repository sets differ")
+
     census = document.get("repository_census")
     if isinstance(census, dict):
         if census.get("total") != census.get("active", 0) + census.get("archived", 0):
@@ -67,7 +109,53 @@ def validate(document: object, schema: dict) -> list[str]:
             archived = sum(1 for x in inventory if isinstance(x, dict) and x.get("repository_state") == "ARCHIVED")
             if active != census.get("active") or archived != census.get("archived"):
                 errors.append("repository_census active/archived counts do not match inventory")
+
+    evidence = document.get("evidence_records", [])
+    if not isinstance(evidence, list):
+        evidence = []
+    identities, available_runs = set(), set()
+    for index, record in enumerate(evidence):
+        if not isinstance(record, dict):
+            continue
+        path, source, run = f"$.evidence_records[{index}]", record.get("source", {}), record.get("run", {})
+        key, m = run_key(run), record.get("measurement", {})
+        local_key = m.get("test_id") or m.get("target_id") or m.get("profile_id") or m.get("platform_id")
+        identity = key + (record.get("kind"), local_key)
+        if identity in identities:
+            errors.append(f"{path}: duplicate run/domain/measurement identity")
+        identities.add(identity)
+        available_runs.add(key)
+        if not SHA1_RE.fullmatch(str(source.get("commit_sha", ""))) or not SHA1_RE.fullmatch(str(source.get("tree_sha", ""))):
+            errors.append(f"{path}: invalid source commit/tree SHA")
+        if source.get("commit_sha") != run.get("tested_sha"):
+            errors.append(f"{path}: source.commit_sha must equal run.tested_sha")
+        if run.get("repository") != record.get("owner", {}).get("repository"):
+            errors.append(f"{path}: run repository must match evidence owner repository")
+        for artifact in record.get("artifacts", []):
+            if not SHA256_RE.fullmatch(str(artifact.get("sha256", ""))):
+                errors.append(f"{path}: artifact SHA-256 is missing or malformed")
+
+    for path, value in _walk_dicts(document):
+        if value.get("status") != "VERIFIED":
+            continue
+        resolved = []
+        for ref in value.get("evidence_run_refs", []):
+            if run_key(ref) not in available_runs:
+                errors.append(f"{path}: evidence run reference does not resolve: {run_key(ref)!r}")
+            else:
+                resolved.extend(r for r in evidence if isinstance(r, dict) and run_key(r.get("run", {})) == run_key(ref))
+        required = set(value.get("required_evidence_kinds", []))
+        observed = {r.get("kind") for r in resolved}
+        if required - observed:
+            errors.append(f"{path}: missing required evidence kinds: {sorted(required - observed)}")
+        if "HARDWARE_PHYSICAL" in required:
+            fingerprints = {r.get("measurement", {}).get("hardware_fingerprint_sha256") for r in resolved if r.get("kind") == "HARDWARE_PHYSICAL"}
+            if len(fingerprints) < 2:
+                errors.append(f"{path}: HARDWARE_PHYSICAL requires two distinct platform fingerprints")
+        if any(not record_meets_minimum(r) for r in resolved):
+            errors.append(f"{path}: one or more referenced evidence records fail acceptance thresholds")
     return errors
+
 
 def main() -> int:
     try:
@@ -90,6 +178,22 @@ def main() -> int:
         mutated["components"][0]["status"] = "UNKNOWN_STATUS"
         if not validate(mutated, schema):
             errors.append("self-test failed: invalid nested status was not rejected")
+        mutated = copy.deepcopy(document)
+        mutated["schema_version"] = "1.0.0"
+        if not validate(mutated, schema):
+            errors.append("self-test failed: old schema version was not rejected")
+        mutated = copy.deepcopy(document)
+        mutated["evidence_records"] = [{
+            "kind": "TEST_STABILITY",
+            "owner": {"repository": "owner/repo", "component_id": "COMP-TEST"},
+            "source": {"commit_sha": "0" * 40, "tree_sha": "0" * 40},
+            "run": {"repository": "owner/repo", "workflow": "ci.yml", "run_id": 1, "run_attempt": 1, "tested_sha": "1" * 40, "conclusion": "success"},
+            "artifacts": [{"artifact_id": 1, "name": "sample", "sha256": "0" * 64}],
+            "measurement": {"test_id": "sample", "test_fingerprint_sha256": "0" * 64, "execution_count": 20, "outcomes": ["PASS"] * 20, "flaky_rate_pct": 0, "environment_digest": "0" * 64},
+            "produced_at": "2026-12-23T00:00:00Z"
+        }]
+        if not validate(mutated, schema):
+            errors.append("self-test failed: inconsistent source/tested SHA was not rejected")
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
@@ -99,8 +203,9 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     print("PASS: DELIVERY_REGISTRY.json matches Draft 2020-12 schema and semantic invariants")
-    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; components={len(document['components'])}; functions={len(document['functions'])}")
+    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; evidence_records={len(evidence)}")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
