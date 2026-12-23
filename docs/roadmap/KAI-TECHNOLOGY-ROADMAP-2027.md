@@ -273,7 +273,7 @@ The milestones are not a single serial project plan. Parallel work is permitted 
 
 ### 5.1 Critical-path rules
 
-- **OS/storage critical path:** M01 → M02 and M03 → M04 → storage-backed ATCFS/permission integration. M01–M03 are hard blockers for M04. M01–M05 are hard blockers for M11 installer/HCL release acceptance.
+- **OS/storage critical path:** M01 → M02 and M03 → M04; **M04 + M05 → storage-backed ATCFS with enforced permissions**. M01–M03 are hard blockers for M04. M01–M05 are hard blockers for M11 installer/HCL release acceptance.
 - **Compiler/chain critical path:** approved bytecode contract → M06 → M07 for native ATCLang contract execution. Before M06 closes, chain engineering may use versioned bytecode fixtures and a canonical-VM conformance harness to test node, mempool and consensus boundaries independently.
 - **AI critical path:** M08 → M09. M08 is a hard blocker for model validation; pipeline scaffolding alone does not count as a trained model.
 - **Genesis scope gate:** M10-Core is limited to the minimal runtime/factory integration contract. Content-pipeline expansion is deferred optional scope.
