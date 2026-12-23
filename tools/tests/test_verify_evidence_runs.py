@@ -8,9 +8,9 @@ class FakeGitHub:
     def __init__(self, run=None, workflow=None, artifact=None, archive=b"artifact"):
         self.run = run or {
             "id": 20, "run_attempt": 2, "workflow_id": 10,
-            "path": ".github/workflows/ci.yml", "name": "Test CI",
+            "path": ".github/workflows/ci.yml",
             "repository": {"full_name": "A-TownChain-Okosystems/example"},
-            "head_sha": "a" * 40, "name": "Test CI", "conclusion": "success", "event": "push",
+            "head_sha": "a" * 40, "conclusion": "success", "event": "push",
             "head_branch": "main",
         }
         self.workflow = workflow or {"id": 10, "path": ".github/workflows/ci.yml", "name": "Test CI"}
@@ -103,6 +103,24 @@ class EvidenceVerifierTests(unittest.TestCase):
         record["run"]["ref"] = "refs/heads/release"
         with self.assertRaisesRegex(VerificationError, "branch differs"):
             verify_record(record, FakeGitHub())
+
+    def test_pull_request_head_and_merge_shas_are_distinct_and_verified(self):
+        record = fixture()
+        record["source"]["head_sha"] = "c" * 40
+        record["source"]["merge_commit_sha"] = "a" * 40
+        record["run"]["event"] = "pull_request"
+        record["run"]["ref"] = "refs/pull/7/merge"
+        run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
+        self.assertEqual(1, len(verify_record(record, FakeGitHub(run=run))))
+
+    def test_pull_request_head_sha_mismatch_fails(self):
+        record = fixture()
+        record["source"]["head_sha"] = "d" * 40
+        record["run"]["event"] = "pull_request"
+        record["run"]["ref"] = "refs/pull/7/merge"
+        run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
+        with self.assertRaisesRegex(VerificationError, "PR head SHA"):
+            verify_record(record, FakeGitHub(run=run))
 
 
 if __name__ == "__main__":
