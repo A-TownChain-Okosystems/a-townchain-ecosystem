@@ -16,8 +16,8 @@ class FakeGitHub:
         self.workflow = workflow or {"id": 10, "path": ".github/workflows/ci.yml", "name": "Test CI"}
         self.artifact = artifact or {
             "id": 30, "name": "evidence", "expired": False,
-            "digest": __import__("hashlib").sha256(archive).hexdigest().join(("sha256:", "")),
-            "workflow_run": {"id": 20, "head_sha": "a" * 40},
+            "digest": "sha256:" + __import__("hashlib").sha256(archive).hexdigest(),
+            "workflow_run": {"id": 20, "head_sha": self.run.get("head_sha", "a" * 40)},
         }
         self.archive = archive
 
@@ -28,8 +28,8 @@ class FakeGitHub:
             return self.run
         if path.endswith("/actions/artifacts/30"):
             return self.artifact
-        if path.endswith("/pulls/7"):
-            return {"head": {"sha": "c" * 40}, "merge_commit_sha": "a" * 40}
+        if path.endswith("/commits/" + "a" * 40):
+            return {"sha": "a" * 40, "parents": [{"sha": "b" * 40}, {"sha": "c" * 40}]}
         raise AssertionError(f"unexpected API path: {path}")
 
     def get_bytes(self, path):
@@ -107,15 +107,17 @@ class EvidenceVerifierTests(unittest.TestCase):
     def test_pull_request_head_and_merge_shas_are_distinct_and_verified(self):
         record = fixture()
         record["source"]["head_sha"] = "c" * 40
+        record["source"]["base_sha"] = "b" * 40
         record["source"]["merge_commit_sha"] = "a" * 40
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/7/merge"
-        run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
+        run = FakeGitHub().run | {"head_sha": "c" * 40, "pull_requests": [{"number": 7}]}
         self.assertEqual(1, len(verify_record(record, FakeGitHub(run=run))))
 
     def test_pull_request_head_sha_mismatch_fails(self):
         record = fixture()
         record["source"]["head_sha"] = "d" * 40
+        record["source"]["base_sha"] = "b" * 40
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/7/merge"
         run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
@@ -125,11 +127,25 @@ class EvidenceVerifierTests(unittest.TestCase):
     def test_pull_request_wrong_ref_fails(self):
         record = fixture()
         record["source"]["head_sha"] = "c" * 40
+        record["source"]["base_sha"] = "b" * 40
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/8/merge"
-        run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
+        run = FakeGitHub().run | {"head_sha": "c" * 40, "pull_requests": [{"number": 7}]}
         with self.assertRaisesRegex(VerificationError, "synthetic merge ref"):
             verify_record(record, FakeGitHub(run=run))
+
+    def test_synthetic_merge_with_wrong_parents_fails(self):
+        record = fixture()
+        record["source"]["head_sha"] = "c" * 40
+        record["source"]["base_sha"] = "b" * 40
+        record["source"]["merge_commit_sha"] = "a" * 40
+        record["run"]["event"] = "pull_request"
+        record["run"]["ref"] = "refs/pull/7/merge"
+        run = FakeGitHub().run | {"head_sha": "c" * 40, "pull_requests": [{"number": 7}]}
+        fake = FakeGitHub(run=run)
+        fake.get_json = lambda path: {"sha": "a" * 40, "parents": [{"sha": "e" * 40}, {"sha": "c" * 40}]} if path.endswith("/commits/" + "a" * 40) else FakeGitHub.get_json(fake, path)
+        with self.assertRaisesRegex(VerificationError, "parents do not match"):
+            verify_record(record, fake)
 
 
 if __name__ == "__main__":
