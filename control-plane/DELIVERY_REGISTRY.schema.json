@@ -575,6 +575,10 @@
             "merge_commit_sha": {
               "type": "string",
               "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "base_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
             }
           },
           "additionalProperties": false
@@ -1135,7 +1139,8 @@
             "properties": {
               "source": {
                 "required": [
-                  "head_sha"
+                  "head_sha",
+                  "base_sha"
                 ]
               }
             }
