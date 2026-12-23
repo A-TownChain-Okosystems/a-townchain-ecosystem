@@ -220,8 +220,9 @@ def main() -> int:
             "measurement": {"test_id": "sample", "test_fingerprint_sha256": "0" * 64, "execution_count": 20, "outcomes": ["PASS"] * 20, "flaky_rate_pct": 0, "environment_digest": "0" * 64},
             "produced_at": "2026-12-23T00:00:00Z"
         }]
-        if not validate(mutated, schema):
-            errors.append("self-test failed: inconsistent source/tested SHA was not rejected")
+        mismatch_errors = validate(mutated, schema)
+        if not any("source.commit_sha must equal run.tested_sha" in error for error in mismatch_errors):
+            errors.append("self-test failed: source/tested SHA mismatch was not specifically detected")
         mutated = copy.deepcopy(document)
         mutated["components"][0]["status"] = "VERIFIED"
         mutated["components"][0]["verification_level"] = "VERIFIED"
