@@ -133,7 +133,7 @@ class EvidenceVerifierTests(unittest.TestCase):
         record["run"]["event"] = "pull_request"
         record["run"]["ref"] = "refs/pull/7/merge"
         run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
-        with self.assertRaisesRegex(VerificationError, "PR head SHA"):
+        with self.assertRaisesRegex(VerificationError, "source.head_sha"):
             verify_record(record, FakeGitHub(run=run))
 
     def test_pull_request_wrong_ref_fails(self):
