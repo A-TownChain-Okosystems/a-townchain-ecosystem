@@ -1,0 +1,344 @@
+---
+document_id: ATC-KAI-TECH-ROADMAP-2027
+title: KAI Technology Roadmap 2027
+version: 1.0.0
+status: PROPOSED
+type: Non-normative planning document
+normative_authority: atc-standards
+implementation_authority: Canonical component repositories
+planning_year: 2027
+created: 2026-12-23
+updated: 2026-12-23
+---
+
+# KAI Technology Roadmap 2027
+
+> **Status: PROPOSED — planning targets, not delivery commitments.**
+>
+> This roadmap defines proposed 2027 sequencing and acceptance outcomes for the KAI technology ecosystem. Quarter assignments are planning windows, not guaranteed delivery dates or claims of current implementation status. Every milestone remains `PLANNED` until its acceptance criteria are demonstrated with current, exact-SHA evidence.
+
+## 1. Purpose and governance boundary
+
+The objective for 2027 is to move the KAI ecosystem from component-level development toward a coherent, testable and reproducible system with explicit security boundaries and end-to-end evidence.
+
+This document is a planning view. It does not create normative technical requirements, change component ownership, authorize implementation work, or certify readiness.
+
+The repository boundaries remain:
+
+- `atc-standards` is the normative source of truth for standards and approved cross-component contracts.
+- `a-townchain-ecosystem` is the integration, governance and evidence control plane. It is not a second implementation repository.
+- Product implementation changes belong in their canonical source repositories.
+- Imported subtree content is an integration snapshot, not an independent source of truth.
+- The existing `control-plane/DELIVERY_REGISTRY.json` remains the machine-readable SSOT for delivery plans, milestone status, checkpoints and evidence references. This document must not become a competing status registry.
+- The existing [KAI Ecosystem Master Completion Roadmap](../architecture/KAI-OS-MASTER-DEVELOPMENT-ROADMAP.md) remains the broader system completion and architecture-control document. This 2027 roadmap is its annual planning view, not a replacement.
+
+## 2. Architecture and canonical ownership
+
+| Domain | Responsibility | Canonical implementation repository |
+|---|---|---|
+| ShivaCore | Microkernel, TCB, memory, interrupts, SMP, syscall and capability boundaries | `globus-os/modules/atc-shivacore/kernel/` in `globus-os` |
+| GlobusOS | Drivers, userspace, services, storage, networking, desktop and installer | `globus-os` |
+| A-TownChain L1 | Node, consensus, ledger, RPC, wallet/SDK contracts and chain state | `a-townchain` |
+| ATC-VM | Deterministic contract execution | `a-townchain/components/vm` |
+| ATCLang | Language, compiler, standard library and toolchain | `atclang` |
+| Aurora-AI | Model architecture, training, inference and agent/tool runtime | `aurora-ai` |
+| Genesis Engine | Engine core, runtime, editor and creation tooling | `genesis-engine` |
+| Genesis Franchise Factory | Production franchise/factory workflows | `genesis-franchise-factory` |
+
+The canonical VM is `a-townchain/components/vm`; standalone `atc-vm` is not a second implementation target. The canonical wallet remains in `a-townchain/components/wallet`. No second kernel, VM, trainer, consensus engine, wallet or capability implementation is to be introduced through this roadmap.
+
+**Architecture principle:** Standalone First · Native Implementation · Ecosystem Second. Catalog First, Implementation Second. CI-First Gate.
+
+## 3. 2027 quarterly objectives
+
+### Q1 — Stabilization and hardware foundations
+
+- Complete and validate the existing ShivaCore MMIO mapping lifecycle and its resource ownership contract.
+- Stabilize LAPIC/IOAPIC access, interrupt routing, SMP synchronization and cross-CPU TLB invalidation.
+- Harden PCIe resource discovery, BAR validation, DMA ownership and the device-facing resource APIs.
+- Establish repeatable QEMU regression coverage for mapping, unmapping, interrupt and device-resource lifecycle paths.
+
+**Quarter exit target:** kernel/driver resource primitives have explicit lifecycle contracts, regression coverage and exact-SHA CI evidence. Real-hardware support is claimed only for configurations actually tested.
+
+### Q2 — Storage, process model and language/runtime integration
+
+- Advance NVMe and persistent storage through the canonical GlobusOS driver and storage layers.
+- Integrate process and permission management with the existing ShivaCore syscall and capability model.
+- Complete the ATCLang-to-canonical-ATC-VM execution path with versioned interfaces and conformance tests.
+- Establish a native Aurora training pipeline and a controlled external GPU adapter path, subject to resource authorization.
+
+**Quarter exit target:** persistent storage and process boundaries are testable; compiled ATCLang programs can be validated and executed by the canonical VM; the Aurora training path is reproducible at the pipeline level.
+
+### Q3 — Platform integration
+
+- Advance ATCFS, user/session management, package/service infrastructure and desktop integration.
+- Demonstrate the wallet/SDK → node → consensus → canonical VM → state transition path.
+- Execute controlled Aurora model training and evaluation runs when compute resources and approval are available.
+- Integrate Genesis Engine and GFF workflows through explicit, versioned service boundaries.
+
+**Quarter exit target:** selected cross-component workflows run end-to-end on pinned component SHAs, with partial coverage and residual gaps clearly reported.
+
+### Q4 — Distribution, validation and release readiness
+
+- Deliver an installer and reproducible boot/configuration workflow for supported targets.
+- Validate Secure Boot/TPM integration design and implement only approved, testable scope.
+- Expand the hardware compatibility matrix beyond emulation, where physical test systems are available.
+- Complete ecosystem-wide security, recovery, reproducibility and end-to-end acceptance campaigns.
+
+**Quarter exit target:** a release-readiness decision is supported by an evidence package. A release or production-ready claim is not implied by the quarter target itself.
+
+## 4. Milestones
+
+All milestone states below start as `PLANNED`. A quarter is a target window, not a due-date commitment.
+
+### M01 — ShivaCore MMIO lifecycle
+
+- **Target:** Q1
+- **Owner:** `globus-os` (ShivaCore kernel path)
+- **Dependencies:** canonical mapper contract; physical-address validation; page-table mutation and rollback semantics.
+- **Scope:** registry-backed MMIO handles, mapping lifetime, cache-policy validation, safe volatile access, controlled unmapping and rollback.
+- **Acceptance criteria:**
+  1. Every active MMIO mapping is represented by a unique registry-owned handle.
+  2. Physical ranges and address-width constraints are validated before mapping state changes.
+  3. Cache policy and mapping attributes are checked against the resource contract.
+  4. Access leases prevent use-after-unmap; teardown is ordered and failure-safe.
+  5. Tests cover invalid ranges, overlap/conflict, duplicate release, rollback and lifecycle edge cases.
+  6. Required CI and kernel regression checks pass on the exact candidate SHA.
+- **Evidence:** source SHA, relevant blob paths, test results, workflow/run/job/step references and failure logs where applicable.
+
+### M02 — LAPIC, IOAPIC and SMP interrupt stability
+
+- **Target:** Q1
+- **Owner:** `globus-os`
+- **Dependencies:** M01; interrupt-controller ownership and CPU topology contracts.
+- **Acceptance criteria:**
+  1. LAPIC and IOAPIC MMIO access uses the canonical registry/lifetime contract.
+  2. IOAPIC GSI masking and unmasking are serialized and safe during teardown.
+  3. Unsupported register operations are explicitly rejected rather than writing undocumented registers.
+  4. Cross-CPU TLB shootdown uses an IPI/acknowledgement barrier with timeout and failure semantics.
+  5. SMP and interrupt regressions cover concurrent map/unmap and interrupt delivery.
+  6. QEMU test profiles and exact-SHA CI evidence are recorded; physical hardware results are reported separately.
+- **Evidence:** interrupt/SMP tests, QEMU logs, exact source SHA and workflow references.
+
+### M03 — PCIe, DMA and IOMMU foundations
+
+- **Target:** Q1–Q2
+- **Owner:** `globus-os`
+- **Dependencies:** M01, M02; PCI capability and resource contracts.
+- **Acceptance criteria:**
+  1. PCI configuration discovery rejects malformed or cyclic capability lists.
+  2. BAR probing validates size, address type, alignment, overflow and address range.
+  3. Resource conflicts are detected before mapping or device activation.
+  4. DMA allocations carry explicit device/owner identity, size and lifecycle metadata.
+  5. Device-authorized mapping is separated from privileged IOMMU administration.
+  6. IOMMU behavior is marked `RESIDUAL` until hardware-backed isolation tests exist; software mocks do not count as hardware verification.
+  7. Regression tests cover malformed BARs, overflow, collisions, unauthorized mappings and release.
+- **Evidence:** PCI enumeration tests, BAR/DMA tests, exact SHA, CI and hardware/IOMMU evidence where available.
+
+### M04 — NVMe and persistent storage
+
+- **Target:** Q2
+- **Owner:** `globus-os`
+- **Dependencies:** M03; DMA lifecycle; interrupt and block-I/O contracts.
+- **Acceptance criteria:**
+  1. NVMe controller initialization validates capabilities and resource bounds.
+  2. Queue and DMA memory lifetimes are explicit and safely torn down.
+  3. Submission/completion paths handle timeouts, controller errors and queue exhaustion.
+  4. Block I/O tests cover read/write boundaries, errors and reset/recovery.
+  5. Persistent data survives a controlled restart and is validated by read-back.
+  6. QEMU emulation and physical-device results are distinguished.
+- **Evidence:** driver tests, storage integration tests, restart/recovery logs, exact source SHA and CI.
+
+### M05 — GlobusOS process and permission model
+
+- **Target:** Q2
+- **Owner:** `globus-os` / ShivaCore kernel boundary
+- **Dependencies:** stable syscall ABI, IPC, memory isolation and capability contracts.
+- **Acceptance criteria:**
+  1. Process lifecycle and address-space ownership are explicit.
+  2. Existing syscall numbers remain compatible through a versioned ABI; no silent renumbering.
+  3. Privileged operations require explicit capabilities and fail closed when authorization is absent.
+  4. User/kernel boundary tests cover invalid pointers, permission failures and resource cleanup.
+  5. Login/session identity is connected to authorization without bypassing kernel enforcement.
+- **Evidence:** ABI compatibility tests, process/isolation tests, security review, exact SHA and CI.
+
+### M06 — ATCLang to canonical ATC-VM execution
+
+- **Target:** Q2
+- **Owner:** `atclang` and `a-townchain` (canonical VM)
+- **Dependencies:** normative bytecode/interface decisions in `atc-standards`; VM conformance suite.
+- **Acceptance criteria:**
+  1. Compiler output conforms to the approved, versioned bytecode contract.
+  2. The canonical VM independently validates compiler output before execution.
+  3. Golden vectors cover valid programs, invalid encodings, limits and failure semantics.
+  4. Execution is deterministic across supported builds and test environments.
+  5. State changes and rollback/error behavior are covered by integration tests.
+  6. No second VM or competing runtime is introduced.
+- **Evidence:** standard/SCR references, compiler and VM SHAs, golden-vector results and cross-repository CI evidence.
+
+### M07 — A-TownChain end-to-end transaction path
+
+- **Target:** Q3
+- **Owner:** `a-townchain`
+- **Dependencies:** M06; approved transaction/signature/amount contracts; node and persistence readiness.
+- **Acceptance criteria:**
+  1. A signed wallet/SDK transaction is submitted through the public node interface.
+  2. Mempool validation, block production/validation and consensus are exercised.
+  3. The canonical VM executes the transaction and commits a deterministic state transition.
+  4. Finality and durable persistence are demonstrated independently.
+  5. Restart recovery preserves the committed state and permits subsequent valid transactions.
+  6. Multi-node tests cover agreement, invalid transactions and failure/recovery paths.
+  7. Normative cryptographic or serialization conflicts remain blocked until resolved by the standards process; this roadmap does not choose a variant.
+- **Evidence:** pinned component SHAs, transaction vectors, multi-node logs, state roots, finality and restart-recovery artifacts.
+
+### M08 — Aurora native GPU training pipeline
+
+- **Target:** Q2–Q3
+- **Owner:** `aurora-ai`
+- **Dependencies:** native Rust training architecture; dataset provenance; approved GPU/cloud budget and adapter contract.
+- **Acceptance criteria:**
+  1. The native Rust training architecture remains the training SSOT.
+  2. External GPU/Hub services are adapters for compute, datasets or artifact transfer, not a second trainer authority.
+  3. Training configuration, dataset identity, tokenizer version and artifact digests are recorded.
+  4. Checkpointing, resume and deterministic metadata validation are tested.
+  5. GPU-specific code is isolated behind a safe, reviewed adapter boundary.
+  6. No paid GPU job, external publication or Hub push occurs without explicit authorization.
+- **Evidence:** configuration SHA, dataset and artifact digests, training logs, adapter tests and authorized job references.
+
+### M09 — Aurora-LLM-1B model validation
+
+- **Target:** Q3–Q4
+- **Owner:** `aurora-ai`
+- **Dependencies:** M08; model architecture and tokenizer freeze; evaluation dataset governance.
+- **Acceptance criteria:**
+  1. The trained artifact matches the approved Aurora architecture and parameter target.
+  2. Tokenizer/model compatibility and checkpoint integrity are validated.
+  3. Evaluation includes reproducible quality, safety, performance and regression metrics.
+  4. Inference output is reproducible within explicitly documented numerical tolerances.
+  5. Model provenance, training configuration and artifact digests are retained.
+  6. A successful pipeline run alone is not described as proof of model quality or AGI/ASI capability.
+- **Evidence:** model/config/tokenizer digests, evaluation reports, benchmark scripts/results and reproducible inference tests.
+
+### M10 — Genesis Engine and GFF integration
+
+- **Target:** Q3
+- **Owner:** `genesis-engine` and `genesis-franchise-factory`
+- **Dependencies:** stable runtime interfaces, asset/project formats and authorized service boundaries.
+- **Acceptance criteria:**
+  1. Genesis Engine remains the runtime SSOT; GFF remains the production factory SSOT.
+  2. Integration uses versioned interfaces and does not create a duplicate engine runtime.
+  3. A representative project can be created, built, executed and validated.
+  4. GFF workflows produce traceable outputs with deterministic inputs and recorded provenance.
+  5. Failure handling and rollback are tested at integration boundaries.
+- **Evidence:** source SHAs, interface versions, build/test results and reproducible workflow artifacts.
+
+### M11 — KAI distribution and installer
+
+- **Target:** Q4
+- **Owner:** distribution/build repository and `globus-os` source owners
+- **Dependencies:** M01–M05; stable boot chain, storage and supported hardware profile.
+- **Acceptance criteria:**
+  1. Installer/build output is reproducible from pinned source revisions.
+  2. Installation and upgrade paths validate target compatibility and preserve user data according to the approved contract.
+  3. Boot configuration and recovery behavior are tested.
+  4. Secure Boot/TPM support is claimed only for implemented and tested configurations.
+  5. Hardware Compatibility List entries identify exact device/platform configurations and test evidence.
+  6. `a-townchain-os` remains the installer/build/deployment output; it does not introduce a second OS or kernel.
+- **Evidence:** build manifests, artifact digests, installation/upgrade/recovery tests and per-device HCL evidence.
+
+### M12 — Ecosystem-wide validation and release readiness
+
+- **Target:** Q4
+- **Owner:** `a-townchain-ecosystem` as evidence/control-plane coordinator; implementation owners retain their source authority.
+- **Dependencies:** relevant exit criteria from M01–M11 and current repository/standards inventory.
+- **Acceptance criteria:**
+  1. Every in-scope component is pinned to an exact repository HEAD SHA.
+  2. Required CI checks are evaluated on those exact SHAs; pending, skipped, failed or unavailable checks remain visible.
+  3. Cross-component contracts have conformance evidence and named owners.
+  4. Selected OS, blockchain, AI and Genesis E2E scenarios are executed and independently reported.
+  5. Security, recovery, reproducibility and release documentation are reviewed.
+  6. All unresolved P0/P1 blockers and accepted residual risks have owners and explicit disposition.
+  7. Release readiness is decided through the applicable governance gates; this roadmap cannot authorize release, mainnet activation or production deployment.
+- **Evidence:** current inventory, exact-SHA CI run/job/step references, E2E logs, security review, artifact digests and signed-off residual register.
+
+## 5. Dependency sequence
+
+The milestones are not a single serial project plan. Parallel work is permitted where ownership and interfaces are independent. The principal dependency chain is:
+
+```text
+M01 MMIO lifecycle
+  ├── M02 LAPIC / IOAPIC / SMP
+  └── M03 PCIe / DMA / IOMMU
+        └── M04 NVMe / persistent storage
+
+M02 + stable syscall / capability contracts
+  └── M05 process and permission model
+
+Approved bytecode contract
+  └── M06 ATCLang → canonical ATC-VM
+        └── M07 wallet → node → consensus → VM → state → recovery
+
+Aurora native pipeline + authorized compute
+  └── M08 training pipeline
+        └── M09 model validation
+
+Genesis runtime SSOT + GFF production SSOT
+  └── M10 integration
+
+M01–M05 + boot/storage readiness
+  └── M11 installer and distribution
+
+M01–M11 evidence and residual disposition
+  └── M12 ecosystem-wide validation
+```
+
+## 6. Definition of Done and evidence contract
+
+A milestone is not complete because code exists, a PR is open, a local test passes or a single CI workflow is green.
+
+For each milestone, the owning repository must provide:
+
+1. **Implementation identity:** repository, branch, exact full commit SHA and relevant paths/blob SHAs.
+2. **Requirement traceability:** stable milestone/requirement ID and applicable standard, SCR, ADR or interface contract.
+3. **Test evidence:** test command/suite, environment, test data and result.
+4. **CI evidence:** workflow, run ID, job, step, conclusion and relevant logs, all bound to the exact candidate SHA.
+5. **Integration evidence:** consumer/provider versions and interface/conformance test results.
+6. **Security evidence:** threat-relevant review, authorization boundaries and unresolved risks.
+7. **Artifact evidence:** reproducible build metadata and cryptographic digests where artifacts are produced.
+8. **Residual disposition:** explicit `BLOCKED`, `RESIDUAL` or `EXCLUDED` status, reason and accountable owner.
+
+Use the existing quality vocabulary consistently:
+
+- `PLANNED`: target only; no implementation claim.
+- `IMPLEMENTED`: implementation exists at the cited source SHA.
+- `TESTED`: relevant tests passed at that SHA.
+- `CI_VERIFIED`: applicable required CI gates passed at that SHA.
+- `E2E_VERIFIED`: defined cross-component scenario passed with pinned dependencies.
+- `VERIFIED`: all applicable acceptance, security, integration and evidence requirements are satisfied.
+- `BLOCKED`, `RESIDUAL`, `EXCLUDED`: visible, reasoned states; never silently converted to success.
+
+**CI green ≠ VERIFIED.** Evidence from an older SHA must not be carried forward to a newer HEAD.
+
+## 7. Explicit non-goals and controls
+
+- No second kernel, OS implementation, VM, consensus engine, wallet, trainer or runtime.
+- No direct product implementation in `a-townchain-ecosystem`; code changes belong in canonical source repositories.
+- No normative protocol, cryptography, consensus or serialization decision through this roadmap.
+- No weakening, bypassing or removal of required CI/security gates to obtain a green result.
+- No automatic merge, release, mainnet activation, production deployment, paid GPU execution or external artifact publication.
+- No hardware compatibility claim without evidence from the named physical configuration.
+- No AGI/ASI, production-readiness or full-completion claim without separately defined and passed acceptance criteria.
+
+## 8. Review and update cadence
+
+- Review the planning sequence at each quarterly checkpoint.
+- Reconcile milestone status only from current source-repository and CI evidence.
+- Update the machine-readable `control-plane/DELIVERY_REGISTRY.json` through its established governance process; do not infer registry status from this narrative document.
+- Record changes to scope, dependencies or target quarters in the document history and corresponding registry records.
+- If evidence is missing or stale, keep the milestone `PLANNED`, `BLOCKED` or `RESIDUAL`; do not manufacture a completion percentage.
+
+## 9. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0 | 2026-12-23 | Initial 2027 annual planning roadmap with quarterly objectives, 12 milestones, dependencies and evidence-based acceptance criteria. |
