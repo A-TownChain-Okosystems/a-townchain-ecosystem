@@ -405,7 +405,8 @@
         "enforcement_mode",
         "required_artifact_digest",
         "exact_sha_required",
-        "verification_attestation_required"
+        "verification_attestation_required",
+        "api_verifier_enabled"
       ],
       "properties": {
         "contract_id": {
@@ -428,6 +429,9 @@
         },
         "verification_attestation_required": {
           "const": true
+        },
+        "api_verifier_enabled": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -671,6 +675,52 @@
                   "seed_manifest_sha256": {
                     "type": "string",
                     "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "quarantine": {
+                    "type": "object",
+                    "required": [
+                      "reason",
+                      "owner",
+                      "issue_url",
+                      "compensating_coverage",
+                      "created_at",
+                      "expires_at",
+                      "review_required"
+                    ],
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "owner": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "issue_url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "compensating_coverage": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "expires_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "review_required": {
+                        "const": true
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 },
                 "additionalProperties": true
@@ -708,7 +758,11 @@
                   "crash_count",
                   "hang_count",
                   "sanitizer_findings",
-                  "invariant_violations"
+                  "invariant_violations",
+                  "changed_invariant_ids",
+                  "property_tests",
+                  "target_catalog_version",
+                  "target_catalog_sha256"
                 ],
                 "properties": {
                   "target_id": {
@@ -783,6 +837,43 @@
                     "items": {
                       "$ref": "#/$defs/evidenceArtifact"
                     }
+                  },
+                  "changed_invariant_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "property_tests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "invariant_id",
+                        "generated_cases"
+                      ],
+                      "properties": {
+                        "invariant_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "generated_cases": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "target_catalog_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target_catalog_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
                   }
                 },
                 "additionalProperties": true
