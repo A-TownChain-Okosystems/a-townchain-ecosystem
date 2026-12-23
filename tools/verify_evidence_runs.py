@@ -110,6 +110,12 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
     _require(repository.get("full_name", "").lower() == repo.lower(),
              "workflow run belongs to a different repository")
     run_head_sha = run.get("head_sha", "").lower()
+    commit_info = client.get_json(f"{base}/commits/{tested_sha}")
+    _require(commit_info.get("sha", "").lower() == tested_sha.lower(),
+             "GitHub commit lookup returned a different tested SHA")
+    actual_tree_sha = (((commit_info.get("commit") or {}).get("tree") or {}).get("sha") or "").lower()
+    _require(actual_tree_sha == source.get("tree_sha", "").lower(),
+             "source.tree_sha differs from the GitHub commit tree SHA")
     if run_ref.get("event") != "pull_request":
         _require(run_head_sha == tested_sha.lower(),
                  "GitHub workflow run head_sha differs from tested_sha")
@@ -140,8 +146,7 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         if tested_sha.lower() != head_sha.lower():
             _require(source.get("merge_commit_sha", "").lower() == tested_sha.lower(),
                      "synthetic tested_sha must be recorded as source.merge_commit_sha")
-            merge_commit = client.get_json(f"{base}/commits/{tested_sha}")
-            parents = [p.get("sha", "").lower() for p in merge_commit.get("parents", [])]
+            parents = [p.get("sha", "").lower() for p in commit_info.get("parents", [])]
             _require(len(parents) == 2 and set(parents) == {base_sha.lower(), head_sha.lower()},
                      "synthetic merge commit parents do not match source.base_sha and source.head_sha")
 
