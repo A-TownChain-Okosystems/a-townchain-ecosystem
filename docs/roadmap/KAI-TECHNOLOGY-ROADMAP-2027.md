@@ -1,7 +1,7 @@
 ---
 document_id: ATC-KAI-TECH-ROADMAP-2027
 title: KAI Technology Roadmap 2027
-version: 1.0.0
+version: 1.2.0
 status: PROPOSED
 type: Non-normative planning document
 normative_authority: atc-standards
@@ -356,13 +356,47 @@ For each milestone, the owning repository must provide:
 | Gate | Minimum threshold | Failure disposition |
 |---|---|---|
 | Required CI | 100% of required checks pass on the exact candidate SHA; no required check silently skipped or neutralized | `BLOCKED` |
-| Flaky tests | 0 known flaky failures in required gates; newly added concurrency-sensitive suites pass 20 consecutive reruns with fixed seeds and recorded environment | `BLOCKED` until stabilized or explicitly quarantined by approved policy |
+| Flaky tests | 0 known flaky failures in required gates; every newly added concurrency-sensitive suite passes 20/20 consecutive reruns with fixed, recorded seeds and an identical pinned environment | `BLOCKED` until stabilized; quarantine only under the controlled policy below |
 | Reproducible build | 2 independent clean builds; identical artifact digest for deterministic targets | `BLOCKED` or documented `RESIDUAL` for inherently nondeterministic outputs |
-| Parser/VM/protocol fuzzing | At least 30 minutes per changed fuzz target in PR validation and 4 hours in scheduled/nightly validation; preserve corpus, seed and crash artifacts | `BLOCKED` for crash, hang, sanitizer finding or unexplained coverage regression |
+| Parser/VM/protocol fuzzing | At least 30 minutes per changed fuzz target in PR validation and 4 hours per target in scheduled/nightly validation; preserve corpus, seed and crash artifacts | `BLOCKED` for crash, hang, sanitizer finding or unexplained coverage regression |
 | Property tests | At least 10,000 generated cases per changed invariant/property suite, with deterministic seed capture | `BLOCKED` on invariant violation |
 | Recovery | At least 10 consecutive fault-injection/recovery cycles for each critical persistence/rollback path; no data-integrity mismatch | `BLOCKED` |
-| Hardware matrix | QEMU profiles plus at least 2 distinct physical platforms for a hardware-support/release claim; each physical target: 100 cold boots and 24-hour stress run with zero unexplained kernel panic/data corruption | `RESIDUAL` if hardware unavailable; `BLOCKED` on reproducible failure |
+| Hardware matrix | Defined QEMU Intel/AMD profiles plus at least 2 distinct physical platform/CPU configurations for a hardware-support/release claim; each physical target: 100 cold boots and 24-hour stress run with zero unexplained kernel panic/data corruption | `RESIDUAL` if hardware unavailable; `BLOCKED` on reproducible failure |
 | Performance | Before implementation acceptance, approve a workload-specific baseline and p95/p99 latency, throughput and memory budgets; report at least 30 measured runs with environment and variance | `BLOCKED` if no approved budget or measurement protocol exists |
+
+### 6.1.1 Flaky-rate measurement and quarantine control
+
+The flaky rate is calculated over repeated executions of the same test identity (test ID, exact source SHA, toolchain, configuration and controlled environment):
+
+`FlakyRate (%) = (number of inconsistent outcomes / total executions) × 100`
+
+An inconsistent outcome is any pass/fail, timeout, crash or materially different result across otherwise equivalent executions. Report both the absolute numerator/denominator and the percentage; do not aggregate away a failing test behind a suite-wide pass. The acceptance target is **0 known flaky failures in Required CI**.
+
+For every new concurrency-sensitive suite, run **20 consecutive executions (20/20 passing)** with fixed/replayable seeds and a recorded environment manifest. The test manifest must include test identifier, source SHA, seed(s), toolchain, runner/CPU profile, configuration, per-run outcome and log/artifact references.
+
+A flaky test may be quarantined only when the record includes: (1) reproducible failure evidence or a documented investigation, (2) reason and affected gate, (3) named accountable owner, (4) tracking issue, (5) compensating coverage/risk statement, and (6) explicit expiry date. Quarantine is time-bounded, reviewed at each release checkpoint and must not silently convert the affected acceptance requirement to PASS. A quarantined required test remains visible as `RESIDUAL` or `BLOCKED` according to impact; it is not counted as a clean pass.
+
+### 6.1.2 Fuzzing target matrix and mandatory artifacts
+
+The 30-minute PR and 4-hour nightly minimums apply **per changed fuzz target**, not merely once per repository workflow. The required target inventory, where the corresponding component exists, includes:
+
+- PCI configuration-space parser and PCI Capability List traversal.
+- MMIO physical-address, length, alignment, overflow and range validation.
+- DMA ownership/lifecycle contracts and IOMMU mapping/permission boundaries.
+- ATCLang lexer/parser, compiler input validation and bytecode decoder.
+- Canonical `a-townchain/components/vm` opcode execution and malformed instruction handling.
+- Transaction, serialization, RPC and network-protocol parsers.
+- Genesis Engine input, project/asset and interchange-format parsers.
+
+Each run must publish a machine-readable manifest containing repository and exact commit SHA, target/harness identity, fuzzer/tool version, configuration, seed, corpus version/digest, start/end timestamps, actual elapsed runtime, executions/throughput, coverage summary, exit status and artifact references. Preserve the corpus and minimized reproducer for each finding. For every crash, hang or sanitizer/invariant finding, provide a deterministic reproduction command and captured seed/input; **100% of reported findings must be reproducible or have a documented, reviewed explanation why reproduction is no longer possible**. Unexplained loss of reproducibility does not close the finding. Any crash, hang, memory-safety issue, sanitizer finding or invariant violation blocks the affected gate.
+
+### 6.1.3 Hardware coverage and evidence boundaries
+
+The QEMU matrix must name and pin its Intel- and AMD-oriented machine/CPU profiles, firmware mode (BIOS/UEFI), device topology and relevant command-line configuration. Record the QEMU version, machine type, CPU model/features, firmware, device model, kernel/source SHA, boot result, test duration and logs. A QEMU pass is emulator evidence only.
+
+For a hardware-support or release claim, test at least **two distinct physical platform/CPU configurations**. On **each** configuration, require 100 documented cold boots and one continuous 24-hour stress run. The evidence package must identify motherboard/system model, CPU model/stepping where available, firmware version/settings, memory, relevant PCIe devices, storage controller/device and test image/source SHA. Record boot outcomes, resets, thermal/power interruptions, kernel panics, machine-check events, device errors and data-integrity checks. Any unexplained kernel panic or data corruption blocks the affected claim.
+
+The applicable coverage report must explicitly state results for: bootloader/kernel startup; ACPI/MADT; LAPIC/IOAPIC; SMP and cross-CPU TLB shootdown; PCIe enumeration and BAR mapping; DMA and IOMMU; NVMe and persistent storage; interrupt delivery and crash/recovery. Mark unsupported or untested areas individually. Missing physical systems or unavailable IOMMU/NVMe test capability is `RESIDUAL`, never `VERIFIED`; QEMU, mocks and fixtures cannot be substituted for physical-hardware evidence.
 
 These are minimum gates, not claims that current CI already runs these durations or that the required hardware is presently available. Component owners must map the gates to actual workflows and identify any infeasible threshold through a reviewed ADR rather than silently waiving it.
 
