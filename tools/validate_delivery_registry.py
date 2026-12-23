@@ -6,8 +6,8 @@ import copy
 import json
 import re
 import sys
-from datetime import datetime, timezone
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -220,23 +220,25 @@ def main() -> int:
         }]
         if not validate(mutated, schema):
             errors.append("self-test failed: inconsistent source/tested SHA was not rejected")
-        if errors:
-            print("\n".join(errors), file=sys.stderr)
-            return 1
         mutated = copy.deepcopy(document)
         mutated["components"][0]["status"] = "VERIFIED"
         mutated["components"][0]["verification_level"] = "VERIFIED"
+        mutated["components"][0]["last_verified_sha"] = "0" * 40
         mutated["components"][0]["evidence_run_refs"] = [{"repository": "owner/repo", "workflow": "ci.yml", "run_id": 1, "run_attempt": 1}]
+        mutated["components"][0]["required_evidence_kinds"] = ["TEST_STABILITY"]
         mutated["components"][0]["verification_attestation"] = {"api_verified": True, "artifact_digests_verified": True, "checked_at": "2026-12-23T00:00:00Z", "verifier_workflow_run": "owner/repo/actions/runs/1"}
         if not validate(mutated, schema):
             errors.append("self-test failed: VERIFIED was accepted while API verifier is disabled")
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            return 1
         print("PASS: schema and semantic negative self-tests")
         return 0
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
     print("PASS: DELIVERY_REGISTRY.json matches Draft 2020-12 schema and semantic invariants")
-    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; evidence_records={len(evidence)}")
+    print(f"repositories={len(document['repository_inventory'])}; plans={len(document['repository_delivery_plans'])}; evidence_records={len(document.get("evidence_records", []))}")
     return 0
 
 
