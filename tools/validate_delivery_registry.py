@@ -46,9 +46,11 @@ def record_meets_minimum(record: dict) -> bool:
         return all(x == "PASS" for x in outcomes) and flaky == 0.0 and abs(float(m.get("flaky_rate_pct", -1)) - flaky) < 0.000001
     if kind == "FUZZING":
         minimum_seconds = 1800 if m.get("run_mode") == "PR" else 14400
-        property_counts = {x.get("invariant_id"): x.get("generated_cases", 0) for x in m.get("property_tests", [])}
+        property_tests = m.get("property_tests", [])
+        property_ids = [x.get("invariant_id") for x in property_tests]
+        property_counts = {x.get("invariant_id"): x.get("generated_cases", 0) for x in property_tests}
         changed = set(m.get("changed_invariant_ids", []))
-        property_ok = set(property_counts) == changed and all(property_counts.get(x, 0) >= 10000 for x in changed)
+        property_ok = len(property_ids) == len(set(property_ids)) and set(property_counts) == changed and all(property_counts.get(x, 0) >= 10000 for x in changed)
         return m.get("duration_seconds", 0) >= minimum_seconds and m.get("generated_cases", 0) >= 0 and property_ok and all(m.get(k, 0) == 0 for k in ("crash_count", "hang_count", "sanitizer_findings", "invariant_violations"))
     if kind == "HARDWARE_QEMU":
         return m.get("boot_attempts", 0) > 0 and m.get("boot_successes", 0) == m.get("boot_attempts") and m.get("panic_count", 0) == 0 and m.get("reset_count", 0) == 0
