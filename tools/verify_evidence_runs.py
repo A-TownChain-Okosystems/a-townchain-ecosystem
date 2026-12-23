@@ -17,6 +17,7 @@ import sys
 import urllib.error
 import urllib.request
 import zipfile
+from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,17 @@ DEFAULT_API = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip(
 
 class VerificationError(RuntimeError):
     """Raised when GitHub evidence cannot be independently verified."""
+
+
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Never forward the GitHub bearer token to a different redirect host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected and urlparse(req.full_url).netloc.lower() != urlparse(newurl).netloc.lower():
+            redirected.remove_header("Authorization")
+            redirected.remove_header("authorization")
+        return redirected
 
 
 class GitHubClient:
@@ -48,7 +60,8 @@ class GitHubClient:
             },
         )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            opener = urllib.request.build_opener(SafeRedirectHandler())
+            with opener.open(request, timeout=self.timeout) as response:
                 return response.read()
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
             raise VerificationError(f"GitHub API request failed for {url}: {exc}") from exc
