@@ -6,6 +6,8 @@ on:
       - "control-plane/DELIVERY_REGISTRY.json"
       - "control-plane/DELIVERY_REGISTRY.schema.json"
       - "tools/validate_delivery_registry.py"
+      - "tools/verify_evidence_runs.py"
+      - "tools/tests/test_verify_evidence_runs.py"
       - ".github/workflows/delivery-registry-validation.yml"
   push:
     branches: [main]
@@ -18,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate-delivery-registry:
@@ -36,3 +39,9 @@ jobs:
         run: python tools/validate_delivery_registry.py
       - name: Verify invalid examples are rejected
         run: python tools/validate_delivery_registry.py --self-test
+      - name: Test GitHub evidence verifier
+        run: python -m unittest tools.tests.test_verify_evidence_runs -v
+      - name: Resolve workflow runs and verify artifact digests (read-only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/verify_evidence_runs.py
