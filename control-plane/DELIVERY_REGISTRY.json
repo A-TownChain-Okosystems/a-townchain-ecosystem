@@ -7420,7 +7420,10 @@
     "required_artifact_digest": "sha256",
     "exact_sha_required": true,
     "verification_attestation_required": true,
-    "api_verifier_enabled": false
+    "api_verifier_enabled": false,
+    "require_binding_manifest": true,
+    "require_attempt_binding": true,
+    "require_commit_tree_api_check": true
   },
   "evidence_records": []
 }
