@@ -61,6 +61,11 @@ def record_meets_minimum(record: dict) -> bool:
     return False
 
 
+def qemu_firmware_modes_complete(records: list[dict]) -> bool:
+    modes = {r.get("measurement", {}).get("firmware_mode") for r in records if r.get("kind") == "HARDWARE_QEMU"}
+    return modes == {"BIOS", "UEFI"}
+
+
 def validate(document: object, schema: dict) -> list[str]:
     errors: list[str] = []
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -175,8 +180,7 @@ def validate(document: object, schema: dict) -> list[str]:
             if len(fingerprints) < 2:
                 errors.append(f"{path}: HARDWARE_PHYSICAL requires two distinct platform fingerprints")
         if "HARDWARE_QEMU" in required:
-            firmware_modes = {r.get("measurement", {}).get("firmware_mode") for r in resolved if r.get("kind") == "HARDWARE_QEMU"}
-            if firmware_modes != {"BIOS", "UEFI"}:
+            if not qemu_firmware_modes_complete(resolved):
                 errors.append(f"{path}: HARDWARE_QEMU requires separate BIOS and UEFI evidence")
         expected_sha = value.get("last_verified_sha")
         if not isinstance(expected_sha, str) or not SHA1_RE.fullmatch(expected_sha):
@@ -238,6 +242,25 @@ def main() -> int:
         mutated["components"][0]["verification_attestation"] = {"api_verified": True, "artifact_digests_verified": True, "checked_at": "2026-12-23T00:00:00Z", "verifier_workflow_run": "owner/repo/actions/runs/1"}
         if not validate(mutated, schema):
             errors.append("self-test failed: VERIFIED was accepted while API verifier is disabled")
+        stable_sample = {
+            "kind": "TEST_STABILITY",
+            "source": {"commit_sha": "a" * 40},
+            "run": {"conclusion": "success"},
+            "measurement": {
+                "execution_count": 20,
+                "outcomes": ["PASS"] * 20,
+                "flaky_rate_pct": 0.0,
+            },
+        }
+        if not record_meets_minimum(stable_sample):
+            errors.append("self-test failed: stable 20/20 test sample was rejected")
+        stable_sample["measurement"]["quarantine"] = {"reason": "quarantined"}
+        if record_meets_minimum(stable_sample):
+            errors.append("self-test failed: quarantined test was accepted as PASS")
+        bios_only = [{"kind": "HARDWARE_QEMU", "measurement": {"firmware_mode": "BIOS"}}]
+        bios_uefi = bios_only + [{"kind": "HARDWARE_QEMU", "measurement": {"firmware_mode": "UEFI"}}]
+        if qemu_firmware_modes_complete(bios_only) or not qemu_firmware_modes_complete(bios_uefi):
+            errors.append("self-test failed: QEMU BIOS/UEFI separation is not enforced")
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
