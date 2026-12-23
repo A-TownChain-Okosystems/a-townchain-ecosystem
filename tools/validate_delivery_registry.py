@@ -7,7 +7,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -38,6 +38,8 @@ def record_meets_minimum(record: dict) -> bool:
     if run.get("conclusion") != "success" or record.get("source", {}).get("commit_sha") != run.get("tested_sha"):
         return False
     if kind == "TEST_STABILITY":
+        if m.get("quarantine"):
+            return False
         outcomes = m.get("outcomes", [])
         if len(outcomes) < 20 or m.get("execution_count") != len(outcomes):
             return False
@@ -145,7 +147,7 @@ def validate(document: object, schema: dict) -> list[str]:
                 expiry = datetime.fromisoformat(quarantine["expires_at"].replace("Z", "+00:00"))
                 created = datetime.fromisoformat(quarantine["created_at"].replace("Z", "+00:00"))
                 produced = datetime.fromisoformat(record["produced_at"].replace("Z", "+00:00"))
-                if expiry <= produced or expiry <= created:
+                if expiry <= produced or expiry <= created or expiry <= datetime.now(timezone.utc):
                     errors.append(f"{path}: quarantine is expired or has invalid time ordering")
             except (KeyError, ValueError, TypeError):
                 errors.append(f"{path}: quarantine timestamps are invalid")
@@ -172,6 +174,10 @@ def validate(document: object, schema: dict) -> list[str]:
             fingerprints = {r.get("measurement", {}).get("hardware_fingerprint_sha256") for r in resolved if r.get("kind") == "HARDWARE_PHYSICAL"}
             if len(fingerprints) < 2:
                 errors.append(f"{path}: HARDWARE_PHYSICAL requires two distinct platform fingerprints")
+        if "HARDWARE_QEMU" in required:
+            firmware_modes = {r.get("measurement", {}).get("firmware_mode") for r in resolved if r.get("kind") == "HARDWARE_QEMU"}
+            if firmware_modes != {"BIOS", "UEFI"}:
+                errors.append(f"{path}: HARDWARE_QEMU requires separate BIOS and UEFI evidence")
         expected_sha = value.get("last_verified_sha")
         if not isinstance(expected_sha, str) or not SHA1_RE.fullmatch(expected_sha):
             errors.append(f"{path}: VERIFIED requires a valid last_verified_sha")
