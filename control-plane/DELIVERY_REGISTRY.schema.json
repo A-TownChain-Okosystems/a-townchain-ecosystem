@@ -267,6 +267,13 @@
               }
             },
             "additionalProperties": false
+          },
+          "last_verified_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{40}$"
           }
         },
         "additionalProperties": true
@@ -363,6 +370,51 @@
               "$ref": "#/$defs/runRef"
             },
             "uniqueItems": true
+          },
+          "last_verified_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{40}$"
+          },
+          "required_evidence_kinds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "TEST_STABILITY",
+                "FUZZING",
+                "HARDWARE_QEMU",
+                "HARDWARE_PHYSICAL"
+              ]
+            }
+          },
+          "verification_attestation": {
+            "type": "object",
+            "required": [
+              "api_verified",
+              "artifact_digests_verified",
+              "checked_at",
+              "verifier_workflow_run"
+            ],
+            "properties": {
+              "api_verified": {
+                "const": true
+              },
+              "artifact_digests_verified": {
+                "const": true
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "verifier_workflow_run": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": true
