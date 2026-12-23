@@ -22,11 +22,13 @@
     "todos",
     "repository_inventory",
     "repository_delivery_plans",
-    "repository_census"
+    "repository_census",
+    "evidence_contract",
+    "evidence_records"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "registry_id": {
       "const": "ATC-DELIVERY-SSOT"
@@ -210,6 +212,61 @@
               "ACTIVE",
               "ARCHIVED"
             ]
+          },
+          "verification_level": {
+            "enum": [
+              "PLANNED",
+              "IMPLEMENTED",
+              "TESTED",
+              "CI_VERIFIED",
+              "E2E_VERIFIED",
+              "VERIFIED"
+            ]
+          },
+          "evidence_run_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/runRef"
+            },
+            "uniqueItems": true
+          },
+          "required_evidence_kinds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "TEST_STABILITY",
+                "FUZZING",
+                "HARDWARE_QEMU",
+                "HARDWARE_PHYSICAL"
+              ]
+            }
+          },
+          "verification_attestation": {
+            "type": "object",
+            "required": [
+              "api_verified",
+              "artifact_digests_verified",
+              "checked_at",
+              "verifier_workflow_run"
+            ],
+            "properties": {
+              "api_verified": {
+                "const": true
+              },
+              "artifact_digests_verified": {
+                "const": true
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "verifier_workflow_run": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": true
@@ -257,6 +314,12 @@
         }
       },
       "additionalProperties": true
+    },
+    "evidence_contract": {
+      "$ref": "#/$defs/evidenceContract"
+    },
+    "evidence_records": {
+      "$ref": "#/$defs/evidenceRecords"
     }
   },
   "$defs": {
@@ -283,9 +346,631 @@
               "P2",
               "P3"
             ]
+          },
+          "verification_level": {
+            "enum": [
+              "PLANNED",
+              "IMPLEMENTED",
+              "TESTED",
+              "CI_VERIFIED",
+              "E2E_VERIFIED",
+              "VERIFIED"
+            ]
+          },
+          "evidence_run_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/runRef"
+            },
+            "uniqueItems": true
           }
         },
         "additionalProperties": true
+      }
+    },
+    "runRef": {
+      "type": "object",
+      "required": [
+        "repository",
+        "workflow",
+        "run_id",
+        "run_attempt"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "workflow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceContract": {
+      "type": "object",
+      "required": [
+        "contract_id",
+        "contract_version",
+        "run_ledger_standard",
+        "enforcement_mode",
+        "required_artifact_digest",
+        "exact_sha_required",
+        "verification_attestation_required"
+      ],
+      "properties": {
+        "contract_id": {
+          "const": "ATC-EVIDENCE-CONTRACT-001"
+        },
+        "contract_version": {
+          "const": "1.0.0"
+        },
+        "run_ledger_standard": {
+          "const": "ATC-EVIDENCE-RUN-LEDGER-001"
+        },
+        "enforcement_mode": {
+          "const": "STRICT"
+        },
+        "required_artifact_digest": {
+          "const": "sha256"
+        },
+        "exact_sha_required": {
+          "const": true
+        },
+        "verification_attestation_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceArtifact": {
+      "type": "object",
+      "required": [
+        "artifact_id",
+        "name",
+        "sha256"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "required": [
+        "kind",
+        "owner",
+        "source",
+        "run",
+        "artifacts",
+        "measurement",
+        "produced_at"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "TEST_STABILITY",
+            "FUZZING",
+            "HARDWARE_QEMU",
+            "HARDWARE_PHYSICAL"
+          ]
+        },
+        "owner": {
+          "type": "object",
+          "required": [
+            "repository",
+            "component_id"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[^/]+/[^/]+$"
+            },
+            "component_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "commit_sha",
+            "tree_sha"
+          ],
+          "properties": {
+            "commit_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "tree_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "head_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "merge_commit_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "run": {
+          "type": "object",
+          "required": [
+            "repository",
+            "workflow",
+            "run_id",
+            "run_attempt",
+            "tested_sha",
+            "conclusion"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[^/]+/[^/]+$"
+            },
+            "workflow": {
+              "type": "string",
+              "minLength": 1
+            },
+            "workflow_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "workflow_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "run_attempt": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "tested_sha": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{40}$"
+            },
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conclusion": {
+              "enum": [
+                "success",
+                "failure",
+                "cancelled",
+                "timed_out",
+                "skipped",
+                "action_required"
+              ]
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "completed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidenceArtifact"
+          }
+        },
+        "measurement": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "produced_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "$ref": "#/$defs/runRef"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TEST_STABILITY"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement": {
+                "type": "object",
+                "required": [
+                  "test_id",
+                  "test_fingerprint_sha256",
+                  "execution_count",
+                  "outcomes",
+                  "flaky_rate_pct",
+                  "environment_digest"
+                ],
+                "properties": {
+                  "test_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "test_fingerprint_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "execution_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "outcomes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "enum": [
+                        "PASS",
+                        "FAIL",
+                        "TIMEOUT",
+                        "CRASH"
+                      ]
+                    }
+                  },
+                  "flaky_rate_pct": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "environment_digest": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "seed_manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "FUZZING"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement": {
+                "type": "object",
+                "required": [
+                  "target_id",
+                  "harness_path",
+                  "fuzzer_name",
+                  "fuzzer_version",
+                  "run_mode",
+                  "duration_seconds",
+                  "generated_cases",
+                  "seed",
+                  "seed_manifest_sha256",
+                  "corpus_version",
+                  "corpus_sha256",
+                  "crash_count",
+                  "hang_count",
+                  "sanitizer_findings",
+                  "invariant_violations"
+                ],
+                "properties": {
+                  "target_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "harness_path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fuzzer_name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fuzzer_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "run_mode": {
+                    "enum": [
+                      "PR",
+                      "NIGHTLY"
+                    ]
+                  },
+                  "duration_seconds": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "generated_cases": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "seed": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "seed_manifest_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "corpus_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "corpus_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "crash_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "hang_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sanitizer_findings": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "invariant_violations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "coverage_summary": {
+                    "type": "object"
+                  },
+                  "reproducer_artifacts": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/evidenceArtifact"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "HARDWARE_QEMU"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement": {
+                "type": "object",
+                "required": [
+                  "profile_id",
+                  "architecture",
+                  "cpu_vendor",
+                  "cpu_model",
+                  "machine_type",
+                  "firmware_mode",
+                  "qemu_version",
+                  "device_topology_digest",
+                  "boot_attempts",
+                  "boot_successes",
+                  "panic_count",
+                  "reset_count"
+                ],
+                "properties": {
+                  "profile_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "architecture": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cpu_vendor": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cpu_model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "machine_type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "firmware_mode": {
+                    "enum": [
+                      "BIOS",
+                      "UEFI"
+                    ]
+                  },
+                  "qemu_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "device_topology_digest": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "boot_attempts": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "boot_successes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "panic_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reset_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "stress_duration_seconds": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "HARDWARE_PHYSICAL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "measurement": {
+                "type": "object",
+                "required": [
+                  "platform_id",
+                  "hardware_fingerprint_sha256",
+                  "platform_model",
+                  "motherboard_model",
+                  "cpu_model",
+                  "firmware_version",
+                  "ram_configuration",
+                  "cold_boot_attempts",
+                  "cold_boot_successes",
+                  "stress_duration_seconds",
+                  "kernel_panic_count",
+                  "data_integrity_error_count"
+                ],
+                "properties": {
+                  "platform_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "hardware_fingerprint_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "platform_model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "motherboard_model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cpu_model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "firmware_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ram_configuration": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cold_boot_attempts": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "cold_boot_successes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "stress_duration_seconds": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kernel_panic_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "data_integrity_error_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "evidenceRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceRecord"
       }
     }
   }
