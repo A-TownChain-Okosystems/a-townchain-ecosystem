@@ -493,7 +493,8 @@
       "required": [
         "artifact_id",
         "name",
-        "sha256"
+        "sha256",
+        "binding_manifest_path"
       ],
       "properties": {
         "artifact_id": {
@@ -511,6 +512,10 @@
         "url": {
           "type": "string",
           "format": "uri"
+        },
+        "binding_manifest_path": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": false
