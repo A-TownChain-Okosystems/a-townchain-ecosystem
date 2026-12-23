@@ -109,8 +109,10 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
     repository = run.get("repository") or {}
     _require(repository.get("full_name", "").lower() == repo.lower(),
              "workflow run belongs to a different repository")
-    _require(run.get("head_sha", "").lower() == tested_sha.lower(),
-             "GitHub workflow run head_sha differs from tested_sha")
+    run_head_sha = run.get("head_sha", "").lower()
+    if run_ref.get("event") != "pull_request":
+        _require(run_head_sha == tested_sha.lower(),
+                 "GitHub workflow run head_sha differs from tested_sha")
     _require(run.get("conclusion") == "success", "GitHub workflow run conclusion is not success")
     _require(run_ref.get("conclusion") == "success", "declared run conclusion is not success")
     if run_ref.get("event"):
@@ -121,27 +123,27 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         _require(run.get("head_branch") == declared_ref.removeprefix("refs/heads/"),
                  "GitHub workflow branch differs from declared ref")
     if event == "pull_request":
-        _require(SHA1_RE.fullmatch(str(source.get("head_sha", ""))) is not None,
+        head_sha = source.get("head_sha", "")
+        base_sha = source.get("base_sha", "")
+        _require(SHA1_RE.fullmatch(str(head_sha)) is not None,
                  "pull_request evidence requires source.head_sha")
+        _require(SHA1_RE.fullmatch(str(base_sha)) is not None,
+                 "pull_request evidence requires source.base_sha")
+        _require(run_head_sha == head_sha.lower(),
+                 "GitHub workflow run head_sha differs from source.head_sha")
         pull_requests = run.get("pull_requests") or []
         _require(len(pull_requests) == 1, "PR evidence must resolve to exactly one associated pull request")
-        matched = False
-        for pr_ref in pull_requests:
-            number = pr_ref.get("number")
-            _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
-            _require(declared_ref == f"refs/pull/{number}/merge", "PR workflow ref is not the expected synthetic merge ref")
-            pr = client.get_json(f"{base}/pulls/{number}")
-            actual_head = (pr.get("head") or {}).get("sha", "").lower()
-            actual_merge = (pr.get("merge_commit_sha") or "").lower()
-            _require(actual_head == source["head_sha"].lower(),
-                     "PR head SHA differs from evidence source.head_sha")
-            if source.get("merge_commit_sha"):
-                _require(actual_merge == source["merge_commit_sha"].lower(),
-                         "PR merge commit SHA differs from evidence source.merge_commit_sha")
-            _require(tested_sha.lower() in {actual_head, actual_merge},
-                     "tested_sha is neither the PR head nor the GitHub merge commit SHA")
-            matched = True
-        _require(matched, "PR source identity could not be matched against GitHub")
+        number = pull_requests[0].get("number")
+        _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
+        _require(declared_ref == f"refs/pull/{number}/merge",
+                 "PR workflow ref is not the expected synthetic merge ref")
+        if tested_sha.lower() != head_sha.lower():
+            _require(source.get("merge_commit_sha", "").lower() == tested_sha.lower(),
+                     "synthetic tested_sha must be recorded as source.merge_commit_sha")
+            merge_commit = client.get_json(f"{base}/commits/{tested_sha}")
+            parents = [p.get("sha", "").lower() for p in merge_commit.get("parents", [])]
+            _require(len(parents) == 2 and set(parents) == {base_sha.lower(), head_sha.lower()},
+                     "synthetic merge commit parents do not match source.base_sha and source.head_sha")
 
     artifacts = record.get("artifacts")
     _require(isinstance(artifacts, list) and len(artifacts) > 0,
@@ -162,8 +164,8 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         _require(metadata.get("expired") is False, "GitHub artifact is expired")
         workflow_run = metadata.get("workflow_run") or {}
         _require(workflow_run.get("id") == run_id, "artifact belongs to a different workflow run")
-        _require(workflow_run.get("head_sha", "").lower() == tested_sha.lower(),
-                 "artifact workflow_run head SHA differs from tested_sha")
+        _require(workflow_run.get("head_sha", "").lower() == run_head_sha,
+                 "artifact workflow_run head SHA differs from GitHub run head_sha")
         api_digest = metadata.get("digest")
         _require(isinstance(api_digest, str) and api_digest.startswith("sha256:"),
                  "GitHub artifact API does not expose a SHA-256 digest")
