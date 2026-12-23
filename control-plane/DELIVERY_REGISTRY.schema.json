@@ -458,7 +458,10 @@
         "required_artifact_digest",
         "exact_sha_required",
         "verification_attestation_required",
-        "api_verifier_enabled"
+        "api_verifier_enabled",
+        "require_binding_manifest",
+        "require_attempt_binding",
+        "require_commit_tree_api_check"
       ],
       "properties": {
         "contract_id": {
@@ -484,6 +487,15 @@
         },
         "api_verifier_enabled": {
           "type": "boolean"
+        },
+        "require_binding_manifest": {
+          "const": true
+        },
+        "require_attempt_binding": {
+          "const": true
+        },
+        "require_commit_tree_api_check": {
+          "const": true
         }
       },
       "additionalProperties": false
