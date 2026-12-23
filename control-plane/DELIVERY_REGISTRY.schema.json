@@ -609,7 +609,7 @@
             "workflow_path": {
               "type": "string",
               "minLength": 1,
-              "pattern": "^\\\\.github/workflows/.+\\\\.ya?ml$"
+              "pattern": "^\\.github/workflows/.+\\.ya?ml$"
             },
             "run_id": {
               "type": "integer",
