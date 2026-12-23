@@ -15,6 +15,8 @@ on:
       - "control-plane/DELIVERY_REGISTRY.json"
       - "control-plane/DELIVERY_REGISTRY.schema.json"
       - "tools/validate_delivery_registry.py"
+      - "tools/verify_evidence_runs.py"
+      - "tools/tests/test_verify_evidence_runs.py"
       - ".github/workflows/delivery-registry-validation.yml"
   workflow_dispatch:
 
