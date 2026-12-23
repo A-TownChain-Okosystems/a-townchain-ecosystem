@@ -122,6 +122,15 @@ class EvidenceVerifierTests(unittest.TestCase):
         with self.assertRaisesRegex(VerificationError, "PR head SHA"):
             verify_record(record, FakeGitHub(run=run))
 
+    def test_pull_request_wrong_ref_fails(self):
+        record = fixture()
+        record["source"]["head_sha"] = "c" * 40
+        record["run"]["event"] = "pull_request"
+        record["run"]["ref"] = "refs/pull/8/merge"
+        run = FakeGitHub().run | {"pull_requests": [{"number": 7}]}
+        with self.assertRaisesRegex(VerificationError, "synthetic merge ref"):
+            verify_record(record, FakeGitHub(run=run))
+
 
 if __name__ == "__main__":
     unittest.main()
