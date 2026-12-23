@@ -7419,7 +7419,8 @@
     "enforcement_mode": "STRICT",
     "required_artifact_digest": "sha256",
     "exact_sha_required": true,
-    "verification_attestation_required": true
+    "verification_attestation_required": true,
+    "api_verifier_enabled": false
   },
   "evidence_records": []
 }
