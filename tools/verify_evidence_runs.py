@@ -124,11 +124,12 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         _require(SHA1_RE.fullmatch(str(source.get("head_sha", ""))) is not None,
                  "pull_request evidence requires source.head_sha")
         pull_requests = run.get("pull_requests") or []
-        _require(bool(pull_requests), "PR evidence has no associated pull request in GitHub run metadata")
+        _require(len(pull_requests) == 1, "PR evidence must resolve to exactly one associated pull request")
         matched = False
         for pr_ref in pull_requests:
             number = pr_ref.get("number")
             _require(isinstance(number, int) and number > 0, "workflow PR reference has no valid number")
+            _require(declared_ref == f"refs/pull/{number}/merge", "PR workflow ref is not the expected synthetic merge ref")
             pr = client.get_json(f"{base}/pulls/{number}")
             actual_head = (pr.get("head") or {}).get("sha", "").lower()
             actual_merge = (pr.get("merge_commit_sha") or "").lower()
