@@ -170,6 +170,14 @@ def validate(document: object, schema: dict) -> list[str]:
             fingerprints = {r.get("measurement", {}).get("hardware_fingerprint_sha256") for r in resolved if r.get("kind") == "HARDWARE_PHYSICAL"}
             if len(fingerprints) < 2:
                 errors.append(f"{path}: HARDWARE_PHYSICAL requires two distinct platform fingerprints")
+        expected_sha = value.get("last_verified_sha")
+        if not isinstance(expected_sha, str) or not SHA1_RE.fullmatch(expected_sha):
+            errors.append(f"{path}: VERIFIED requires a valid last_verified_sha")
+        elif any(r.get("source", {}).get("commit_sha") != expected_sha for r in resolved):
+            errors.append(f"{path}: referenced evidence is stale or not bound to last_verified_sha")
+        owner_repo = value.get("owner_repo") or value.get("repository") or value.get("canonical_repo")
+        if owner_repo and any(r.get("owner", {}).get("repository") != owner_repo for r in resolved):
+            errors.append(f"{path}: evidence owner repository does not match delivery record owner")
         if any(not record_meets_minimum(r) for r in resolved):
             errors.append(f"{path}: one or more referenced evidence records fail acceptance thresholds")
     return errors
