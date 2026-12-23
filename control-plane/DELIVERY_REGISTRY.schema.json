@@ -584,9 +584,13 @@
           "required": [
             "repository",
             "workflow",
+            "workflow_id",
+            "workflow_path",
             "run_id",
             "run_attempt",
             "tested_sha",
+            "ref",
+            "event",
             "conclusion"
           ],
           "properties": {
@@ -604,7 +608,8 @@
             },
             "workflow_path": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "pattern": "^\\\\.github/workflows/.+\\\\.ya?ml$"
             },
             "run_id": {
               "type": "integer",
@@ -1104,6 +1109,34 @@
                   }
                 },
                 "additionalProperties": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "run": {
+                "properties": {
+                  "event": {
+                    "const": "pull_request"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              }
+            },
+            "required": [
+              "run"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "required": [
+                  "head_sha"
+                ]
               }
             }
           }
