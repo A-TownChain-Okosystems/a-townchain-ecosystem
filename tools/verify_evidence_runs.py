@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -158,8 +160,11 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         artifact_id = item.get("artifact_id")
         expected_name = item.get("name")
         expected_sha = item.get("sha256")
+        manifest_path = item.get("binding_manifest_path")
         _require(isinstance(artifact_id, int) and artifact_id > 0, "artifact_id is invalid")
         _require(isinstance(expected_name, str) and expected_name, "artifact name is missing")
+        _require(isinstance(manifest_path, str) and manifest_path and not manifest_path.startswith("/") and ".." not in manifest_path.split("/"),
+                 "artifact binding_manifest_path is missing or unsafe")
         _require(isinstance(expected_sha, str) and SHA256_RE.fullmatch(expected_sha) is not None,
                  "artifact SHA-256 is missing or malformed")
 
@@ -182,6 +187,37 @@ def verify_record(record: dict[str, Any], client: GitHubClient) -> list[str]:
         actual_sha = hashlib.sha256(archive).hexdigest()
         _require(actual_sha == expected_sha.lower(),
                  "downloaded artifact ZIP SHA-256 differs from evidence and GitHub API digest")
+        try:
+            with zipfile.ZipFile(io.BytesIO(archive)) as archive_zip:
+                _require(manifest_path in archive_zip.namelist(),
+                         "artifact binding manifest is missing from ZIP")
+                manifest_info = archive_zip.getinfo(manifest_path)
+                _require(manifest_info.file_size <= 1024 * 1024,
+                         "artifact binding manifest exceeds the 1 MiB limit")
+                manifest = json.loads(archive_zip.read(manifest_path))
+        except (zipfile.BadZipFile, KeyError, json.JSONDecodeError) as exc:
+            raise VerificationError(f"artifact binding manifest cannot be read: {exc}") from exc
+        _require(isinstance(manifest, dict), "artifact binding manifest must be a JSON object")
+        expected_manifest = {
+            "manifest_version": "1.0.0",
+            "repository": repo,
+            "workflow_id": workflow_id,
+            "workflow_path": workflow_path,
+            "run_id": run_id,
+            "run_attempt": attempt,
+            "tested_sha": tested_sha,
+            "source_commit_sha": source.get("commit_sha"),
+            "source_tree_sha": source.get("tree_sha"),
+        }
+        if event == "pull_request":
+            expected_manifest.update({
+                "source_head_sha": source.get("head_sha"),
+                "source_base_sha": source.get("base_sha"),
+                "source_merge_commit_sha": source.get("merge_commit_sha"),
+            })
+        for field, expected_value in expected_manifest.items():
+            _require(manifest.get(field) == expected_value,
+                     f"artifact binding manifest field {field} does not match the evidence record")
         verified.append(f"{artifact_id}:{actual_sha}")
     return verified
 
