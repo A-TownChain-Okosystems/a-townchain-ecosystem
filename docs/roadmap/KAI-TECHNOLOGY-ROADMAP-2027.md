@@ -139,7 +139,7 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 
 - **Target:** Q2
 - **Owner:** `globus-os`
-- **Dependencies:** M03; DMA lifecycle; interrupt and block-I/O contracts.
+- **Dependencies:** **HARD BLOCKER: M01, M02 and M03 must all reach their applicable acceptance gates**; DMA lifecycle; interrupt and block-I/O contracts.
 - **Acceptance criteria:**
   1. NVMe controller initialization validates capabilities and resource bounds.
   2. Queue and DMA memory lifetimes are explicit and safely torn down.
@@ -180,7 +180,7 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 
 - **Target:** Q3
 - **Owner:** `a-townchain`
-- **Dependencies:** M06; approved transaction/signature/amount contracts; node and persistence readiness.
+- **Dependencies:** **HARD BLOCKER: M06** for native ATCLang contract execution; approved transaction/signature/amount contracts; node and persistence readiness. Blockchain RPC, mempool and consensus tests may proceed earlier using versioned bytecode fixtures and a VM conformance harness, but this does not satisfy native-contract E2E.
 - **Acceptance criteria:**
   1. A signed wallet/SDK transaction is submitted through the public node interface.
   2. Mempool validation, block production/validation and consensus are exercised.
@@ -195,7 +195,7 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 
 - **Target:** Q2–Q3
 - **Owner:** `aurora-ai`
-- **Dependencies:** native Rust training architecture; dataset provenance; approved GPU/cloud budget and adapter contract.
+- **Dependencies:** native Rust training architecture; dataset provenance; approved GPU/cloud budget and adapter contract. This is an independently schedulable workstream and does not block the OS/VM critical path.
 - **Acceptance criteria:**
   1. The native Rust training architecture remains the training SSOT.
   2. External GPU/Hub services are adapters for compute, datasets or artifact transfer, not a second trainer authority.
@@ -209,7 +209,7 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 
 - **Target:** Q3–Q4
 - **Owner:** `aurora-ai`
-- **Dependencies:** M08; model architecture and tokenizer freeze; evaluation dataset governance.
+- **Dependencies:** **HARD BLOCKER: M08 training pipeline acceptance**; model architecture and tokenizer freeze; evaluation dataset governance. No full model-validation claim before checkpoint provenance, resume and evaluation gates pass.
 - **Acceptance criteria:**
   1. The trained artifact matches the approved Aurora architecture and parameter target.
   2. Tokenizer/model compatibility and checkpoint integrity are validated.
@@ -224,19 +224,21 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 - **Target:** Q3
 - **Owner:** `genesis-engine` and `genesis-franchise-factory`
 - **Dependencies:** stable runtime interfaces, asset/project formats and authorized service boundaries.
-- **Acceptance criteria:**
+- **Scope split:** M10-Core is the Q3 integration gate; content-pipeline extensions and production feature expansion are optional follow-on scope and must not displace OS/VM stabilization.
+- **Acceptance criteria (M10-Core):**
   1. Genesis Engine remains the runtime SSOT; GFF remains the production factory SSOT.
   2. Integration uses versioned interfaces and does not create a duplicate engine runtime.
-  3. A representative project can be created, built, executed and validated.
-  4. GFF workflows produce traceable outputs with deterministic inputs and recorded provenance.
+  3. One minimal representative project can be created, built, executed and validated.
+  4. GFF can consume and emit the agreed core interchange artifacts with traceable provenance.
   5. Failure handling and rollback are tested at integration boundaries.
+- **Deferred optional scope:** expanded content pipelines, editor/authoring enhancements, large-scale asset automation and nonessential production features.
 - **Evidence:** source SHAs, interface versions, build/test results and reproducible workflow artifacts.
 
 ### M11 — KAI distribution and installer
 
 - **Target:** Q4
 - **Owner:** distribution/build repository and `globus-os` source owners
-- **Dependencies:** M01–M05; stable boot chain, storage and supported hardware profile.
+- **Dependencies:** **HARD BLOCKER: M01–M05**; stable boot chain, storage and supported hardware profile. Installer packaging can be prototyped earlier against emulators, but HCL/release acceptance cannot pass before these gates.
 - **Acceptance criteria:**
   1. Installer/build output is reproducible from pinned source revisions.
   2. Installation and upgrade paths validate target compatibility and preserve user data according to the approved contract.
@@ -263,7 +265,40 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 
 ## 5. Dependency sequence
 
-The milestones are not a single serial project plan. Parallel work is permitted where ownership and interfaces are independent. The principal dependency chain is:
+The milestones are not a single serial project plan. Parallel work is permitted where ownership and interfaces are independent, but explicit hard gates control downstream acceptance. A prototype may use mocks or emulators without promoting the dependent milestone to complete.
+
+### 5.1 Critical-path rules
+
+- **OS/storage critical path:** M01 → M02 and M03 → M04 → storage-backed ATCFS/permission integration. M01–M03 are hard blockers for M04. M01–M05 are hard blockers for M11 installer/HCL release acceptance.
+- **Compiler/chain critical path:** approved bytecode contract → M06 → M07 for native ATCLang contract execution. Before M06 closes, chain engineering may use versioned bytecode fixtures and a canonical-VM conformance harness to test node, mempool and consensus boundaries independently.
+- **AI critical path:** M08 → M09. M08 is a hard blocker for model validation; pipeline scaffolding alone does not count as a trained model.
+- **Genesis scope gate:** M10-Core is limited to the minimal runtime/factory integration contract. Content-pipeline expansion is deferred optional scope.
+
+### 5.2 Dependency and risk matrix
+
+| Milestone | Hard predecessor / blocker | Fallback while blocked | Primary risk | Required exit artifact |
+|---|---|---|---|---|
+| M01 | Mapper contract and physical-range semantics | Host-side mapper model for contract tests only | Unsafe mapping lifetime / rollback | Mapping lifecycle test report + exact SHA |
+| M02 | M01 | QEMU interrupt-controller model; no hardware claim | SMP races, lost IRQ, TLB timeout | QEMU SMP/IRQ stress logs + shootdown ACK report |
+| M03 | M01, M02 | PCI config-space fixtures and DMA/IOMMU mocks | BAR collision, DMA ownership, isolation gap | PCI/BAR/DMA fuzz and regression report; IOMMU residual statement |
+| M04 | M01–M03 | NVMe emulator and block-device contract tests | Queue/DMA lifetime, recovery | Read/write, reset and restart-recovery report |
+| M05 | Stable syscall, IPC, memory and capability contracts | User/kernel boundary tests with mock devices | Privilege escalation / ABI break | ABI compatibility and negative-authorization test report |
+| M06 | Approved standards/bytecode contract | Golden bytecode fixtures and independent VM conformance tests | Compiler/VM semantic drift | Compiler-to-canonical-VM golden-vector report |
+| M07 | M06 for native contracts; chain/node interfaces | Fixture-driven RPC, mempool and consensus tests | Consensus/state divergence; unresolved protocol decisions | Multi-node E2E transaction and recovery bundle |
+| M08 | Native trainer, data provenance, authorized compute | CPU smoke run / synthetic data pipeline test | Compute availability, data quality, instability | Reproducible pipeline manifest + checkpoint integrity report |
+| M09 | M08 | Small-scale evaluation harness and pre-registered eval plan | Late convergence or quality failure | 25/50/100% checkpoint decision records + final evaluation report |
+| M10 | Versioned runtime and factory interfaces | Contract fixtures and minimal sample project | Scope expansion / competing runtime | Minimal integration artifact + provenance and rollback tests |
+| M11 | M01–M05; boot and storage readiness | Installer prototype in QEMU only | Hardware incompatibility / data loss | Install/upgrade/recovery bundle + HCL matrix |
+| M12 | M01–M11 applicable evidence | Report gaps as BLOCKED/RESIDUAL | False readiness from partial CI | Exact-SHA release-gate evidence index |
+
+### 5.3 Parallel execution and capacity controls
+
+- Keep at most **two major delivery workstreams in active implementation** for a small-team execution mode: one critical-path workstream (OS/driver/storage or compiler/VM/chain, selected by current blockers) and one independently testable workstream (Aurora or Genesis core).
+- A third workstream may remain in maintenance, specification, fixtures or CI-only mode; it must not create an unreviewed parallel implementation stream.
+- Reprioritize at each checkpoint using blocker severity, dependency fan-out and available reviewers. Do not equate opening more PRs with increased throughput.
+- Mocks/emulators are interface decoupling tools. They cannot satisfy hardware, IOMMU isolation, persistence, finality or physical recovery acceptance.
+
+The principal dependency chain is:
 
 ```text
 M01 MMIO lifecycle
@@ -294,7 +329,7 @@ M01–M11 evidence and residual disposition
 
 ## 6. Definition of Done and evidence contract
 
-A milestone is not complete because code exists, a PR is open, a local test passes or a single CI workflow is green.
+A milestone is not complete because code exists, a PR is open, a local test passes or a single CI workflow is green. The following quantitative gates are minimum planning thresholds; a stricter standard or component-specific threat model takes precedence.
 
 For each milestone, the owning repository must provide:
 
@@ -306,6 +341,42 @@ For each milestone, the owning repository must provide:
 6. **Security evidence:** threat-relevant review, authorization boundaries and unresolved risks.
 7. **Artifact evidence:** reproducible build metadata and cryptographic digests where artifacts are produced.
 8. **Residual disposition:** explicit `BLOCKED`, `RESIDUAL` or `EXCLUDED` status, reason and accountable owner.
+9. **Build reproducibility:** pinned compiler/toolchain versions, dependency lockfiles, build flags and environment manifest; two clean builds in independent workspaces must produce identical unsigned artifacts or a documented deterministic normalization result.
+10. **Artifact integrity:** SHA-256 digests for release/test artifacts; signed provenance/attestation for release candidates, with signer identity and verification result.
+11. **Test protocol:** machine-readable test manifest containing exact source SHA, toolchain, command, environment, seed, duration, exit status and artifact links.
+12. **Hardware evidence:** named QEMU profile matrix plus a declared physical target matrix. A release-support claim requires at least two distinct physical platform/CPU configurations, each with boot, sustained stress and controlled crash/recovery logs. If hardware is unavailable, record `RESIDUAL`; QEMU does not substitute for physical validation.
+13. **Security evidence:** static analysis and dependency/security scans; property/fuzz tests for parsers, bytecode, VM and protocol boundaries; negative authorization tests; recovery/rollback evidence.
+
+### 6.1 Minimum measurable CI and stability thresholds
+
+| Gate | Minimum threshold | Failure disposition |
+|---|---|---|
+| Required CI | 100% of required checks pass on the exact candidate SHA; no required check silently skipped or neutralized | `BLOCKED` |
+| Flaky tests | 0 known flaky failures in required gates; newly added concurrency-sensitive suites pass 20 consecutive reruns with fixed seeds and recorded environment | `BLOCKED` until stabilized or explicitly quarantined by approved policy |
+| Reproducible build | 2 independent clean builds; identical artifact digest for deterministic targets | `BLOCKED` or documented `RESIDUAL` for inherently nondeterministic outputs |
+| Parser/VM/protocol fuzzing | At least 30 minutes per changed fuzz target in PR validation and 4 hours in scheduled/nightly validation; preserve corpus, seed and crash artifacts | `BLOCKED` for crash, hang, sanitizer finding or unexplained coverage regression |
+| Property tests | At least 10,000 generated cases per changed invariant/property suite, with deterministic seed capture | `BLOCKED` on invariant violation |
+| Recovery | At least 10 consecutive fault-injection/recovery cycles for each critical persistence/rollback path; no data-integrity mismatch | `BLOCKED` |
+| Hardware matrix | QEMU profiles plus at least 2 distinct physical platforms for a hardware-support/release claim; each physical target: 100 cold boots and 24-hour stress run with zero unexplained kernel panic/data corruption | `RESIDUAL` if hardware unavailable; `BLOCKED` on reproducible failure |
+| Performance | Before implementation acceptance, approve a workload-specific baseline and p95/p99 latency, throughput and memory budgets; report at least 30 measured runs with environment and variance | `BLOCKED` if no approved budget or measurement protocol exists |
+
+These are minimum gates, not claims that current CI already runs these durations or that the required hardware is presently available. Component owners must map the gates to actual workflows and identify any infeasible threshold through a reviewed ADR rather than silently waiving it.
+
+### 6.2 Release-gate checklist
+
+A release candidate cannot pass unless all applicable items are checked against the same pinned source revision set:
+
+- [ ] Commit and repository HEAD SHAs recorded for every in-scope component.
+- [ ] Toolchain, dependencies, build flags and environment pinned.
+- [ ] Required unit, integration, property, fuzz, regression and E2E suites pass; rerun/flaky policy satisfied.
+- [ ] Static analysis, dependency audit, secret scan and threat-specific security review pass.
+- [ ] Reproducible build comparison and artifact digest/signature verification attached.
+- [ ] QEMU profile matrix attached; physical HCL evidence attached for every claimed supported target.
+- [ ] Install/upgrade, rollback, crash and recovery tests pass for applicable system components.
+- [ ] Performance baseline and p95/p99 budgets are approved and measured.
+- [ ] P0/P1 blockers closed or formally dispositioned; all remaining risks have owner, impact and mitigation.
+- [ ] E2E and release evidence is indexed in the existing delivery registry; no duplicate status authority is created.
+- [ ] Explicit governance approval recorded. CI green alone does not authorize merge, release or deployment.
 
 Use the existing quality vocabulary consistently:
 
@@ -341,4 +412,5 @@ Use the existing quality vocabulary consistently:
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-12-23 | Added hard dependency gates, dependency/risk/fallback matrix, parallel-workstream capacity controls, measurable CI/security/reproducibility thresholds, release-gate checklist, Aurora checkpoint gates and Genesis Core/deferred-scope split. |
 | 1.0.0 | 2026-12-23 | Initial 2027 annual planning roadmap with quarterly objectives, 12 milestones, dependencies and evidence-based acceptance criteria. |
