@@ -241,7 +241,7 @@ All milestone states below start as `PLANNED`. A quarter is a target window, not
 ### M11 — KAI distribution and installer
 
 - **Target:** Q4
-- **Owner:** distribution/build repository and `globus-os` source owners
+- **Owner:** `a-townchain-os` (installer/build/deployment output) and `globus-os` (canonical OS source owners)
 - **Dependencies:** **HARD BLOCKER: M01–M05**; stable boot chain, storage and supported hardware profile. Installer packaging can be prototyped earlier against emulators, but HCL/release acceptance cannot pass before these gates.
 - **Acceptance criteria:**
   1. Installer/build output is reproducible from pinned source revisions.
@@ -452,3 +452,21 @@ Use the existing quality vocabulary consistently:
 |---|---|---|
 | 1.1.0 | 2026-12-23 | Added hard dependency gates, dependency/risk/fallback matrix, parallel-workstream capacity controls, measurable CI/security/reproducibility thresholds, release-gate checklist, Aurora checkpoint gates and Genesis Core/deferred-scope split. |
 | 1.0.0 | 2026-12-23 | Initial 2027 annual planning roadmap with quarterly objectives, 12 milestones, dependencies and evidence-based acceptance criteria. |
+
+## 8. Delivery Registry bindings
+
+The annual milestone IDs M01-M12 are planning identifiers, not replacements for the existing delivery-registry identifiers. The canonical `control-plane/DELIVERY_REGISTRY.json` records each annual milestone under `annual_milestones` and binds it to existing delivery milestone (`MS-*`), roadmap (`RM-*`), component (`COMP-*`) and repository records. The registry validator rejects missing, duplicate or unresolved bindings.
+
+| Annual milestone | Existing delivery milestone IDs | Existing roadmap IDs | Canonical owner repositories |
+|---|---|---|---|
+| M01–M05 | MS-02 | RM-02 | `globus-os` |
+| M06 | MS-03, MS-04 | RM-04 | `atclang`, `a-townchain` (canonical VM), `atc-standards` (normative contract) |
+| M07 | MS-03 | RM-03 | `a-townchain` |
+| M08–M09 | MS-05 | RM-05 | `aurora-ai` |
+| M10 | MS-05 | RM-05 | `genesis-engine`, `genesis-franchise-factory` |
+| M11 | MS-02 | RM-02 | `a-townchain-os` (distribution output), `globus-os` (source) |
+| M12 | MS-01, MS-05 | RM-01, RM-05 | `a-townchain-ecosystem` (coordination only; component owners retain implementation authority) |
+
+`a-townchain-os` is the installer/build/deployment output. It does not become a second kernel, driver, VM or runtime implementation owner. The canonical GlobusOS and ShivaCore sources remain in `globus-os`.
+
+All annual milestone entries start as `PLANNED`. Status changes require exact-SHA evidence and the existing registry's acceptance and verification policy.
