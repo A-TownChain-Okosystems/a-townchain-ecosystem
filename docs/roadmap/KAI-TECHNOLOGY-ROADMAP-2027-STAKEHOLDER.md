@@ -45,3 +45,7 @@ created: 2026-12-23
 The goal is not to claim that every subsystem will be production-ready by a particular date. The goal is to make progress auditable: defined interfaces, measurable acceptance criteria, traceable artifacts, visible residual risks and independently reproducible test results.
 
 For the detailed architecture, dependency/risk matrix, acceptance thresholds and release gates, see [KAI Technology Roadmap 2027](KAI-TECHNOLOGY-ROADMAP-2027.md).
+
+## Delivery governance
+
+The twelve annual milestones (M01-M12) are planning identifiers. Their status and evidence remain governed exclusively by `control-plane/DELIVERY_REGISTRY.json`, which maps them to the existing MS and RM identifiers. The annual roadmap does not create a second status registry or change canonical implementation ownership. `a-townchain-os` provides installer/build/deployment output; `globus-os` remains the canonical OS and ShivaCore source repository.
