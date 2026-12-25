@@ -56,8 +56,11 @@ class FakeGitHub:
     def get_json(self, path):
         if path.endswith("/actions/workflows/10"):
             return self.workflow
-        if path.endswith("/commits/" + "a" * 40):
-            return self.commit
+        if "/commits/" in path:
+            requested_sha = path.rsplit("/", 1)[-1]
+            if requested_sha == self.commit.get("sha"):
+                return self.commit
+            raise AssertionError(f"unexpected commit SHA: {requested_sha}")
         if path.endswith("/actions/runs/20/attempts/2"):
             return self.run
         if path.endswith("/actions/artifacts/30"):
