@@ -455,7 +455,7 @@ Use the existing quality vocabulary consistently:
 
 ## 8. Delivery Registry bindings
 
-The annual milestone IDs M01-M12 are planning identifiers, not replacements for the existing delivery-registry identifiers. The canonical `control-plane/DELIVERY_REGISTRY.json` records each annual milestone under `annual_milestones` and binds it to existing delivery milestone (`MS-*`), roadmap (`RM-*`), component (`COMP-*`) and repository records. The registry validator rejects missing, duplicate or unresolved bindings.
+The annual milestone IDs M01-M12 are planning identifiers, not replacements for the existing delivery-registry identifiers. Existing MS-01–MS-05 and RM-01–RM-05 are preserved; M11 required a dedicated installer/distribution gate, so MS-06 and RM-06 were added without renumbering or repurposing existing records. The canonical `control-plane/DELIVERY_REGISTRY.json` records each annual milestone under `annual_milestones` and binds it to existing delivery milestone (`MS-*`), roadmap (`RM-*`), component (`COMP-*`) and repository records. The registry validator rejects missing, duplicate or unresolved bindings.
 
 | Annual milestone | Existing delivery milestone IDs | Existing roadmap IDs | Canonical owner repositories |
 |---|---|---|---|
@@ -464,7 +464,7 @@ The annual milestone IDs M01-M12 are planning identifiers, not replacements for 
 | M07 | MS-03 | RM-03 | `a-townchain` |
 | M08–M09 | MS-05 | RM-05 | `aurora-ai` |
 | M10 | MS-05 | RM-05 | `genesis-engine`, `genesis-franchise-factory` |
-| M11 | MS-02 | RM-02 | `a-townchain-os` (distribution output), `globus-os` (source) |
+| M11 | MS-06 (new, dedicated installer gate) | RM-06 (new, dedicated distribution plan) | `a-townchain-os` (distribution output), `globus-os` (source) |
 | M12 | MS-01, MS-05 | RM-01, RM-05 | `a-townchain-ecosystem` (coordination only; component owners retain implementation authority) |
 
 `a-townchain-os` is the installer/build/deployment output. It does not become a second kernel, driver, VM or runtime implementation owner. The canonical GlobusOS and ShivaCore sources remain in `globus-os`.
