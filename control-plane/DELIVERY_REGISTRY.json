@@ -187,6 +187,24 @@
       "evidence_refs": [],
       "last_verified_sha": null,
       "last_verified_at": null
+    },
+    {
+      "id": "RM-06",
+      "title": "KAI distribution, installer and reproducible boot workflow",
+      "status": "PLANNED",
+      "priority": "P1",
+      "milestone_id": "MS-06",
+      "component_ids": [
+        "COMP-OS-DIST",
+        "COMP-GLOBUS"
+      ],
+      "acceptance_criteria": [
+        "Installer/build artifacts are reproducible from pinned canonical source SHAs",
+        "Boot and hardware support matrix distinguishes QEMU from physical platforms"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
     }
   ],
   "milestones": [
@@ -272,6 +290,24 @@
       "acceptance_criteria": [
         "Integration contracts and service boundaries reviewed",
         "No duplicate canonical implementations introduced"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "MS-06",
+      "title": "KAI distribution and installer readiness",
+      "status": "PLANNED",
+      "priority": "P1",
+      "owner_repo": "A-TownChain-Okosystems/a-townchain-os",
+      "depends_on": [
+        "MS-02"
+      ],
+      "acceptance_criteria": [
+        "Installer/build/deployment output is reproducible and references canonical GlobusOS source SHAs",
+        "Supported boot configurations and hardware compatibility claims are evidenced separately for QEMU and physical hardware",
+        "No duplicate kernel, driver, VM or runtime implementation is introduced"
       ],
       "evidence_refs": [],
       "last_verified_sha": null,
@@ -7766,10 +7802,10 @@
         "A-TownChain-Okosystems/globus-os"
       ],
       "delivery_milestone_ids": [
-        "MS-02"
+        "MS-06"
       ],
       "roadmap_ids": [
-        "RM-02"
+        "RM-06"
       ],
       "component_ids": [
         "COMP-OS-DIST",
