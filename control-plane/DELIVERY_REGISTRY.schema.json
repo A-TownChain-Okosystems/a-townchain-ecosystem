@@ -24,11 +24,12 @@
     "repository_delivery_plans",
     "repository_census",
     "evidence_contract",
-    "evidence_records"
+    "evidence_records",
+    "annual_milestones"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "registry_id": {
       "const": "ATC-DELIVERY-SSOT"
@@ -327,6 +328,9 @@
     },
     "evidence_records": {
       "$ref": "#/$defs/evidenceRecords"
+    },
+    "annual_milestones": {
+      "$ref": "#/$defs/annualMilestones"
     }
   },
   "$defs": {
@@ -1170,6 +1174,132 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/evidenceRecord"
+      }
+    },
+    "annualMilestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "status",
+        "priority",
+        "target_quarter",
+        "owner_repositories",
+        "delivery_milestone_ids",
+        "roadmap_ids",
+        "component_ids",
+        "depends_on",
+        "acceptance_criteria",
+        "evidence_refs",
+        "last_verified_sha",
+        "last_verified_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^M(0[1-9]|1[0-2])$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "target_quarter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_repositories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^/]+/[^/]+$"
+          }
+        },
+        "delivery_milestone_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^MS-[0-9]{2}$"
+          }
+        },
+        "roadmap_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^RM-[0-9]{2}$"
+          }
+        },
+        "component_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^M(0[1-9]|1[0-2])$"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_verified_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{40}$"
+        },
+        "last_verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annualMilestones": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/$defs/annualMilestone"
       }
     }
   }
