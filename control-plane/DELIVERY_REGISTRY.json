@@ -7614,7 +7614,8 @@
       "target_quarter": "Q2",
       "owner_repositories": [
         "A-TownChain-Okosystems/atclang",
-        "A-TownChain-Okosystems/a-townchain"
+        "A-TownChain-Okosystems/a-townchain",
+        "A-TownChain-Okosystems/atc-standards"
       ],
       "delivery_milestone_ids": [
         "MS-03",
