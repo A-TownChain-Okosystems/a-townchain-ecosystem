@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.0",
   "registry_id": "ATC-DELIVERY-SSOT",
-  "updated_at": "2026-10-11T20:51:36Z",
+  "updated_at": "2026-12-25T00:00:00Z",
   "authority": {
     "repository": "A-TownChain-Okosystems/a-townchain-ecosystem",
     "branch": "main",
@@ -30,7 +30,10 @@
       "last_verified_at"
     ],
     "missing_evidence_status": "RESIDUAL",
-    "merge_policy": "Never auto-merge; preserve required gates and branch protections."
+    "merge_policy": "Never auto-merge; preserve required gates and branch protections.",
+    "contract_id": "ATC-EVIDENCE-CONTRACT-001",
+    "contract_version": "1.0.0",
+    "verification_rule": "VERIFIED requires exact-SHA evidence run references, passing measurements for all required domains, and trusted API-backed run/artifact digest verification."
   },
   "documentation_index": [
     {
@@ -184,6 +187,24 @@
       "evidence_refs": [],
       "last_verified_sha": null,
       "last_verified_at": null
+    },
+    {
+      "id": "RM-06",
+      "title": "KAI distribution, installer and reproducible boot workflow",
+      "status": "PLANNED",
+      "priority": "P1",
+      "milestone_id": "MS-06",
+      "component_ids": [
+        "COMP-OS-DIST",
+        "COMP-GLOBUS"
+      ],
+      "acceptance_criteria": [
+        "Installer/build artifacts are reproducible from pinned canonical source SHAs",
+        "Boot and hardware support matrix distinguishes QEMU from physical platforms"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
     }
   ],
   "milestones": [
@@ -269,6 +290,24 @@
       "acceptance_criteria": [
         "Integration contracts and service boundaries reviewed",
         "No duplicate canonical implementations introduced"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "MS-06",
+      "title": "KAI distribution and installer readiness",
+      "status": "PLANNED",
+      "priority": "P1",
+      "owner_repo": "A-TownChain-Okosystems/a-townchain-os",
+      "depends_on": [
+        "MS-02"
+      ],
+      "acceptance_criteria": [
+        "Installer/build/deployment output is reproducible and references canonical GlobusOS source SHAs",
+        "Supported boot configurations and hardware compatibility claims are evidenced separately for QEMU and physical hardware",
+        "No duplicate kernel, driver, VM or runtime implementation is introduced"
       ],
       "evidence_refs": [],
       "last_verified_sha": null,
@@ -509,6 +548,36 @@
       "depends_on": [
         "COMP-CHAIN",
         "COMP-ALGO"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "COMP-GFF",
+      "name": "Genesis Franchise Factory",
+      "canonical_repo": "A-TownChain-Okosystems/genesis-franchise-factory",
+      "layer": "L7",
+      "role": "production franchise/factory workflows; Production-SSOT",
+      "status": "PLANNED",
+      "priority": "P1",
+      "depends_on": [
+        "COMP-GENESIS"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "COMP-OS-DIST",
+      "name": "KAI OS distribution",
+      "canonical_repo": "A-TownChain-Okosystems/a-townchain-os",
+      "layer": "L7",
+      "role": "installer/build/deployment output; not a second kernel or implementation SSOT",
+      "status": "PLANNED",
+      "priority": "P1",
+      "depends_on": [
+        "COMP-GLOBUS"
       ],
       "evidence_refs": [],
       "last_verified_sha": null,
@@ -7408,5 +7477,395 @@
     "wiki_status": "RESIDUAL",
     "open_pr_census_status": "RESIDUAL",
     "status": "RESIDUAL"
-  }
+  },
+  "evidence_contract": {
+    "contract_id": "ATC-EVIDENCE-CONTRACT-001",
+    "contract_version": "1.0.0",
+    "run_ledger_standard": "ATC-EVIDENCE-RUN-LEDGER-001",
+    "enforcement_mode": "STRICT",
+    "required_artifact_digest": "sha256",
+    "exact_sha_required": true,
+    "verification_attestation_required": true,
+    "api_verifier_enabled": false,
+    "require_binding_manifest": true,
+    "require_attempt_binding": true,
+    "require_commit_tree_api_check": true
+  },
+  "evidence_records": [],
+  "annual_milestones": [
+    {
+      "id": "M01",
+      "title": "ShivaCore MMIO lifecycle",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q1",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-02"
+      ],
+      "roadmap_ids": [
+        "RM-02"
+      ],
+      "component_ids": [
+        "COMP-SHIVA",
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "MMIO mapping handles, leases and teardown invariants pass exact-SHA tests",
+        "Required kernel CI and regression gates pass"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M02",
+      "title": "LAPIC, IOAPIC and SMP interrupt stability",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q1",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-02"
+      ],
+      "roadmap_ids": [
+        "RM-02"
+      ],
+      "component_ids": [
+        "COMP-SHIVA",
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [
+        "M01"
+      ],
+      "acceptance_criteria": [
+        "LAPIC/IOAPIC lifecycle and SMP synchronization tests pass",
+        "QEMU evidence is distinguished from physical hardware evidence"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M03",
+      "title": "PCIe, DMA and IOMMU foundations",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q1-Q2",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-02"
+      ],
+      "roadmap_ids": [
+        "RM-02"
+      ],
+      "component_ids": [
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [
+        "M01",
+        "M02"
+      ],
+      "acceptance_criteria": [
+        "PCIe capability, BAR and DMA ownership tests pass",
+        "IOMMU remains RESIDUAL until hardware-backed isolation evidence exists"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M04",
+      "title": "NVMe and persistent storage",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q2",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-02"
+      ],
+      "roadmap_ids": [
+        "RM-02"
+      ],
+      "component_ids": [
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "acceptance_criteria": [
+        "NVMe queue/DMA lifecycle, I/O error and recovery tests pass",
+        "Persistent data survives controlled restart and read-back"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M05",
+      "title": "GlobusOS process and permission model",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q2",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-02"
+      ],
+      "roadmap_ids": [
+        "RM-02"
+      ],
+      "component_ids": [
+        "COMP-SHIVA",
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [
+        "M01",
+        "M02"
+      ],
+      "acceptance_criteria": [
+        "Versioned syscall ABI, process isolation and capability enforcement tests pass"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M06",
+      "title": "ATCLang to canonical ATC-VM execution",
+      "status": "PLANNED",
+      "priority": "P1",
+      "target_quarter": "Q2",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/atclang",
+        "A-TownChain-Okosystems/a-townchain",
+        "A-TownChain-Okosystems/atc-standards"
+      ],
+      "delivery_milestone_ids": [
+        "MS-03",
+        "MS-04"
+      ],
+      "roadmap_ids": [
+        "RM-04"
+      ],
+      "component_ids": [
+        "COMP-LANG",
+        "COMP-VM",
+        "COMP-TOOLCHAIN",
+        "COMP-STANDARDS"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "ATCLang output conforms to approved bytecode contract",
+        "Canonical a-townchain/components/vm validates and executes deterministic vectors"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M07",
+      "title": "A-TownChain end-to-end transaction path",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q3",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/a-townchain"
+      ],
+      "delivery_milestone_ids": [
+        "MS-03"
+      ],
+      "roadmap_ids": [
+        "RM-03"
+      ],
+      "component_ids": [
+        "COMP-CHAIN",
+        "COMP-ALGO",
+        "COMP-VM"
+      ],
+      "depends_on": [
+        "M06"
+      ],
+      "acceptance_criteria": [
+        "Wallet/SDK-to-node-to-consensus-to-VM-to-state path passes pinned-SHA E2E tests",
+        "Restart recovery and multi-node agreement are evidenced"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M08",
+      "title": "Aurora native GPU training pipeline",
+      "status": "PLANNED",
+      "priority": "P1",
+      "target_quarter": "Q2-Q3",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/aurora-ai"
+      ],
+      "delivery_milestone_ids": [
+        "MS-05"
+      ],
+      "roadmap_ids": [
+        "RM-05"
+      ],
+      "component_ids": [
+        "COMP-AURORA"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Native Rust training pipeline is reproducible",
+        "External GPU/Hub adapters remain non-authoritative and require resource approval"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M09",
+      "title": "Aurora-LLM-1B model validation",
+      "status": "PLANNED",
+      "priority": "P1",
+      "target_quarter": "Q3-Q4",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/aurora-ai"
+      ],
+      "delivery_milestone_ids": [
+        "MS-05"
+      ],
+      "roadmap_ids": [
+        "RM-05"
+      ],
+      "component_ids": [
+        "COMP-AURORA"
+      ],
+      "depends_on": [
+        "M08"
+      ],
+      "acceptance_criteria": [
+        "Aurora-LLM-1B evaluation and checkpoint integrity meet approved gates",
+        "No model-readiness claim without independent evaluation evidence"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M10",
+      "title": "Genesis Engine and GFF integration",
+      "status": "PLANNED",
+      "priority": "P1",
+      "target_quarter": "Q3",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/genesis-engine",
+        "A-TownChain-Okosystems/genesis-franchise-factory"
+      ],
+      "delivery_milestone_ids": [
+        "MS-05"
+      ],
+      "roadmap_ids": [
+        "RM-05"
+      ],
+      "component_ids": [
+        "COMP-GENESIS",
+        "COMP-GFF"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Genesis Engine runtime and GFF production workflows integrate through versioned boundaries",
+        "Runtime-SSOT and Production-SSOT remain separate"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M11",
+      "title": "KAI distribution and installer",
+      "status": "PLANNED",
+      "priority": "P0",
+      "target_quarter": "Q4",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/a-townchain-os",
+        "A-TownChain-Okosystems/globus-os"
+      ],
+      "delivery_milestone_ids": [
+        "MS-06"
+      ],
+      "roadmap_ids": [
+        "RM-06"
+      ],
+      "component_ids": [
+        "COMP-OS-DIST",
+        "COMP-GLOBUS"
+      ],
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "acceptance_criteria": [
+        "Installer/build/deployment artifacts are reproducible",
+        "QEMU and physical hardware support are reported separately"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    },
+    {
+      "id": "M12",
+      "title": "Ecosystem-wide validation and release readiness",
+      "status": "PLANNED",
+      "priority": "P1",
+      "target_quarter": "Q4",
+      "owner_repositories": [
+        "A-TownChain-Okosystems/a-townchain-ecosystem"
+      ],
+      "delivery_milestone_ids": [
+        "MS-01",
+        "MS-05"
+      ],
+      "roadmap_ids": [
+        "RM-01",
+        "RM-05"
+      ],
+      "component_ids": [
+        "COMP-ECOSYSTEM"
+      ],
+      "depends_on": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "acceptance_criteria": [
+        "All required component gates and E2E checks are resolved or explicitly residual",
+        "Release decision is backed by exact-SHA evidence and security/recovery review"
+      ],
+      "evidence_refs": [],
+      "last_verified_sha": null,
+      "last_verified_at": null
+    }
+  ]
 }
