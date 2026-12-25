@@ -104,6 +104,46 @@ def validate(document: object, schema: dict) -> list[str]:
             if len(ids) != len(set(ids)):
                 errors.append(f"{key} contains duplicate IDs")
 
+    annual = document.get("annual_milestones")
+    expected_annual_ids = {f"M{i:02d}" for i in range(1, 13)}
+    if not isinstance(annual, list):
+        errors.append("annual_milestones must be an array containing M01-M12")
+        annual = []
+    annual_ids = [x.get("id") for x in annual if isinstance(x, dict)]
+    if len(annual_ids) != len(set(annual_ids)):
+        errors.append("annual_milestones contains duplicate IDs")
+    if set(annual_ids) != expected_annual_ids or len(annual_ids) != 12:
+        errors.append("annual_milestones must contain each ID M01-M12 exactly once")
+    known_ms = {x.get("id") for x in document.get("milestones", []) if isinstance(x, dict)}
+    known_rm = {x.get("id") for x in document.get("roadmap", []) if isinstance(x, dict)}
+    known_components = {x.get("id") for x in document.get("components", []) if isinstance(x, dict)}
+    known_repositories = {x.get("repository") for x in document.get("repository_inventory", []) if isinstance(x, dict)}
+    for index, item in enumerate(annual):
+        if not isinstance(item, dict):
+            continue
+        item_path = f"$.annual_milestones[{index}]"
+        for field, known, label in (
+            ("delivery_milestone_ids", known_ms, "milestone"),
+            ("roadmap_ids", known_rm, "roadmap"),
+            ("component_ids", known_components, "component"),
+            ("owner_repositories", known_repositories, "repository"),
+        ):
+            refs = item.get(field, [])
+            if not isinstance(refs, list) or not refs:
+                errors.append(f"{item_path}.{field} must be a non-empty array")
+                continue
+            if len(refs) != len(set(refs)):
+                errors.append(f"{item_path}.{field} contains duplicate references")
+            unknown = set(refs) - known
+            if unknown:
+                errors.append(f"{item_path}.{field} contains unknown {label} references: {sorted(unknown)}")
+        dependencies = item.get("depends_on", [])
+        if item.get("id") in dependencies:
+            errors.append(f"{item_path}.depends_on must not contain its own ID")
+        unknown_dependencies = set(dependencies) - expected_annual_ids
+        if unknown_dependencies:
+            errors.append(f"{item_path}.depends_on contains unknown annual milestone IDs: {sorted(unknown_dependencies)}")
+
     inventory, plans = document.get("repository_inventory", []), document.get("repository_delivery_plans", [])
     if isinstance(inventory, list) and isinstance(plans, list):
         inv_repos = [x.get("repository") for x in inventory if isinstance(x, dict)]
@@ -261,6 +301,14 @@ def main() -> int:
         bios_uefi = bios_only + [{"kind": "HARDWARE_QEMU", "measurement": {"firmware_mode": "UEFI"}}]
         if qemu_firmware_modes_complete(bios_only) or not qemu_firmware_modes_complete(bios_uefi):
             errors.append("self-test failed: QEMU BIOS/UEFI separation is not enforced")
+        missing_annual = copy.deepcopy(document)
+        missing_annual.pop("annual_milestones", None)
+        if not any("annual_milestones" in error for error in validate(missing_annual, schema)):
+            errors.append("self-test failed: missing annual milestone bindings were not rejected")
+        duplicate_annual = copy.deepcopy(document)
+        duplicate_annual["annual_milestones"].append(copy.deepcopy(duplicate_annual["annual_milestones"][0]))
+        if not any("annual_milestones" in error and "duplicate" in error for error in validate(duplicate_annual, schema)):
+            errors.append("self-test failed: duplicate annual milestone IDs were not rejected")
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
